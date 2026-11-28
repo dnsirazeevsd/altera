@@ -1,0 +1,524 @@
+---
+import AssetPlaceholder from './AssetPlaceholder.astro';
+import {
+  SITE_INFO,
+  SERVICE_GROUPS,
+  HOME_SERVICES,
+  USLUGI_SECTIONS,
+  OA_WATER_PARAMETERS,
+  type ServiceGroupId,
+} from '../data/site';
+
+interface ObjectDossier {
+  id: ServiceGroupId;
+  title: string;
+  description: string;
+  homeItems: typeof HOME_SERVICES;
+  uslugiBlocks: typeof USLUGI_SECTIONS;
+  photoLabel: string;
+  photoFile: string;
+  photoUrl: string;
+}
+
+const dossiers: ObjectDossier[] = [
+  {
+    id: 'air',
+    title: 'Воздух и выбросы',
+    description:
+      'Химический анализ производственных выбросов, дымовых газов, атмосферного воздуха санитарно-защитной зоны и контроль пылегазовых (газоочистных) установок.',
+    homeItems: HOME_SERVICES.filter((s) => s.groups.includes('air')),
+    uslugiBlocks: USLUGI_SECTIONS.filter((u) => u.id === 'air-emissions'),
+    photoLabel: 'Фото направления «Анализ атмосферного воздуха и промышленных выбросов»',
+    photoFile: 'src/assets/photos/services/oblaka.jpg',
+    photoUrl: 'https://altera-lab.ru/images/services/oblaka.jpg',
+  },
+  {
+    id: 'water',
+    title: 'Вода и стоки',
+    description:
+      'Химический анализ питьевых, природных и сточных вод, а также определение токсичности воды.',
+    homeItems: HOME_SERVICES.filter((s) => s.groups.includes('water')),
+    uslugiBlocks: USLUGI_SECTIONS.filter((u) => u.id === 'water' || u.id === 'toxicity'),
+    photoLabel: 'Фото направления «Исследование воды»',
+    photoFile: 'src/assets/photos/services/water-obj3.jpg',
+    photoUrl: 'https://altera-lab.ru/images/services/water-obj3.jpg',
+  },
+  {
+    id: 'soil',
+    title: 'Почва и отходы',
+    description:
+      'Химический анализ почв, донных отложений, грунтов, отходов, определение класса опасности отходов и токсичности почвы.',
+    homeItems: HOME_SERVICES.filter((s) => s.groups.includes('soil')),
+    uslugiBlocks: USLUGI_SECTIONS.filter((u) => u.id === 'soil' || u.id === 'waste' || u.id === 'toxicity'),
+    photoLabel: 'Фото направления «Исследования почвы»',
+    photoFile: 'src/assets/photos/services/po.jpeg',
+    photoUrl: 'https://altera-lab.ru/images/services/po.jpeg',
+  },
+  {
+    id: 'physical',
+    title: 'Физические факторы',
+    description:
+      'Исследования уровней шумового фона санитарно-защитных, жилых и производственных зон и определение уровня шумового воздействия.',
+    homeItems: HOME_SERVICES.filter((s) => s.groups.includes('physical')),
+    uslugiBlocks: [],
+    photoLabel: 'Фото замера шума с главной страницы',
+    photoFile: 'src/assets/photos/zamer_shuma.jpg',
+    photoUrl: 'https://altera-lab.ru/media/yootheme/cache/06/zamer_shuma-06f26d7d.jpg',
+  },
+  {
+    id: 'other',
+    title: 'ГОУ и биотестирование',
+    description:
+      'Отдельная группа для проверки эффективности пылегазовых (газоочистных) установок, определения токсичности воды и почвы и класса опасности отходов методом биотестирования.',
+    homeItems: HOME_SERVICES.filter((s) => s.groups.includes('other')),
+    uslugiBlocks: USLUGI_SECTIONS.filter((u) => u.id === 'toxicity' || u.id === 'waste'),
+    photoLabel: 'Фото направления «Токсичность воды и почвы»',
+    photoFile: 'src/assets/photos/services/qrQBsXAy.jpeg',
+    photoUrl: 'https://altera-lab.ru/images/services/qrQBsXAy.jpeg',
+  },
+];
+---
+
+<section id="services-navigator" aria-labelledby="services-navigator-title" class="space-y-6">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div class="max-w-3xl">
+      <h2 id="services-navigator-title" class="text-2xl font-bold text-[#0F172A] sm:text-3xl">
+        Деятельность лаборатории
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-[#475569]">
+        Выберите объект исследования слева или воспользуйтесь поиском по названиям видов работ и показателям из подтверждённых материалов сайта и <span class="font-mono text-[#0F172A]">oa_23.02.2026.pdf</span> (водные объекты, пп. 3.1.–3.61.). Все виды услуг приведены в исходных формулировках.
+      </p>
+    </div>
+    <a
+      href="/uslugi"
+      class="text-xs font-semibold text-[#1E3A8A] underline underline-offset-2 hover:text-[#172554]"
+    >
+      Подробная страница «Услуги» →
+    </a>
+  </div>
+
+  <!-- Живой поиск над навигатором (элемент из Направления A) -->
+  <div class="rounded-[6px] border border-[#E2E8F0] bg-white p-4 sm:p-5 space-y-3">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
+      <div class="flex-1">
+        <label for="services-search-input" class="block text-xs font-semibold text-[#0F172A]">
+          Поиск по видам исследований и измеряемым показателям
+        </label>
+        <input
+          id="services-search-input"
+          type="search"
+          autocomplete="off"
+          placeholder="Например: дымовые газы, шум, класс опасности, жёсткость, нефтепродукты..."
+          class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:bg-white"
+        />
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="services-search-reset"
+          class="lab-transition rounded-[4px] border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-semibold text-[#0F172A] hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+        >
+          Сбросить
+        </button>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
+      <div id="services-search-status" aria-live="polite" class="font-medium text-[#334155]">
+        Показаны все 5 групп объектов исследования (8 видов деятельности)
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span>Примеры:</span>
+        <button type="button" data-quick-query="дымовые газы" class="quick-query-btn rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-[#1E3A8A] hover:border-[#1E3A8A]">дымовые газы</button>
+        <button type="button" data-quick-query="шум" class="quick-query-btn rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-[#1E3A8A] hover:border-[#1E3A8A]">шум</button>
+        <button type="button" data-quick-query="класс опасности" class="quick-query-btn rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-[#1E3A8A] hover:border-[#1E3A8A]">класс опасности</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Двухпанельный навигатор объектов (Направление B) -->
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-[300px_1fr] lg:items-start">
+    <!-- Левая колонка выбора объектов -->
+    <aside class="lg:sticky lg:top-20 space-y-4" aria-label="Фильтр по объектам исследования">
+      <div class="flex flex-wrap gap-2 lg:flex-col" role="group" aria-label="Группы объектов исследования">
+        <button
+          type="button"
+          data-group-tab="all"
+          aria-pressed="true"
+          class="nav-group-btn lab-transition w-auto lg:w-full rounded-[4px] border border-[#1E3A8A] bg-[#1E3A8A] px-3.5 py-2.5 text-left text-xs sm:text-sm font-semibold text-white"
+        >
+          <span>Все объекты исследования</span>
+          <span class="mt-0.5 hidden lg:block text-[11px] font-normal text-[#DBEAFE]">
+            Все 5 групп и 8 видов работ
+          </span>
+        </button>
+
+        {SERVICE_GROUPS.map((g) => (
+          <button
+            type="button"
+            data-group-tab={g.id}
+            aria-pressed="false"
+            class="nav-group-btn lab-transition w-auto lg:w-full rounded-[4px] border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-left text-xs sm:text-sm font-medium text-[#0F172A] hover:border-[#1E3A8A]"
+          >
+            <span>{g.label}</span>
+            <span class="mt-0.5 hidden lg:block text-[11px] font-normal text-[#475569] leading-snug">
+              {g.shortDesc}
+            </span>
+          </button>
+        ))}
+      </div>
+    </aside>
+
+    <!-- Правая панель досье (без JS все карточки и позиции полностью доступны в DOM) -->
+    <div class="space-y-6">
+      <!-- Пустое состояние поиска (по умолчанию скрыто) -->
+      <div
+        id="services-search-empty"
+        role="status"
+        class="hidden rounded-[6px] border border-[#CBD5E1] bg-white p-6 space-y-4"
+      >
+        <h3 class="text-base font-bold text-[#0F172A]">
+          По запросу «<span id="services-empty-query"></span>» совпадений в кратком перечне не найдено
+        </h3>
+        <p class="text-sm leading-relaxed text-[#334155]">
+          Отсутствие результата в поиске не означает, что лаборатория не выполняет данное исследование. Часть методик и измеряемых параметров приводится только в файлах области аккредитации или уточняется по запросу.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="#request-form"
+            class="lab-transition rounded-[4px] bg-[#1E3A8A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#172554]"
+          >
+            Отправить заявку
+          </a>
+          <a
+            href={SITE_INFO.phones[0].href}
+            class="lab-transition rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2 font-mono text-xs font-medium text-[#0F172A] hover:border-[#1E3A8A]"
+          >
+            {SITE_INFO.phones[0].display}
+          </a>
+          <a
+            href={SITE_INFO.phones[1].href}
+            class="lab-transition rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2 font-mono text-xs font-medium text-[#0F172A] hover:border-[#1E3A8A]"
+          >
+            {SITE_INFO.phones[1].display}
+          </a>
+          <a
+            href={`mailto:${SITE_INFO.email}`}
+            class="font-mono text-xs font-medium text-[#1E3A8A] underline underline-offset-2"
+          >
+            {SITE_INFO.email}
+          </a>
+        </div>
+      </div>
+
+      {dossiers.map((dossier) => (
+        <article
+          class="service-dossier rounded-[6px] border border-[#E2E8F0] bg-white p-6"
+          data-dossier-group={dossier.id}
+        >
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-[1.35fr_0.85fr] md:items-start">
+            <div class="space-y-4">
+              <div>
+                <h3 class="text-xl font-bold text-[#0F172A]">{dossier.title}</h3>
+                <p class="mt-1.5 text-sm text-[#475569]">{dossier.description}</p>
+              </div>
+
+              <div class="border-t border-[#E2E8F0] pt-4">
+                <div class="text-xs font-semibold uppercase tracking-wide text-[#1E3A8A]">
+                  Виды деятельности (исходные формулировки)
+                </div>
+
+                <ul class="mt-3 space-y-3">
+                  {dossier.homeItems.map((item) => {
+                    const paramsList = item.measuredParameters?.items || [];
+                    const haystackParts = [
+                      item.text,
+                      item.detailSectionTitle,
+                      ...item.detailPoints,
+                      ...paramsList,
+                    ];
+
+                    return (
+                      <li
+                        class="service-row rounded-[4px] border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
+                        data-service-id={item.id}
+                        data-search-text={haystackParts.join(' | ')}
+                        data-params-json={paramsList.length ? JSON.stringify(paramsList) : ''}
+                      >
+                        <div class="flex items-start gap-2.5">
+                          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#1E3A8A]" aria-hidden="true"></span>
+                          <div class="space-y-1.5 min-w-0 flex-1">
+                            <p class="text-sm font-semibold text-[#0F172A]">{item.text}</p>
+                            <ul class="list-disc space-y-1 pl-4 text-xs text-[#334155]">
+                              {item.detailPoints.map((pt) => (
+                                <li>{pt}</li>
+                              ))}
+                            </ul>
+                            {item.multiGroupNote && (
+                              <p class="text-[11px] text-[#475569]">{item.multiGroupNote}</p>
+                            )}
+
+                            <!-- Слот для динамической подсветки совпавших показателей из oa_23.02.2026.pdf -->
+                            <div class="matched-params-box hidden rounded-[3px] border border-[#CBD5E1] bg-white p-2 text-[11px] text-[#0F172A]"></div>
+
+                            {item.id === 'water-chem' && (
+                              <details class="pt-1 text-xs">
+                                <summary class="cursor-pointer font-medium text-[#1E3A8A] hover:underline">
+                                  Подтверждённые показатели воды из oa_23.02.2026.pdf (пп. 3.1.–3.61., {OA_WATER_PARAMETERS.length} наименований)
+                                </summary>
+                                <div class="mt-2 rounded-[4px] border border-[#E2E8F0] bg-white p-3 text-[11px] leading-relaxed text-[#334155]">
+                                  {OA_WATER_PARAMETERS.join('; ')}.
+                                </div>
+                              </details>
+                            )}
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              {dossier.uslugiBlocks.length > 0 && (
+                <div class="border-t border-[#E2E8F0] pt-4 space-y-3 text-xs text-[#334155]">
+                  {dossier.uslugiBlocks.map((u) => (
+                    <div>
+                      <p class="font-semibold text-[#0F172A]">{u.title}</p>
+                      <p class="mt-0.5 text-[#475569]">{u.lead}</p>
+                      {u.closingNote && <p class="mt-1 text-[#475569]">{u.closingNote}</p>}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div class="space-y-3">
+              <AssetPlaceholder
+                label={dossier.photoLabel}
+                fileName={dossier.photoFile}
+                sourceUrl={dossier.photoUrl}
+                aspectClass="aspect-[4/3]"
+                compact
+              />
+              <a
+                href="#request-form"
+                class="lab-transition block w-full rounded-[4px] border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2 text-center text-xs font-semibold text-[#1E3A8A] hover:border-[#1E3A8A] hover:bg-white"
+              >
+                Оставить заявку по группе
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const searchInput = document.getElementById('services-search-input') as HTMLInputElement | null;
+  const resetBtn = document.getElementById('services-search-reset');
+  const statusEl = document.getElementById('services-search-status');
+  const emptyBox = document.getElementById('services-search-empty');
+  const emptyQueryEl = document.getElementById('services-empty-query');
+  const groupBtns = document.querySelectorAll<HTMLButtonElement>('.nav-group-btn');
+  const dossierCards = document.querySelectorAll<HTMLElement>('.service-dossier');
+  const quickBtns = document.querySelectorAll<HTMLButtonElement>('.quick-query-btn');
+
+  let activeGroup = 'all';
+
+  function normalizeText(value: string): string {
+    return value
+      .toLowerCase()
+      .replace(/ё/g, 'е')
+      .replace(/[«»"“”()[\],.;:!?]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function stemRu(word: string): string {
+    const suffixes = [
+      'иями', 'ями', 'ами', 'иях', 'ого', 'ему', 'ыми', 'ими', 'ией', 'еей', 'ою', 'ею',
+      'ая', 'яя', 'ое', 'ее', 'ые', 'ие', 'ый', 'ий', 'ой', 'ом', 'ем', 'ым', 'им', 'ах', 'ях',
+      'ов', 'ев', 'ей', 'ам', 'ям', 'ость', 'ости', 'ии', 'ия', 'ие', 'ию', 'ью', 'ья',
+      'а', 'я', 'о', 'е', 'у', 'ю', 'ы', 'и', 'ь',
+    ];
+    for (const suf of suffixes) {
+      if (word.endsWith(suf) && word.length - suf.length >= 3) {
+        return word.slice(0, word.length - suf.length);
+      }
+    }
+    return word;
+  }
+
+  function matchesQuery(rawHaystack: string, rawQuery: string): boolean {
+    const hNorm = normalizeText(rawHaystack);
+    const qNorm = normalizeText(rawQuery);
+    if (!qNorm) return true;
+    const hWords = hNorm.split(' ').filter(Boolean).map(stemRu);
+    const qTokens = qNorm.split(' ').filter(Boolean);
+    return qTokens.every((qt) => {
+      if (hNorm.includes(qt)) return true;
+      const qStem = stemRu(qt);
+      return qStem.length >= 3 && hWords.some((hw) => hw.startsWith(qStem) || hw === qStem);
+    });
+  }
+
+  function updateGroupButtons(selected: string) {
+    groupBtns.forEach((btn) => {
+      const gid = btn.getAttribute('data-group-tab') || 'all';
+      const active = gid === selected;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.classList.toggle('bg-[#1E3A8A]', active);
+      btn.classList.toggle('border-[#1E3A8A]', active);
+      btn.classList.toggle('text-white', active);
+      btn.classList.toggle('font-semibold', active);
+      btn.classList.toggle('bg-white', !active);
+      btn.classList.toggle('border-[#E2E8F0]', !active);
+      btn.classList.toggle('text-[#0F172A]', !active);
+      btn.classList.toggle('font-medium', !active);
+
+      const desc = btn.children[1];
+      if (desc) {
+        desc.classList.toggle('text-[#DBEAFE]', active);
+        desc.classList.toggle('text-[#475569]', !active);
+      }
+    });
+  }
+
+  function applyFilters() {
+    const rawQuery = searchInput?.value || '';
+    const normQuery = normalizeText(rawQuery);
+    const hasSearch = normQuery.length > 0;
+
+    // При активном поиске ищем сразу по всем группам объектов исследования
+    const targetGroup = hasSearch ? 'all' : activeGroup;
+    if (hasSearch && activeGroup !== 'all') {
+      activeGroup = 'all';
+      updateGroupButtons('all');
+    }
+
+    let visibleGroups = 0;
+    const matchedIds = new Set<string>();
+
+    dossierCards.forEach((card) => {
+      const cardGroup = card.getAttribute('data-dossier-group') || '';
+      const groupAllowed = targetGroup === 'all' || cardGroup === targetGroup;
+
+      if (!groupAllowed) {
+        card.classList.add('hidden');
+        return;
+      }
+
+      const rows = card.querySelectorAll<HTMLElement>('.service-row');
+      let visibleRowsInCard = 0;
+
+      rows.forEach((row) => {
+        const rawSearchText = row.getAttribute('data-search-text') || '';
+        const matchBox = row.querySelector<HTMLElement>('.matched-params-box');
+        const paramsJson = row.getAttribute('data-params-json') || '';
+
+        if (!hasSearch) {
+          row.classList.remove('hidden');
+          visibleRowsInCard += 1;
+          const sid = row.getAttribute('data-service-id');
+          if (sid) matchedIds.add(sid);
+          if (matchBox) {
+            matchBox.classList.add('hidden');
+            matchBox.textContent = '';
+          }
+          return;
+        }
+
+        const isMatch = matchesQuery(rawSearchText, rawQuery);
+        row.classList.toggle('hidden', !isMatch);
+
+        if (isMatch) {
+          visibleRowsInCard += 1;
+          const sid = row.getAttribute('data-service-id');
+          if (sid) matchedIds.add(sid);
+
+          if (matchBox && paramsJson) {
+            try {
+              const allParams: string[] = JSON.parse(paramsJson);
+              const matchedParams = allParams.filter((p) => matchesQuery(p, rawQuery));
+              if (matchedParams.length > 0) {
+                const preview = matchedParams.slice(0, 6).join(', ');
+                const extra = matchedParams.length > 6 ? ` и ещё ${matchedParams.length - 6}` : '';
+                matchBox.textContent = `Показатели по oa_23.02.2026.pdf: ${preview}${extra}`;
+                matchBox.classList.remove('hidden');
+              } else {
+                matchBox.classList.add('hidden');
+                matchBox.textContent = '';
+              }
+            } catch {
+              matchBox.classList.add('hidden');
+            }
+          }
+        } else if (matchBox) {
+          matchBox.classList.add('hidden');
+          matchBox.textContent = '';
+        }
+      });
+
+      const showCard = visibleRowsInCard > 0;
+      card.classList.toggle('hidden', !showCard);
+      if (showCard) visibleGroups += 1;
+    });
+
+    const showEmpty = hasSearch && visibleGroups === 0;
+    emptyBox?.classList.toggle('hidden', !showEmpty);
+    if (emptyQueryEl) emptyQueryEl.textContent = rawQuery.trim();
+
+    if (statusEl) {
+      if (showEmpty) {
+        statusEl.textContent = `По запросу «${rawQuery.trim()}» совпадений не найдено (0)`;
+      } else if (hasSearch) {
+        statusEl.textContent = `По запросу «${rawQuery.trim()}» найдено групп: ${visibleGroups}, уникальных видов работ: ${matchedIds.size}`;
+      } else if (targetGroup === 'all') {
+        statusEl.textContent = 'Показаны все 5 групп объектов исследования (8 видов деятельности)';
+      } else {
+        const activeBtnTitle =
+          document.querySelector<HTMLElement>(`.nav-group-btn[data-group-tab="${targetGroup}"] > span`)?.textContent || '';
+        statusEl.textContent = `Выбрана группа: «${activeBtnTitle.trim()}»`;
+      }
+    }
+  }
+
+  groupBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeGroup = btn.getAttribute('data-group-tab') || 'all';
+      if (searchInput && searchInput.value.trim() !== '') {
+        searchInput.value = '';
+      }
+      updateGroupButtons(activeGroup);
+      applyFilters();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilters);
+  searchInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && searchInput.value !== '') {
+      searchInput.value = '';
+      applyFilters();
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    activeGroup = 'all';
+    updateGroupButtons('all');
+    applyFilters();
+    searchInput?.focus();
+  });
+
+  quickBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const q = btn.getAttribute('data-quick-query') || '';
+      if (searchInput) {
+        searchInput.value = q;
+        applyFilters();
+        searchInput.focus();
+      }
+    });
+  });
+</script>

@@ -1,0 +1,179 @@
+---
+import { SITE_INFO } from '../data/site';
+
+const requisitesCopyValue = `${SITE_INFO.companyName}, ИНН ${SITE_INFO.inn}, ОГРН ${SITE_INFO.ogrn}, Аттестат ${SITE_INFO.accreditationNumber}, ${SITE_INFO.officeAddress}`;
+---
+
+<aside
+  class="rounded-[6px] border border-[#E2E8F0] border-l-4 border-l-[#1E3A8A] bg-white p-5 sm:p-6 space-y-4"
+  aria-label="Паспорт лаборатории"
+>
+  <div class="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
+    <h2 class="text-sm font-bold uppercase tracking-wide text-[#0F172A]">
+      Паспорт лаборатории
+    </h2>
+    <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#0F172A]">
+      <span class="h-2 w-2 rounded-[2px] bg-[#10B981]" aria-hidden="true"></span>
+      {SITE_INFO.standard}
+    </span>
+  </div>
+
+  <!-- Аттестат аккредитации -->
+  <div class="space-y-1">
+    <div class="text-xs text-[#475569]">Номер аттестата аккредитации</div>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <span id="passport-attestat" class="select-text font-mono text-lg font-bold text-[#0F172A]">
+        {SITE_INFO.accreditationNumber}
+      </span>
+      <button
+        type="button"
+        data-copy-target="passport-attestat"
+        data-copy-value={SITE_INFO.accreditationNumber}
+        data-copy-label="Номер аттестата аккредитации"
+        class="copy-btn lab-transition rounded-[3px] border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-medium text-[#0F172A] hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+      >
+        Копировать
+      </button>
+    </div>
+    <div class="text-[11px] text-[#475569]">
+      Внесено в реестр: <span class="font-mono text-[#0F172A]">{SITE_INFO.registryEntryDate}</span> · реестровая запись <span class="font-mono text-[#0F172A]">{SITE_INFO.registryRecordId}</span>
+    </div>
+  </div>
+
+  <!-- Электронная почта -->
+  <div class="border-t border-[#E2E8F0] pt-3 space-y-1">
+    <div class="text-xs text-[#475569]">Электронная почта</div>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <a
+        id="passport-email"
+        href={`mailto:${SITE_INFO.email}`}
+        class="select-text font-mono text-sm font-semibold text-[#1E3A8A] underline underline-offset-2"
+      >
+        {SITE_INFO.email}
+      </a>
+      <button
+        type="button"
+        data-copy-target="passport-email"
+        data-copy-value={SITE_INFO.email}
+        data-copy-label="Адрес электронной почты"
+        class="copy-btn lab-transition rounded-[3px] border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-medium text-[#0F172A] hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+      >
+        Копировать
+      </button>
+    </div>
+  </div>
+
+  <!-- ИНН и подтверждённые реквизиты компании -->
+  <div class="border-t border-[#E2E8F0] pt-3 space-y-2">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <span class="text-xs font-medium text-[#475569]">Реквизиты организации</span>
+      <button
+        type="button"
+        data-copy-target="passport-requisites"
+        data-copy-value={requisitesCopyValue}
+        data-copy-label="Реквизиты организации"
+        class="copy-btn lab-transition rounded-[3px] border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-medium text-[#0F172A] hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+      >
+        Копировать реквизиты
+      </button>
+    </div>
+
+    <div id="passport-requisites" class="select-text rounded-[4px] bg-[#F8FAFC] p-2.5 text-xs text-[#0F172A] space-y-1.5 border border-[#E2E8F0]">
+      <div class="font-semibold">{SITE_INFO.legalFullName}</div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span>
+          ИНН: <span id="passport-inn" class="select-text font-mono font-semibold">{SITE_INFO.inn}</span>
+        </span>
+        <button
+          type="button"
+          data-copy-target="passport-inn"
+          data-copy-value={SITE_INFO.inn}
+          data-copy-label="ИНН"
+          class="copy-btn lab-transition rounded-[3px] border border-[#CBD5E1] bg-white px-2 py-0.5 text-[11px] font-medium text-[#334155] hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+        >
+          Копировать ИНН
+        </button>
+      </div>
+      <div>
+        ОГРН: <span class="select-text font-mono font-semibold">{SITE_INFO.ogrn}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Адреса и телефоны -->
+  <dl class="border-t border-[#E2E8F0] pt-3 space-y-2.5 text-xs">
+    <div>
+      <dt class="text-[#475569]">Офис</dt>
+      <dd class="mt-0.5 text-[#0F172A] select-text">{SITE_INFO.officeAddress}</dd>
+    </div>
+    <div>
+      <dt class="text-[#475569]">Место осуществления деятельности</dt>
+      <dd class="mt-0.5 text-[#0F172A] select-text">{SITE_INFO.activityAddress}</dd>
+    </div>
+    <div>
+      <dt class="text-[#475569]">Телефоны</dt>
+      <dd class="mt-0.5 flex flex-wrap gap-x-4 gap-y-1 font-mono font-medium text-[#0F172A]">
+        <a href={SITE_INFO.phones[0].href} class="hover:text-[#1E3A8A]">{SITE_INFO.phones[0].display}</a>
+        <a href={SITE_INFO.phones[1].href} class="hover:text-[#1E3A8A]">{SITE_INFO.phones[1].display}</a>
+      </dd>
+    </div>
+  </dl>
+
+  <!-- Живая область объявления статуса копирования для скринридеров -->
+  <div id="passport-copy-announcer" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+</aside>
+
+<script>
+  const announcer = document.getElementById('passport-copy-announcer');
+
+  function selectTextElement(el: HTMLElement | null) {
+    if (!el || !window.getSelection) return;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel?.removeAllRanges();
+    sel?.addRange(range);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) => {
+    const defaultText = btn.textContent?.trim() || 'Копировать';
+
+    btn.addEventListener('click', async () => {
+      const value = btn.getAttribute('data-copy-value') || '';
+      const label = btn.getAttribute('data-copy-label') || 'Значение';
+      const targetId = btn.getAttribute('data-copy-target') || '';
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+
+      if (copied) {
+        btn.textContent = 'Скопировано';
+        btn.classList.add('border-[#10B981]', 'text-[#065F46]', 'bg-[#ECFDF5]');
+        if (announcer) {
+          announcer.textContent = `${label} скопировано в буфер обмена`;
+        }
+        setTimeout(() => {
+          btn.textContent = defaultText;
+          btn.classList.remove('border-[#10B981]', 'text-[#065F46]', 'bg-[#ECFDF5]');
+        }, 2000);
+      } else {
+        selectTextElement(targetEl);
+        btn.textContent = 'Выделите вручную';
+        if (announcer) {
+          announcer.textContent = `Автоматическое копирование недоступно. ${label} выделено для ручного копирования.`;
+        }
+        setTimeout(() => {
+          btn.textContent = defaultText;
+        }, 2600);
+      }
+    });
+  });
+</script>

@@ -1,0 +1,130 @@
+---
+import { SITE_INFO } from '../data/site';
+---
+
+<aside
+  id="cookie-consent-banner"
+  data-metrika-id={SITE_INFO.metrikaId}
+  role="region"
+  aria-label="Уведомление об использовании файлов cookie и аналитики"
+  class="fixed bottom-4 left-4 right-4 z-40 hidden mx-auto max-w-4xl rounded-[6px] border border-[#334155] bg-[#0F172A] p-4 text-white shadow-xl sm:p-5"
+>
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="space-y-1.5 text-xs leading-relaxed text-[#E2E8F0]">
+      <p class="font-semibold text-white">Файлы cookie и веб-аналитика (Яндекс.Метрика)</p>
+      <p>
+        Сайт может использовать сервис веб-аналитики Яндекс.Метрика (счётчик <span class="font-mono">{SITE_INFO.metrikaId}</span>). До вашего явного согласия скрипт аналитики не загружается. Подробнее — в разделе{' '}
+        <a href="/politika-obrabotki-personalnykh-dannykh" class="underline underline-offset-2 hover:text-white">
+          Политика обработки персональных данных
+        </a>.
+      </p>
+    </div>
+
+    <div class="flex shrink-0 flex-wrap items-center gap-2.5">
+      <button
+        type="button"
+        id="cookie-decline-btn"
+        class="lab-transition rounded-[4px] border border-[#475569] bg-transparent px-3.5 py-2 text-xs font-medium text-[#E2E8F0] hover:border-white hover:text-white"
+      >
+        Только необходимые
+      </button>
+      <button
+        type="button"
+        id="cookie-accept-btn"
+        class="lab-transition rounded-[4px] bg-[#1E3A8A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2563EB]"
+      >
+        Принять аналитику
+      </button>
+    </div>
+  </div>
+</aside>
+
+<script>
+  const STORAGE_KEY = 'altera_cookie_consent_v1';
+  const banner = document.getElementById('cookie-consent-banner');
+  const acceptBtn = document.getElementById('cookie-accept-btn');
+  const declineBtn = document.getElementById('cookie-decline-btn');
+  const reopenBtn = document.getElementById('open-cookie-settings');
+  const metrikaId = banner?.getAttribute('data-metrika-id') || '100852790';
+
+  let metrikaLoaded = false;
+
+  function loadYandexMetrika() {
+    if (metrikaLoaded) return;
+    banner?.setAttribute('data-consent-state', 'accepted');
+    const host = window.location.hostname;
+    if (host !== 'altera-lab.ru' && !host.endsWith('.altera-lab.ru')) {
+      // Вне боевого домена altera-lab.ru сторонний скрипт аналитики не загружается
+      metrikaLoaded = true;
+      return;
+    }
+    metrikaLoaded = true;
+    const w = window as unknown as Record<string, unknown>;
+    (function (m: Record<string, unknown>, e: Document, t: string, r: string, i: string) {
+      m[i] =
+        m[i] ||
+        function (...args: unknown[]) {
+          const fn = m[i] as { a?: unknown[] };
+          fn.a = fn.a || [];
+          fn.a.push(args);
+        };
+      (m[i] as { l?: number }).l = Date.now();
+      for (let j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === r) return;
+      }
+      const k = e.createElement(t) as HTMLScriptElement;
+      const a = e.getElementsByTagName(t)[0];
+      k.async = true;
+      k.src = r;
+      a?.parentNode?.insertBefore(k, a);
+    })(w, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+
+    const ymFn = w['ym'] as ((id: number, action: string, opts: Record<string, boolean>) => void) | undefined;
+    if (typeof ymFn === 'function') {
+      ymFn(Number(metrikaId), 'init', {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+      });
+    }
+  }
+
+  function readConsent(): string | null {
+    try {
+      return window.localStorage.getItem(STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function saveConsent(value: 'accepted' | 'essential') {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, value);
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  const current = readConsent();
+  if (!current) {
+    banner?.classList.remove('hidden');
+  } else if (current === 'accepted') {
+    loadYandexMetrika();
+  }
+
+  acceptBtn?.addEventListener('click', () => {
+    saveConsent('accepted');
+    banner?.classList.add('hidden');
+    loadYandexMetrika();
+  });
+
+  declineBtn?.addEventListener('click', () => {
+    saveConsent('essential');
+    banner?.classList.add('hidden');
+  });
+
+  reopenBtn?.addEventListener('click', () => {
+    banner?.classList.remove('hidden');
+    acceptBtn?.focus();
+  });
+</script>

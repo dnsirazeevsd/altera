@@ -1,0 +1,221 @@
+---
+import { SITE_INFO, NAV_ITEMS } from '../data/site';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+const normalize = (p: string) => (p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p);
+const activePath = normalize(currentPath);
+---
+
+<a
+  href="#main-content"
+  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[4px] focus:bg-[#1E3A8A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+>
+  Перейти к содержимому
+</a>
+
+<!-- Верхний служебный ярус (Направление B) -->
+<div class="border-b border-[#1E293B] bg-[#0F172A] text-white">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <span class="font-mono text-[#E2E8F0]">{SITE_INFO.accreditationNumber}</span>
+      <span class="hidden md:inline text-[#CBD5E1]">{SITE_INFO.officeAddress}</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
+      <a href={SITE_INFO.phones[0].href} class="text-white hover:underline">{SITE_INFO.phones[0].display}</a>
+      <a href={SITE_INFO.phones[1].href} class="hidden sm:inline text-white hover:underline">{SITE_INFO.phones[1].display}</a>
+      <a href={`mailto:${SITE_INFO.email}`} class="text-[#CBD5E1] hover:text-white">{SITE_INFO.email}</a>
+    </div>
+  </div>
+</div>
+
+<!-- Основная навигационная шапка -->
+<header class="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+    <a href="/" class="flex items-center gap-3 shrink-0" aria-label="ООО «Альтера» — Испытательная лаборатория, на главную">
+      <span
+        class="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-[4px] border border-[#1E3A8A]/30 bg-[#F4F5F7] font-mono text-[9px] font-semibold leading-tight text-[#1E3A8A]"
+        title="Ожидается локальный файл public/images/logo_color.svg"
+      >
+        <span>SVG</span>
+        <span>TODO</span>
+      </span>
+      <div>
+        <span class="block text-base font-bold leading-none text-[#0F172A]">{SITE_INFO.brandShort}</span>
+        <span class="mt-0.5 block text-xs text-[#475569]">{SITE_INFO.descriptor}</span>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-[#334155]" aria-label="Основное меню">
+      {NAV_ITEMS.map((item) => {
+        const hasChildren = 'children' in item && item.children && item.children.length > 0;
+        const isAboutActive =
+          hasChildren &&
+          (activePath === '/' ||
+            item.children.some((c) => activePath.startsWith(normalize(c.href))));
+        const isCurrent = activePath === normalize(item.href);
+
+        if (hasChildren) {
+          return (
+            <div class="relative group" data-nav-dropdown>
+              <div class="flex items-center gap-1">
+                <a
+                  href={item.href}
+                  aria-current={activePath === '/' ? 'page' : undefined}
+                  class:list={[
+                    'lab-transition py-1 hover:text-[#1E3A8A]',
+                    isAboutActive ? 'font-semibold text-[#1E3A8A]' : '',
+                  ]}
+                >
+                  {item.label}
+                </a>
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="submenu-about"
+                  aria-label="Открыть подменю раздела «О нас»"
+                  data-dropdown-toggle
+                  class="rounded-[3px] p-1 text-[#475569] hover:bg-[#F4F5F7] hover:text-[#1E3A8A]"
+                >
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+              <div
+                id="submenu-about"
+                data-dropdown-menu
+                class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-1.5 z-40 min-w-[230px]"
+              >
+                <ul class="rounded-[4px] border border-[#E2E8F0] bg-white py-1.5 shadow-md">
+                  <li>
+                    <a
+                      href="/"
+                      class="block px-4 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F4F5F7] hover:text-[#1E3A8A]"
+                    >
+                      О лаборатории (Главная)
+                    </a>
+                  </li>
+                  {item.children.map((sub) => (
+                    <li>
+                      <a
+                        href={sub.href}
+                        aria-current={activePath === normalize(sub.href) ? 'page' : undefined}
+                        class:list={[
+                          'block px-4 py-2 text-xs font-medium hover:bg-[#F4F5F7] hover:text-[#1E3A8A]',
+                          activePath === normalize(sub.href) ? 'bg-[#F4F5F7] text-[#1E3A8A] font-semibold' : 'text-[#0F172A]',
+                        ]}
+                      >
+                        {sub.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          );
+        }
+
+        return (
+          <a
+            href={item.href}
+            aria-current={isCurrent ? 'page' : undefined}
+            class:list={[
+              'lab-transition py-1 hover:text-[#1E3A8A]',
+              isCurrent ? 'font-semibold text-[#1E3A8A] underline underline-offset-4' : '',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a
+        href="/forma-zayavki"
+        class="lab-transition hidden sm:inline-flex rounded-[4px] bg-[#1E3A8A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#172554]"
+      >
+        Оставить заявку
+      </a>
+      <button
+        type="button"
+        id="site-mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="site-mobile-nav"
+        class="lg:hidden rounded-[4px] border border-[#CBD5E1] px-3 py-1.5 text-xs font-semibold text-[#0F172A] hover:border-[#1E3A8A]"
+      >
+        Меню
+      </button>
+    </div>
+  </div>
+
+  <!-- Мобильное меню -->
+  <nav id="site-mobile-nav" class="hidden border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-4 lg:hidden" aria-label="Мобильное меню">
+    <ul class="space-y-2 text-sm text-[#0F172A]">
+      <li><a href="/" class="block rounded-[4px] px-2 py-1.5 font-semibold hover:bg-white">О нас (Главная)</a></li>
+      <li class="pl-3">
+        <a href="/about-us/attestat-akkreditatsii" class="block rounded-[4px] px-2 py-1 text-xs font-medium text-[#334155] hover:bg-white">
+          Аттестат аккредитации
+        </a>
+      </li>
+      <li class="pl-3">
+        <a href="/about-us/rukovodstvo-laboratorii" class="block rounded-[4px] px-2 py-1 text-xs font-medium text-[#334155] hover:bg-white">
+          Руководство лаборатории
+        </a>
+      </li>
+      <li><a href="/uslugi" class="block rounded-[4px] px-2 py-1.5 font-medium hover:bg-white">Услуги</a></li>
+      <li><a href="/forma-zayavki" class="block rounded-[4px] px-2 py-1.5 font-medium hover:bg-white">Форма заявки</a></li>
+      <li><a href="/zhaloby" class="block rounded-[4px] px-2 py-1.5 font-medium hover:bg-white">Жалобы</a></li>
+      <li><a href="/otzyvy" class="block rounded-[4px] px-2 py-1.5 font-medium hover:bg-white">Отзывы</a></li>
+    </ul>
+
+    <div class="mt-4 border-t border-[#E2E8F0] pt-3 text-xs text-[#334155] space-y-1">
+      <div class="font-mono">{SITE_INFO.phones[0].display} · {SITE_INFO.phones[1].display}</div>
+      <div class="font-mono">{SITE_INFO.email}</div>
+      <div>{SITE_INFO.officeAddress}</div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const menuBtn = document.getElementById('site-mobile-menu-btn');
+  const mobileNav = document.getElementById('site-mobile-nav');
+  menuBtn?.addEventListener('click', () => {
+    const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', String(!expanded));
+    mobileNav?.classList.toggle('hidden', expanded);
+  });
+
+  const dropdownToggle = document.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
+  const dropdownMenu = document.querySelector<HTMLElement>('[data-dropdown-menu]');
+  const dropdownRoot = document.querySelector<HTMLElement>('[data-nav-dropdown]');
+
+  dropdownToggle?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const expanded = dropdownToggle.getAttribute('aria-expanded') === 'true';
+    dropdownToggle.setAttribute('aria-expanded', String(!expanded));
+    dropdownMenu?.classList.toggle('hidden', expanded);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      dropdownToggle?.setAttribute('aria-expanded', 'false');
+      dropdownMenu?.classList.add('hidden');
+      if (menuBtn?.getAttribute('aria-expanded') === 'true') {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        mobileNav?.classList.add('hidden');
+      }
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (dropdownRoot && !dropdownRoot.contains(e.target as Node)) {
+      dropdownToggle?.setAttribute('aria-expanded', 'false');
+      dropdownMenu?.classList.add('hidden');
+    }
+  });
+</script>

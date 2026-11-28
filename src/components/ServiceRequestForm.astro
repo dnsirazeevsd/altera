@@ -1,0 +1,424 @@
+---
+import { SITE_INFO } from '../data/site';
+
+interface Props {
+  formType: 'request' | 'complaint' | 'review';
+  formId?: string;
+}
+
+const { formType, formId = `form-${formType}` } = Astro.props;
+
+const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const isDev = import.meta.env.DEV;
+const canAttemptSubmit = Boolean(formEndpoint) || isDev;
+
+const copy = {
+  request: {
+    heading: 'Обратная связь',
+    submitLabel: 'Отправить заявку',
+    fileLabel: 'Загрузить документ/ы (до 20 Мб.)',
+    fileHint: '* Прикрепите пожалуйста свой План-график и/или заполненную заявку.',
+    allowUpload: true,
+    showCompanyAndContactSeparate: false,
+  },
+  complaint: {
+    heading: 'Направить жалобу (претензию)',
+    submitLabel: 'Отправить жалобу',
+    fileLabel: '',
+    fileHint:
+      '* порядок обращения с жалобами (претензиями) доступны всем заинтересованным сторонам по запросу на электронную почту.',
+    allowUpload: false,
+    showCompanyAndContactSeparate: true,
+  },
+  review: {
+    heading: 'Ваш отзыв о нашей работе',
+    submitLabel: 'Оставить отзыв',
+    fileLabel: 'Загрузить анкету (до 20 Мб.)',
+    fileHint:
+      'Для того чтобы корректно оставить отзыв, просим вас заполнить анкету удовлетворенности по форме представленной ниже и поставить подпись с печатью. Скан копию просим прикрепить к форме обратной связи.',
+    allowUpload: true,
+    showCompanyAndContactSeparate: false,
+  },
+}[formType];
+---
+
+<div
+  class="rounded-[6px] border border-[#E2E8F0] bg-white p-6 sm:p-8"
+  data-altera-form-wrapper
+  data-form-type={formType}
+  data-endpoint={formEndpoint}
+  data-is-dev={isDev ? 'true' : 'false'}
+>
+  <h2 class="text-xl font-bold text-[#0F172A]">{copy.heading}</h2>
+
+  {isDev && !formEndpoint && (
+    <div
+      role="status"
+      class="mt-4 rounded-[4px] border border-[#F59E0B] bg-[#FFFBEB] p-3.5 text-xs leading-relaxed text-[#78350F]"
+    >
+      <strong class="font-semibold">[Режим разработки · DEV MOCK]</strong>: серверный обработчик не подключён. В этой среде форма проверяет поля локально и не отправляет реальные данные. В production-сборке без настроенного обработчика отправка отключена.
+    </div>
+  )}
+
+  {!isDev && !formEndpoint && (
+    <div
+      role="status"
+      class="mt-4 rounded-[4px] border border-[#CBD5E1] bg-[#F8FAFC] p-4 text-xs leading-relaxed text-[#0F172A]"
+    >
+      <p class="font-semibold">
+        Онлайн-отправка формы временно отключена до подключения серверного обработчика.
+      </p>
+      <p class="mt-1.5 text-[#334155]">
+        Направьте заявку, жалобу или заполненную анкету напрямую по электронной почте{' '}
+        <a href={`mailto:${SITE_INFO.email}`} class="font-mono font-semibold text-[#1E3A8A] underline underline-offset-2">
+          {SITE_INFO.email}
+        </a>{' '}
+        или позвоните по телефонам:{' '}
+        <a href={SITE_INFO.phones[0].href} class="font-mono font-medium text-[#1E3A8A] hover:underline">
+          {SITE_INFO.phones[0].display}
+        </a>
+        ,{' '}
+        <a href={SITE_INFO.phones[1].href} class="font-mono font-medium text-[#1E3A8A] hover:underline">
+          {SITE_INFO.phones[1].display}
+        </a>
+        .
+      </p>
+    </div>
+  )}
+
+  <form
+    id={formId}
+    method="post"
+    action={formEndpoint || undefined}
+    enctype={copy.allowUpload ? 'multipart/form-data' : 'application/x-www-form-urlencoded'}
+    novalidate
+    class="mt-6 space-y-5"
+  >
+    <input type="hidden" name="formType" value={formType} />
+
+    <!-- Поле защиты от автоматических отправок (honeypot) -->
+    <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+      <label for={`${formId}-website`}>Не заполняйте это поле</label>
+      <input
+        id={`${formId}-website`}
+        type="text"
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    {copy.showCompanyAndContactSeparate ? (
+      <>
+        <div>
+          <label for={`${formId}-email`} class="block text-sm font-medium text-[#0F172A]">
+            Ваш email <span class="text-[#B91C1C]" aria-hidden="true">*</span>
+          </label>
+          <input
+            id={`${formId}-email`}
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#64748B]"
+            placeholder="name@company.ru"
+          />
+        </div>
+
+        <div>
+          <label for={`${formId}-phone`} class="block text-sm font-medium text-[#0F172A]">
+            Контактный номер телефона <span class="text-[#B91C1C]" aria-hidden="true">*</span>
+          </label>
+          <input
+            id={`${formId}-phone`}
+            name="phone"
+            type="tel"
+            required
+            autocomplete="tel"
+            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 font-mono text-sm text-[#0F172A] placeholder:text-[#64748B]"
+            placeholder="+7 (___) ___-__-__"
+          />
+        </div>
+
+        <div>
+          <label for={`${formId}-company`} class="block text-sm font-medium text-[#0F172A]">
+            Название компании <span class="text-[#B91C1C]" aria-hidden="true">*</span>
+          </label>
+          <input
+            id={`${formId}-company`}
+            name="company"
+            type="text"
+            required
+            autocomplete="organization"
+            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A]"
+          />
+        </div>
+
+        <div>
+          <label for={`${formId}-person`} class="block text-sm font-medium text-[#0F172A]">
+            ФИО представителя организации <span class="text-[#B91C1C]" aria-hidden="true">*</span>
+          </label>
+          <input
+            id={`${formId}-person`}
+            name="representative"
+            type="text"
+            required
+            autocomplete="name"
+            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A]"
+          />
+        </div>
+
+        <div>
+          <label for={`${formId}-message`} class="block text-sm font-medium text-[#0F172A]">
+            Суть жалобы <span class="text-[#B91C1C]" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            id={`${formId}-message`}
+            name="message"
+            rows="4"
+            required
+            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A]"
+          ></textarea>
+          <p class="mt-1.5 text-xs text-[#475569]">{copy.fileHint}</p>
+        </div>
+      </>
+    ) : (
+      <>
+        <div>
+          <label for={`${formId}-name`} class="block text-sm font-medium text-[#0F172A]">
+            Название компании или ваше имя <span class="text-[#B91C1C]" aria-hidden="true">*</span>
+          </label>
+          <input
+            id={`${formId}-name`}
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A]"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for={`${formId}-email`} class="block text-sm font-medium text-[#0F172A]">
+              Укажите ваш Email <span class="text-[#B91C1C]" aria-hidden="true">*</span>
+            </label>
+            <input
+              id={`${formId}-email`}
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A]"
+              placeholder="name@company.ru"
+            />
+          </div>
+
+          <div>
+            <label for={`${formId}-phone`} class="block text-sm font-medium text-[#0F172A]">
+              Укажите ваш номер телефона <span class="text-[#B91C1C]" aria-hidden="true">*</span>
+            </label>
+            <input
+              id={`${formId}-phone`}
+              name="phone"
+              type="tel"
+              required
+              autocomplete="tel"
+              class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 font-mono text-sm text-[#0F172A]"
+              placeholder="+7 (___) ___-__-__"
+            />
+          </div>
+        </div>
+
+        {copy.allowUpload && (
+          <div>
+            <label for={`${formId}-files`} class="block text-sm font-medium text-[#0F172A]">
+              {copy.fileLabel}
+            </label>
+            <input
+              id={`${formId}-files`}
+              name="files"
+              type="file"
+              multiple={formType === 'request'}
+              accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip"
+              class="mt-1.5 block w-full rounded-[4px] border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 text-xs text-[#0F172A] file:mr-3 file:rounded-[3px] file:border-0 file:bg-[#1E3A8A] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#172554]"
+            />
+            <p class="mt-1.5 text-xs text-[#475569]">{copy.fileHint}</p>
+            <p class="mt-1 font-mono text-[11px] text-[#475569]">
+              Допустимые форматы: PDF, DOC, DOCX, XLS, XLSX, JPG, PNG, ZIP · максимум 20 МБ на файл.
+            </p>
+          </div>
+        )}
+      </>
+    )}
+
+    <!-- Отдельный чекбокс согласия на обработку персональных данных (заранее НЕ отмечен) -->
+    <div class="rounded-[4px] border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+      <label class="flex items-start gap-3 text-xs leading-relaxed text-[#0F172A] cursor-pointer">
+        <input
+          type="checkbox"
+          name="pdConsent"
+          required
+          class="mt-0.5 h-4 w-4 shrink-0 rounded-[2px] border-[#94A3B8] text-[#1E3A8A]"
+        />
+        <span>
+          Я даю{' '}
+          <a href="/soglasie-na-obrabotku-pd" class="font-medium text-[#1E3A8A] underline underline-offset-2">
+            согласие на обработку персональных данных
+          </a>{' '}
+          (требует проверки юристом) в соответствии с{' '}
+          <a href="/politika-obrabotki-personalnykh-dannykh" class="font-medium text-[#1E3A8A] underline underline-offset-2">
+            Политикой обработки персональных данных
+          </a>
+          . <span class="text-[#B91C1C]" aria-hidden="true">*</span>
+        </span>
+      </label>
+    </div>
+
+    <!-- Зона ошибок валидации / статуса -->
+    <div
+      data-form-feedback
+      role="alert"
+      aria-live="assertive"
+      class="hidden rounded-[4px] border p-3.5 text-xs leading-relaxed"
+    ></div>
+
+    <div class="flex flex-wrap items-center gap-4">
+      <button
+        type="submit"
+        disabled={!canAttemptSubmit}
+        aria-disabled={!canAttemptSubmit ? 'true' : undefined}
+        class:list={[
+          'lab-transition rounded-[4px] px-5 py-2.5 text-sm font-semibold text-white',
+          canAttemptSubmit
+            ? 'bg-[#1E3A8A] hover:bg-[#172554]'
+            : 'cursor-not-allowed bg-[#94A3B8]',
+        ]}
+      >
+        {copy.submitLabel}
+      </button>
+
+      {!canAttemptSubmit && (
+        <span class="text-xs text-[#475569]">
+          Отправка отключена — используйте <a href={`mailto:${SITE_INFO.email}`} class="font-mono text-[#1E3A8A] underline">{SITE_INFO.email}</a>
+        </span>
+      )}
+    </div>
+  </form>
+</div>
+
+<script>
+  const MAX_BYTES = 20 * 1024 * 1024;
+  const ALLOWED_EXT = new Set(['pdf', 'doc', 'docx', 'xls', 'xlsx', 'jpg', 'jpeg', 'png', 'zip']);
+
+  document.querySelectorAll<HTMLElement>('[data-altera-form-wrapper]').forEach((wrapper) => {
+    const form = wrapper.querySelector<HTMLFormElement>('form');
+    const feedback = wrapper.querySelector<HTMLElement>('[data-form-feedback]');
+    const endpoint = wrapper.getAttribute('data-endpoint') || '';
+    const isDev = wrapper.getAttribute('data-is-dev') === 'true';
+
+    if (!form || !feedback) return;
+
+    function showFeedback(type: 'error' | 'dev-mock' | 'success', html: string) {
+      feedback!.classList.remove(
+        'hidden',
+        'border-[#DC2626]',
+        'bg-[#FEF2F2]',
+        'text-[#991B1B]',
+        'border-[#F59E0B]',
+        'bg-[#FFFBEB]',
+        'text-[#78350F]',
+        'border-[#10B981]',
+        'bg-[#ECFDF5]',
+        'text-[#065F46]',
+      );
+
+      if (type === 'error') {
+        feedback!.classList.add('border-[#DC2626]', 'bg-[#FEF2F2]', 'text-[#991B1B]');
+      } else if (type === 'dev-mock') {
+        feedback!.classList.add('border-[#F59E0B]', 'bg-[#FFFBEB]', 'text-[#78350F]');
+      } else {
+        feedback!.classList.add('border-[#10B981]', 'bg-[#ECFDF5]', 'text-[#065F46]');
+      }
+      feedback!.innerHTML = html;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // В production без реального обработчика никогда не имитируем отправку
+      if (!endpoint && !isDev) {
+        showFeedback(
+          'error',
+          'Онлайн-отправка отключена до подключения серверного обработчика. Пожалуйста, направьте обращение на l.altera@yandex.ru.',
+        );
+        return;
+      }
+
+      const honeypot = form.querySelector<HTMLInputElement>('input[name="website"]');
+      if (honeypot && honeypot.value.trim() !== '') {
+        showFeedback('error', 'Обнаружено заполнение скрытого служебного поля.');
+        return;
+      }
+
+      const errors: string[] = [];
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]').forEach((field) => {
+        if (field instanceof HTMLInputElement && field.type === 'checkbox') {
+          if (!field.checked) {
+            errors.push('Необходимо отметить согласие на обработку персональных данных.');
+          }
+          return;
+        }
+        const val = field.value.trim();
+        if (!val) {
+          const label = form.querySelector(`label[for="${field.id}"]`)?.textContent?.replace('*', '').trim() || 'Поле';
+          errors.push(`Заполните обязательное поле: «${label}».`);
+          return;
+        }
+        if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          errors.push('Проверьте корректность адреса электронной почты.');
+        }
+      });
+
+      const fileInput = form.querySelector<HTMLInputElement>('input[type="file"]');
+      if (fileInput?.files && fileInput.files.length > 0) {
+        for (const file of Array.from(fileInput.files)) {
+          const ext = file.name.split('.').pop()?.toLowerCase() || '';
+          if (!ALLOWED_EXT.has(ext)) {
+            errors.push(`Недопустимый формат файла «${file.name}». Разрешены: PDF, DOC, DOCX, XLS, XLSX, JPG, PNG, ZIP.`);
+          }
+          if (file.size > MAX_BYTES) {
+            errors.push(`Файл «${file.name}» превышает лимит 20 МБ.`);
+          }
+        }
+      }
+
+      if (errors.length > 0) {
+        const list = errors.map((err) => `<li>${err}</li>`).join('');
+        showFeedback('error', `<strong>Проверьте форму:</strong><ul class="mt-1 list-disc pl-4">${list}</ul>`);
+        return;
+      }
+
+      if (!endpoint && isDev) {
+        showFeedback(
+          'dev-mock',
+          '<strong>[DEV MOCK — НЕ РЕАЛЬНАЯ ОТПРАВКА]:</strong> клиентская валидация пройдена. Серверный эндпоинт в этой среде не подключён, реальная отправка не производилась.',
+        );
+        return;
+      }
+
+      try {
+        const formData = new FormData(form);
+        const res = await fetch(endpoint, { method: 'POST', body: formData });
+        if (!res.ok) {
+          showFeedback('error', `Ошибка сервера (код ${res.status}). Попробуйте позже или напишите на l.altera@yandex.ru.`);
+          return;
+        }
+        showFeedback('success', 'Обращение успешно принято сервером.');
+        form.reset();
+      } catch {
+        showFeedback('error', 'Сбой сети при отправке формы. Свяжитесь с нами по электронной почте l.altera@yandex.ru.');
+      }
+    });
+  });
+</script>

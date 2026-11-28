@@ -1,0 +1,85 @@
+---
+interface Props {
+  label: string;
+  fileName: string;
+  aspectClass?: string;
+  sourceUrl?: string;
+  variant?: 'photo' | 'document' | 'logo' | 'client-logo';
+  compact?: boolean;
+}
+
+const {
+  label,
+  fileName,
+  aspectClass = 'aspect-[4/3]',
+  sourceUrl,
+  variant = 'photo',
+  compact = false,
+} = Astro.props;
+---
+
+{variant === 'client-logo' ? (
+  <figure class="client-logo-card flex h-full flex-col justify-between rounded-[4px] border border-[#E2E8F0] bg-white p-3">
+    <div
+      class="flex aspect-[3/2] w-full flex-col items-center justify-center rounded-[3px] border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-2 text-center"
+      role="img"
+      aria-label={`${label}: ${fileName} (ожидается локальный файл в assets/)`}
+    >
+      <span class="font-mono text-[10px] font-medium text-[#475569]">Логотип · TODO</span>
+      <span class="mt-1 break-all font-mono text-[10px] text-[#0F172A]">{fileName}</span>
+    </div>
+    <figcaption class="mt-2 flex items-center justify-between gap-2 text-[11px] text-[#475569]">
+      <span class="font-mono">пропорции TODO</span>
+      {sourceUrl && (
+        <a
+          href={sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-[#1E3A8A] underline underline-offset-2 hover:text-[#172554]"
+        >
+          Файл
+        </a>
+      )}
+    </figcaption>
+  </figure>
+) : (
+  <figure class="w-full">
+    <div
+      class:list={[
+        'relative flex w-full flex-col justify-between overflow-hidden rounded-[4px] border border-[#E2E8F0] bg-[#F8FAFC] text-left',
+        compact ? 'p-2.5' : 'p-3.5',
+        aspectClass,
+      ]}
+      role="img"
+      aria-label={`${label} (плейсхолдер до загрузки файла ${fileName})`}
+    >
+      <div class="flex flex-wrap items-start justify-between gap-1.5">
+        <span class="inline-block rounded-[3px] border border-[#CBD5E1] bg-white px-2 py-0.5 font-mono text-[11px] text-[#334155]">
+          {variant === 'document' ? 'Скан документа · TODO' : variant === 'logo' ? 'SVG · TODO' : 'Фото · TODO'}
+        </span>
+        <span class="font-mono text-[11px] text-[#475569]">пропорции TODO</span>
+      </div>
+
+      <div class={compact ? 'my-auto py-2' : 'my-auto py-3'}>
+        <p class:list={['font-medium text-[#0F172A] break-words', compact ? 'text-xs' : 'text-sm']}>
+          {label}
+        </p>
+        <p class="mt-1 font-mono text-[11px] text-[#475569] break-all">{fileName}</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-2 text-[11px] text-[#475569]">
+        <span>Ожидается файл в <code class="font-mono text-[#0F172A]">assets/</code></span>
+        {sourceUrl && (
+          <a
+            href={sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-[#1E3A8A] underline underline-offset-2 hover:text-[#172554]"
+          >
+            Исходник на altera-lab.ru
+          </a>
+        )}
+      </div>
+    </div>
+  </figure>
+)}
