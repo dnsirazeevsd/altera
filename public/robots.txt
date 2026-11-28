@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /api/
+Allow: /
+
+Host: https://altera-lab.ru
+Sitemap: https://altera-lab.ru/sitemap.xml

@@ -1,0 +1,50 @@
+RewriteEngine On
+
+# Дубль главной страницы Joomla
+RewriteRule ^about-us/?$ / [R=301,L]
+
+# Старый раздел контактов -> блок контактов на главной
+RewriteRule ^kontakty/?$ /#contacts [R=301,L,NE]
+
+# Системные query-URL Joomla (?view=article&id=...)
+RewriteCond %{QUERY_STRING} (^|&)view=article(&|$)
+RewriteCond %{QUERY_STRING} (^|&)id=1(:|&|$)
+RewriteRule ^$ /? [R=301,L]
+
+RewriteCond %{QUERY_STRING} (^|&)view=article(&|$)
+RewriteCond %{QUERY_STRING} (^|&)id=2(:|&|$)
+RewriteRule ^$ /uslugi? [R=301,L]
+
+RewriteCond %{QUERY_STRING} (^|&)view=article(&|$)
+RewriteCond %{QUERY_STRING} (^|&)id=3(:|&|$)
+RewriteRule ^$ /politika-obrabotki-personalnykh-dannykh? [R=301,L]
+
+RewriteCond %{QUERY_STRING} (^|&)view=article(&|$)
+RewriteCond %{QUERY_STRING} (^|&)id=4(:|&|$)
+RewriteRule ^$ /forma-zayavki? [R=301,L]
+
+RewriteCond %{QUERY_STRING} (^|&)view=article(&|$)
+RewriteCond %{QUERY_STRING} (^|&)id=5(:|&|$)
+RewriteRule ^$ /zhaloby? [R=301,L]
+
+RewriteCond %{QUERY_STRING} (^|&)view=article(&|$)
+RewriteCond %{QUERY_STRING} (^|&)id=6(:|&|$)
+RewriteRule ^$ /otzyvy? [R=301,L]
+
+RewriteCond %{QUERY_STRING} (^|&)view=article(&|$)
+RewriteCond %{QUERY_STRING} (^|&)id=7(:|&|$)
+RewriteRule ^$ /about-us/attestat-akkreditatsii? [R=301,L]
+
+RewriteCond %{QUERY_STRING} (^|&)view=article(&|$)
+RewriteCond %{QUERY_STRING} (^|&)id=8(:|&|$)
+RewriteRule ^$ /about-us/rukovodstvo-laboratorii/irisova-yuliya-ivanovna? [R=301,L]
+
+RewriteCond %{QUERY_STRING} (^|&)view=article(&|$)
+RewriteCond %{QUERY_STRING} (^|&)id=9(:|&|$)
+RewriteRule ^$ /about-us/rukovodstvo-laboratorii/bilyalova-regina-renatovna? [R=301,L]
+
+RewriteCond %{QUERY_STRING} (^|&)view=article(&|$)
+RewriteCond %{QUERY_STRING} (^|&)id=10(:|&|$)
+RewriteRule ^$ /about-us/rukovodstvo-laboratorii/garaeva-gulnara-radikovna? [R=301,L]
+
+ErrorDocument 404 /404.html

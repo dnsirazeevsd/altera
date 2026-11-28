@@ -1,0 +1,125 @@
+---
+import { SITE_INFO } from '../data/site';
+---
+
+<footer id="contacts" class="border-t border-[#1E293B] bg-[#090D16] text-slate-300">
+  <div class="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <!-- Организация и реквизиты -->
+      <div class="space-y-4 lg:col-span-4">
+        <div class="flex items-center gap-3">
+          <svg class="h-9 w-9 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="4" fill="#0F172A" stroke="#1E293B" />
+            <path d="M10.5 26L18 9.5L25.5 26" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M13.5 20.5H22.5" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <div>
+            <div class="text-base font-bold text-white">{SITE_INFO.companyName}</div>
+            <div class="text-xs text-slate-400">{SITE_INFO.descriptor}</div>
+          </div>
+        </div>
+
+        <dl class="space-y-1.5 border-t border-slate-800/90 pt-4 text-xs text-slate-300">
+          <div class="flex gap-2">
+            <dt class="text-slate-400">Аттестат:</dt>
+            <dd class="font-mono font-medium text-white">{SITE_INFO.accreditationNumber}</dd>
+          </div>
+          <div class="flex gap-2">
+            <dt class="text-slate-400">Стандарт:</dt>
+            <dd class="font-mono text-slate-200">{SITE_INFO.standard}</dd>
+          </div>
+          <div class="flex gap-2">
+            <dt class="text-slate-400">ИНН / ОГРН:</dt>
+            <dd class="font-mono text-slate-200">{SITE_INFO.inn} / {SITE_INFO.ogrn}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Контакты и адреса -->
+      <div class="space-y-3 text-xs lg:col-span-4">
+        <h2 class="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+          Контакты и адреса
+        </h2>
+        <div class="space-y-1.5 font-mono text-sm">
+          <div>
+            <a href={SITE_INFO.phones[0].href} class="text-white transition-colors hover:text-blue-300">
+              {SITE_INFO.phones[0].display}
+            </a>
+          </div>
+          <div>
+            <a href={SITE_INFO.phones[1].href} class="text-white transition-colors hover:text-blue-300">
+              {SITE_INFO.phones[1].display}
+            </a>
+          </div>
+          <div>
+            <a
+              href={`mailto:${SITE_INFO.email}`}
+              class="text-blue-300 underline underline-offset-4 transition-colors hover:text-white"
+            >
+              {SITE_INFO.email}
+            </a>
+          </div>
+        </div>
+        <div class="space-y-2 border-t border-slate-800/90 pt-3 text-slate-300 leading-relaxed">
+          <div>
+            <span class="block text-[11px] font-semibold text-slate-400">Офис</span>
+            <span>{SITE_INFO.officeAddress}</span>
+          </div>
+          <div>
+            <span class="block text-[11px] font-semibold text-slate-400">Место осуществления деятельности</span>
+            <span>{SITE_INFO.activityAddress}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Разделы сайта -->
+      <div class="space-y-3 text-xs lg:col-span-2">
+        <h2 class="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+          Разделы сайта
+        </h2>
+        <ul class="space-y-2 text-sm text-slate-300">
+          <li><a href="/" class="transition-colors hover:text-white">О нас (Главная)</a></li>
+          <li><a href="/about-us/attestat-akkreditatsii" class="transition-colors hover:text-white">Аттестат аккредитации</a></li>
+          <li><a href="/about-us/rukovodstvo-laboratorii" class="transition-colors hover:text-white">Руководство лаборатории</a></li>
+          <li><a href="/uslugi" class="transition-colors hover:text-white">Услуги</a></li>
+          <li><a href="/forma-zayavki" class="transition-colors hover:text-white">Форма заявки</a></li>
+          <li><a href="/zhaloby" class="transition-colors hover:text-white">Жалобы</a></li>
+          <li><a href="/otzyvy" class="transition-colors hover:text-white">Отзывы</a></li>
+        </ul>
+      </div>
+
+      <!-- Правовая информация -->
+      <div class="space-y-3 text-xs lg:col-span-2">
+        <h2 class="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+          Правовые документы
+        </h2>
+        <ul class="space-y-2 text-sm text-slate-300">
+          <li>
+            <a href="/politika-obrabotki-personalnykh-dannykh" class="transition-colors hover:text-white">
+              Политика обработки персональных данных
+            </a>
+          </li>
+          <li>
+            <a href="/soglasie-na-obrabotku-pd" class="transition-colors hover:text-white">
+              Согласие на обработку персональных данных
+            </a>
+          </li>
+        </ul>
+        <div class="pt-2">
+          <button
+            type="button"
+            id="open-cookie-settings"
+            class="lab-transition rounded-[4px] border border-slate-700 bg-[#0F172A] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-500 hover:text-white"
+          >
+            Настройки cookie и аналитики
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800/90 pt-6 text-xs text-slate-400">
+      <p>© ООО «Альтера», 2026. Испытательная лаборатория (<span class="font-mono text-slate-300">{SITE_INFO.accreditationNumber}</span>).</p>
+      <p>Деятельность по испытаниям и измерениям осуществляется в пределах утверждённой области аккредитации.</p>
+    </div>
+  </div>
+</footer>

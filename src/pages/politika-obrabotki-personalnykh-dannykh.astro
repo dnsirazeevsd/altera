@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_INFO } from '../data/site';
+
+const policySections = [
+  { id: 'sec-1', label: '1. Общие положения' },
+  { id: 'sec-2', label: '2. Цели сбора ПДн' },
+  { id: 'sec-3', label: '3. Перечень данных' },
+  { id: 'sec-4', label: '4. Методы и сроки' },
+  { id: 'sec-5', label: '5. Передача третьим лицам' },
+  { id: 'sec-6', label: '6. Права пользователей' },
+  { id: 'sec-7', label: '7. Защита данных' },
+  { id: 'sec-8', label: '8. Изменения в политике' },
+  { id: 'sec-9', label: '9. Контактная информация' },
+];
+---
+
+<BaseLayout
+  title="Политика обработки персональных данных - Альтера - испытательная лаборатория"
+  description="Политика обработки персональных данных ООО «Альтера» (ИНН 1650344177, ОГРН 1171690014473) в соответствии с Федеральным законом № 152-ФЗ."
+  canonicalPath="/politika-obrabotki-personalnykh-dannykh"
+>
+  <main id="main-content">
+    <section class="border-b border-[#E2E8F0] bg-white">
+      <div class="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 space-y-3">
+        <p class="font-mono text-xs font-semibold text-[#1E3A8A]">152-ФЗ · Оператор персональных данных</p>
+        <h1 class="text-3xl font-bold text-[#0F172A] sm:text-4xl">
+          Политика обработки персональных данных
+        </h1>
+        <p class="max-w-3xl text-sm leading-relaxed text-[#334155]">
+          <strong>ООО "Альтера"</strong> (ИНН <span class="font-mono">1650344177</span>, ОГРН <span class="font-mono">1171690014473</span>), далее – Оператор, уважает права и свободы пользователей сайта <strong>altera-lab.ru</strong> и обязуется соблюдать конфиденциальность и безопасность их персональных данных.
+        </p>
+      </div>
+    </section>
+
+    <div class="bg-[#F8FAFC] py-10 sm:py-14">
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <aside class="hidden lg:block lg:col-span-3 lg:sticky lg:top-22" aria-label="Разделы Политики">
+            <div class="rounded-[4px] border border-[#E2E8F0] bg-white p-4 space-y-2.5">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569]">
+                Содержание документа
+              </p>
+              <nav class="flex flex-col gap-1 text-xs">
+                {policySections.map((sec) => (
+                  <a
+                    href={`#${sec.id}`}
+                    class="rounded-[3px] px-2.5 py-1.5 text-[#334155] transition-colors hover:bg-[#F1F5F9] hover:text-[#1E3A8A]"
+                  >
+                    {sec.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </aside>
+
+          <div class="space-y-8 lg:col-span-9">
+            <article class="rounded-[4px] border border-[#E2E8F0] bg-white p-6 sm:p-10 space-y-6 text-sm leading-relaxed text-[#334155]">
+              <section id="sec-1" class="scroll-mt-24 space-y-2">
+                <h2 class="text-lg font-bold text-[#0F172A]">1. Общие положения</h2>
+                <p>
+                  Настоящая политика разработана в соответствии с Федеральным законом №152-ФЗ "О персональных данных" и определяет порядок сбора, хранения, обработки и защиты персональных данных.
+                </p>
+              </section>
+
+              <section id="sec-2" class="scroll-mt-24 space-y-2 border-t border-[#F1F5F9] pt-5">
+                <h2 class="text-lg font-bold text-[#0F172A]">2. Цели сбора персональных данных</h2>
+                <p>Оператор обрабатывает персональные данные пользователей сайта для следующих целей:</p>
+                <ul class="list-disc space-y-1 pl-5">
+                  <li>Обратная связь с пользователями;</li>
+                  <li>Оформление заявок и заключение договоров;</li>
+                  <li>Улучшение качества предоставляемых услуг;</li>
+                  <li>Отправка информационных и рекламных материалов (с согласия пользователя).</li>
+                </ul>
+              </section>
+
+              <section id="sec-3" class="scroll-mt-24 space-y-2 border-t border-[#F1F5F9] pt-5">
+                <h2 class="text-lg font-bold text-[#0F172A]">3. Перечень обрабатываемых данных</h2>
+                <p>Мы можем собирать и обрабатывать следующие персональные данные:</p>
+                <ul class="list-disc space-y-1 pl-5">
+                  <li>ФИО;</li>
+                  <li>Контактный номер телефона;</li>
+                  <li>Email;</li>
+                  <li>Другая информация, предоставляемая пользователем добровольно.</li>
+                </ul>
+              </section>
+
+              <section id="sec-4" class="scroll-mt-24 space-y-2 border-t border-[#F1F5F9] pt-5">
+                <h2 class="text-lg font-bold text-[#0F172A]">4. Методы и сроки обработки данных</h2>
+                <p>
+                  Обработка персональных данных осуществляется с использованием автоматизированных и неавтоматизированных методов. Данные хранятся в течение срока, необходимого для достижения указанных целей, но не дольше 5 лет, если иное не предусмотрено законодательством.
+                </p>
+              </section>
+
+              <section id="sec-5" class="scroll-mt-24 space-y-2 border-t border-[#F1F5F9] pt-5">
+                <h2 class="text-lg font-bold text-[#0F172A]">5. Передача данных третьим лицам</h2>
+                <p>
+                  Персональные данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ.
+                </p>
+              </section>
+
+              <section id="sec-6" class="scroll-mt-24 space-y-2 border-t border-[#F1F5F9] pt-5">
+                <h2 class="text-lg font-bold text-[#0F172A]">6. Права пользователей</h2>
+                <p>Пользователи имеют право:</p>
+                <ul class="list-disc space-y-1 pl-5">
+                  <li>Запрашивать информацию о своих персональных данных;</li>
+                  <li>Требовать их обновления, исправления или удаления;</li>
+                  <li>Отозвать согласие на обработку персональных данных.</li>
+                </ul>
+                <p>
+                  Для реализации своих прав пользователь может обратиться по email:{' '}
+                  <a href={`mailto:${SITE_INFO.emailPolicyCase}`} class="font-mono font-semibold text-[#1E3A8A] underline">
+                    {SITE_INFO.emailPolicyCase}
+                  </a>.
+                </p>
+              </section>
+
+              <section id="sec-7" class="scroll-mt-24 space-y-2 border-t border-[#F1F5F9] pt-5">
+                <h2 class="text-lg font-bold text-[#0F172A]">7. Защита персональных данных</h2>
+                <p>
+                  Оператор принимает необходимые меры для защиты персональных данных от несанкционированного доступа, утраты и распространения.
+                </p>
+              </section>
+
+              <section id="sec-8" class="scroll-mt-24 space-y-2 border-t border-[#F1F5F9] pt-5">
+                <h2 class="text-lg font-bold text-[#0F172A]">8. Изменения в политике</h2>
+                <p>
+                  Оператор оставляет за собой право вносить изменения в настоящую политику. Актуальная версия всегда доступна на сайте <strong>altera-lab.ru</strong>.
+                </p>
+              </section>
+
+              <section id="sec-9" class="scroll-mt-24 space-y-2 border-t border-[#F1F5F9] pt-5">
+                <h2 class="text-lg font-bold text-[#0F172A]">9. Контактная информация</h2>
+                <p>
+                  По вопросам, связанным с обработкой персональных данных, можно связаться с Оператором по email:{' '}
+                  <a href={`mailto:${SITE_INFO.emailPolicyCase}`} class="font-mono font-semibold text-[#1E3A8A] underline">
+                    {SITE_INFO.emailPolicyCase}
+                  </a>.
+                </p>
+              </section>
+            </article>
+
+            <!-- Отдельный блок предлагаемых юридических дополнений без изменения исходного текста выше -->
+            <aside
+              aria-labelledby="policy-draft-edits-title"
+              class="rounded-[4px] border border-[#F59E0B] bg-[#FFFBEB] p-6 sm:p-8 space-y-4 text-xs leading-relaxed text-[#78350F]"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#FCD34D] pb-3">
+                <h2 id="policy-draft-edits-title" class="text-base font-bold text-[#78350F]">
+                  Предлагаемые дополнения к Политике (требует проверки юристом)
+                </h2>
+                <span class="rounded bg-[#FDE68A] px-2.5 py-0.5 font-mono text-[11px] font-semibold">
+                  ЧЕРНОВИК
+                </span>
+              </div>
+
+              <p>
+                Исходный текст Политики выше сохранён без изменений. Перед публикацией в production юристу рекомендуется рассмотреть следующие дополнения:
+              </p>
+
+              <ul class="list-disc space-y-2 pl-5">
+                <li>
+                  <strong>К преамбуле и разделу 1:</strong> добавить точный юридический адрес оператора (в выписке ФСА указан <span class="font-mono">423818, г. Набережные Челны, пр. Мира, д. 76, комната 4</span>) и адрес места осуществления деятельности, а также подтверждение хранения и обработки ПДн с использованием баз данных на территории РФ (ч. 5 ст. 18 152-ФЗ).
+                </li>
+                <li>
+                  <strong>К разделу 3 и разделу 5 (cookie и Яндекс.Метрика {SITE_INFO.metrikaId}):</strong> отразить сбор технических cookie/метрических данных и поручение обработки аналитики ООО «ЯНДЕКС» (при наличии согласия пользователя через cookie-баннер). На данном сайте скрипт Яндекс.Метрики заблокирован до выбора «Принять аналитику».
+                </li>
+                <li>
+                  <strong>К разделу 4:</strong> уточнить сроки хранения прикрепляемых файлов к заявкам и анкетам, порядок уничтожения ПДн после достижения цели обработки или отзыва согласия.
+                </li>
+                <li>
+                  <strong>Раздельное согласие:</strong> оформлено отдельной страницей <a href="/soglasie-na-obrabotku-pd" class="font-semibold underline">Согласие на обработку персональных данных</a>.
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

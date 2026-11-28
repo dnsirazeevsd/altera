@@ -1,0 +1,255 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AssetSlot from '../components/AssetSlot.astro';
+import TestedObjectIcon from '../components/TestedObjectIcon.astro';
+import DocumentViewerModal from '../components/DocumentViewerModal.astro';
+import ServiceRequestForm from '../components/ServiceRequestForm.astro';
+import {
+  SITE_INFO,
+  USLUGI_SECTIONS,
+  ACCREDITATION_DOCUMENTS,
+  GROUP_LABELS_MAP,
+} from '../data/site';
+---
+
+<BaseLayout
+  title="Услуги - Альтера - испытательная лаборатория"
+  description="Наши услуги: исследование воды, анализ атмосферного воздуха и промышленных выбросов, исследования почвы, исследование отходов, токсичность воды и почвы. Аттестат RA.RU.21НЕ76."
+  canonicalPath="/uslugi"
+>
+  <main id="main-content">
+    <section class="border-b border-[#E2E8F0] bg-white">
+      <div class="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 space-y-4">
+        <p class="font-mono text-xs font-semibold text-[#1E3A8A]">
+          {SITE_INFO.accreditationNumber} · {SITE_INFO.standard}
+        </p>
+        <h1 class="text-3xl font-bold text-[#0F172A] sm:text-4xl lg:text-5xl">Наши услуги</h1>
+        <p class="max-w-3xl text-base leading-relaxed text-[#334155]">
+          {SITE_INFO.uslugiIntro}
+        </p>
+        <div class="pt-1 flex flex-wrap gap-3">
+          <a
+            href="#request-form"
+            class="lab-transition inline-flex items-center justify-center rounded-[4px] bg-[#1E3A8A] px-6 py-3 text-sm font-semibold text-white hover:bg-[#172554]"
+          >
+            Заказать услуги
+          </a>
+          <a
+            href="/about-us/attestat-akkreditatsii"
+            class="lab-transition inline-flex items-center justify-center rounded-[4px] border border-[#CBD5E1] bg-white px-5 py-3 text-sm font-medium text-[#0F172A] hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+          >
+            Аттестат и область аккредитации
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-[#F8FAFC] py-10 sm:py-14">
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <!-- Полезное боковое оглавление -->
+          <aside class="hidden lg:block lg:col-span-3 lg:sticky lg:top-22" aria-label="Навигация по разделам услуг">
+            <div class="rounded-[4px] border border-[#E2E8F0] bg-white p-4 space-y-3">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#475569]">
+                Направления на странице
+              </p>
+              <nav class="flex flex-col gap-1 text-xs">
+                {USLUGI_SECTIONS.map((sec) => (
+                  <a
+                    href={`#${sec.id}`}
+                    class="rounded-[3px] px-2.5 py-2 font-medium text-[#334155] transition-colors hover:bg-[#F1F5F9] hover:text-[#1E3A8A]"
+                  >
+                    {sec.title}
+                  </a>
+                ))}
+                <a
+                  href="#uslugi-docs-title"
+                  class="mt-1 border-t border-[#F1F5F9] px-2.5 pt-2.5 pb-1.5 font-medium text-[#334155] hover:text-[#1E3A8A]"
+                >
+                  Аттестат и приложение
+                </a>
+                <a
+                  href="#request-form"
+                  class="px-2.5 py-1.5 font-semibold text-[#1E3A8A] hover:underline"
+                >
+                  Заявка на испытания ↓
+                </a>
+              </nav>
+            </div>
+          </aside>
+
+          <!-- Все 5 разделов услуг в исходных формулировках -->
+          <div class="space-y-6 lg:col-span-9">
+            {USLUGI_SECTIONS.map((sec) => (
+              <article
+                id={sec.id}
+                class="scroll-mt-24 rounded-[4px] border border-[#E2E8F0] bg-white p-6 sm:p-8"
+              >
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-start">
+                  <div class="md:col-span-5">
+                    <div class="overflow-hidden rounded-[4px] border border-[#E2E8F0] bg-[#F8FAFC]">
+                      <img
+                        src={sec.imageSourceUrl}
+                        alt={sec.imageCaption}
+                        loading="lazy"
+                        decoding="async"
+                        onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');"
+                        class="aspect-[4/3] w-full object-cover"
+                      />
+                      <div class="hidden">
+                        <AssetSlot
+                          caption={sec.imageCaption}
+                          sourceUrl={sec.imageSourceUrl}
+                          aspectClass="aspect-[4/3]"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="md:col-span-7 space-y-4">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      {sec.groups.map((gId) => (
+                        <span class="inline-flex items-center gap-1 rounded-[3px] border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-[#475569]">
+                          <TestedObjectIcon kind={gId} className="h-3 w-3 text-[#1E3A8A]" />
+                          <span>{GROUP_LABELS_MAP[gId]}</span>
+                        </span>
+                      ))}
+                    </div>
+
+                    <h2 class="text-xl sm:text-2xl font-bold text-[#0F172A]">{sec.title}</h2>
+                    <p class="text-sm leading-relaxed text-[#334155] sm:text-base">{sec.lead}</p>
+                    <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#0F172A]">
+                      {sec.bullets.map((bullet) => (
+                        <li>{bullet}</li>
+                      ))}
+                    </ul>
+                    {sec.closingNote && (
+                      <p class="text-sm leading-relaxed text-[#334155]">{sec.closingNote}</p>
+                    )}
+
+                    <div class="flex flex-wrap items-center gap-3 border-t border-[#F1F5F9] pt-3">
+                      <button
+                        type="button"
+                        data-uslugi-select={sec.linkedServiceId}
+                        data-uslugi-title={sec.title}
+                        class="lab-transition inline-flex items-center rounded-[4px] bg-[#1E3A8A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#172554] active:translate-y-[0.5px]"
+                      >
+                        Выбрать для заявки →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+
+            <p class="rounded-[4px] border border-[#E2E8F0] bg-white p-6 text-sm leading-relaxed text-[#334155]">
+              {SITE_INFO.uslugiOutro}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Аттестат и приложение -->
+    <section aria-labelledby="uslugi-docs-title" class="border-t border-[#E2E8F0] bg-white py-12 sm:py-16">
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 space-y-6">
+        <h2 id="uslugi-docs-title" class="text-2xl font-bold text-[#0F172A]">
+          Аттестат и приложение к аттестату аккредитации
+        </h2>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {ACCREDITATION_DOCUMENTS.slice(0, 2).map((doc) => (
+            <article class="flex flex-col justify-between overflow-hidden rounded-[4px] border border-[#E2E8F0] bg-white">
+              <button
+                type="button"
+                data-open-doc={doc.id}
+                class="group relative flex min-h-[240px] items-center justify-center bg-[#0F172A] p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
+                aria-label={`Открыть просмотр документа: ${doc.title}`}
+              >
+                <img
+                  src={doc.imageSourceUrl}
+                  alt={doc.altText}
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');"
+                  class="max-h-[240px] w-auto max-w-full rounded-[2px] bg-white object-contain shadow transition-transform duration-200 group-hover:scale-[1.02]"
+                />
+                <div class="hidden w-full max-w-[180px] aspect-[3/4] flex-col justify-between rounded-[2px] border border-slate-300 bg-white p-4 text-left text-[#0F172A] shadow">
+                  <span class="font-mono text-[10px] text-[#1E3A8A]">{SITE_INFO.accreditationNumber}</span>
+                  <span class="text-xs font-bold leading-snug">{doc.title}</span>
+                  <span class="font-mono text-[9px] text-slate-500">{doc.fileDateLabel}</span>
+                </div>
+              </button>
+
+              <div class="p-6 space-y-4">
+                <div>
+                  <h3 class="text-lg font-bold text-[#0F172A]">{doc.title}</h3>
+                  {doc.subtitle && <p class="mt-1 font-mono text-xs text-[#475569]">{doc.subtitle}</p>}
+                  <p class="mt-2 text-xs leading-relaxed text-[#475569]">{doc.note}</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    data-open-doc={doc.id}
+                    class="lab-transition rounded-[4px] bg-[#1E3A8A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#172554]"
+                  >
+                    Увеличить
+                  </button>
+                  <a
+                    href={doc.imageSourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="lab-transition rounded-[4px] border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-medium text-[#0F172A] hover:border-[#1E3A8A]"
+                  >
+                    Открыть оригинал
+                  </a>
+                  {doc.pdfSourceUrl && (
+                    <a
+                      href={doc.pdfSourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="lab-transition rounded-[4px] border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2 text-xs font-medium text-[#0F172A] hover:border-[#1E3A8A]"
+                    >
+                      {doc.pdfLabel || 'Открыть PDF'}
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Встроенная форма заявки на /uslugi для мгновенного предвыбора направления без потери введённых полей -->
+    <section id="request-form" aria-labelledby="uslugi-request-title" class="border-t border-[#E2E8F0] bg-[#F8FAFC] py-12 sm:py-16">
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="max-w-2xl space-y-1.5">
+          <h2 id="uslugi-request-title" class="text-2xl font-bold text-[#0F172A] sm:text-3xl">
+            Заявка на проведение исследований
+          </h2>
+          <p class="text-sm text-[#475569]">
+            {SITE_INFO.companyDescription}
+          </p>
+        </div>
+
+        <ServiceRequestForm formType="request" formId="uslugi-request-form" />
+      </div>
+    </section>
+  </main>
+
+  <DocumentViewerModal />
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-uslugi-select]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-uslugi-select') || '';
+        const title = btn.getAttribute('data-uslugi-title') || '';
+        if (!id) return;
+        window.dispatchEvent(
+          new CustomEvent('altera:select-service', { detail: { id, title } })
+        );
+      });
+    });
+  </script>
+</BaseLayout>

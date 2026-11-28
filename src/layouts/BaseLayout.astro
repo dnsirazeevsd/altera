@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieConsentBanner from '../components/CookieConsentBanner.astro';
+import { SITE_INFO } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = SITE_INFO.metaDescriptionHome,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  bodyClass = 'bg-[#F8FAFC] text-[#0F172A] font-golos antialiased',
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, 'https://altera-lab.ru').toString();
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_INFO.companyName,
+  legalName: SITE_INFO.legalFullName,
+  url: 'https://altera-lab.ru',
+  email: SITE_INFO.email,
+  telephone: ['+7-937-040-88-04', '+7-927-420-22-18'],
+  taxID: SITE_INFO.inn,
+  address: [
+    {
+      '@type': 'PostalAddress',
+      addressCountry: 'RU',
+      addressRegion: 'Республика Татарстан',
+      addressLocality: 'г. Набережные Челны',
+      streetAddress: 'пр. Мира, д. 76, комнаты № 4, 5, 22',
+    },
+    {
+      '@type': 'PostalAddress',
+      addressCountry: 'RU',
+      postalCode: '423330',
+      addressRegion: 'Республика Татарстан',
+      addressLocality: 'г. Азнакаево',
+      streetAddress: 'ул. Пушкина, д. 18, 3-й этаж',
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="ООО «Альтера» — Испытательная лаборатория" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <slot name="head" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+  </head>
+  <body class={bodyClass}>
+    <Header currentPath={Astro.url.pathname} />
+    <slot />
+    <Footer />
+    <CookieConsentBanner />
+
+    <script>
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+      if (!prefersReduced && 'IntersectionObserver' in window && revealEls.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute('data-reveal', 'visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+        );
+
+        revealEls.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.92) {
+            el.setAttribute('data-reveal', 'pending');
+            observer.observe(el);
+          } else {
+            el.setAttribute('data-reveal', 'visible');
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

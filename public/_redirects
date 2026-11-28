@@ -1,0 +1,16 @@
+# 301-редиректы для статического хостинга (Cloudflare Pages / Netlify / совместимые платформы)
+/about-us                              /                                                  301
+/about-us/                             /                                                  301
+/kontakty                              /#contacts                                         301
+/kontakty/                             /#contacts                                         301
+/?view=article&id=1&catid=2            /                                                  301
+/?view=article&id=2&catid=2            /uslugi                                            301
+/?view=article&id=3:politika-obrabotki-personalnykh-dannykh&catid=2  /politika-obrabotki-personalnykh-dannykh  301
+/?catid=2&id=3&view=article            /politika-obrabotki-personalnykh-dannykh           301
+/?view=article&id=4&catid=2            /forma-zayavki                                     301
+/?view=article&id=5&catid=2            /zhaloby                                           301
+/?view=article&id=6&catid=2            /otzyvy                                            301
+/?view=article&id=7&catid=2            /about-us/attestat-akkreditatsii                   301
+/?view=article&id=8&catid=2            /about-us/rukovodstvo-laboratorii/irisova-yuliya-ivanovna     301
+/?view=article&id=9&catid=2            /about-us/rukovodstvo-laboratorii/bilyalova-regina-renatovna  301
+/?view=article&id=10&catid=2           /about-us/rukovodstvo-laboratorii/garaeva-gulnara-radikovna   301
