@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LeadershipProfileView from '../../../components/LeadershipProfileView.astro';
+import { LEADERSHIP } from '../../../data/site';
+
+const member = LEADERSHIP[1];
+---
+
+<BaseLayout
+  title={`${member.name} - Альтера - испытательная лаборатория`}
+  description={`${member.name}, ${member.role} испытательной лаборатории ООО «Альтера». Контакты: ${member.phoneDisplay}, ${member.email}.`}
+  canonicalPath={member.url}
+>
+  <LeadershipProfileView member={member} />
+</BaseLayout>

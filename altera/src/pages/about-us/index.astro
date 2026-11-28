@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Перенаправление — ООО «Альтера»"
+  canonicalPath="/"
+  noindex
+>
+  <meta slot="head" http-equiv="refresh" content="0;url=/" />
+  <main id="main-content" class="mx-auto max-w-3xl px-4 py-16 text-center space-y-4">
+    <h1 class="text-2xl font-bold text-[#0F172A]">Страница перенесена на главную</h1>
+    <p class="text-sm text-[#475569]">
+      Раздел «О нас» объединён с главной страницей сайта. Если автоматический переход не произошёл, перейдите по ссылке ниже.
+    </p>
+    <a
+      href="/"
+      class="inline-flex rounded-[4px] bg-[#1E3A8A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#172554]"
+    >
+      Перейти на главную
+    </a>
+  </main>
+</BaseLayout>

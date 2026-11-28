@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AssetSlot from '../../../components/AssetSlot.astro';
+import { LEADERSHIP } from '../../../data/site';
+---
+
+<BaseLayout
+  title="Руководство лаборатории - Альтера - испытательная лаборатория"
+  description="Руководство испытательной лаборатории ООО «Альтера»: директор, начальник ИЛ и заместитель начальника ИЛ."
+  canonicalPath="/about-us/rukovodstvo-laboratorii"
+>
+  <main id="main-content">
+    <section class="border-b border-[#E2E8F0] bg-white">
+      <div class="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-[0.06em] text-[#1E3A8A]">
+          Управление испытательной лабораторией
+        </p>
+        <h1 class="text-3xl font-bold text-[#0F172A] sm:text-4xl lg:text-5xl">
+          Руководство лаборатории
+        </h1>
+        <p class="text-sm text-[#475569]">
+          Контактная информация руководства испытательной лаборатории ООО «Альтера».
+        </p>
+      </div>
+    </section>
+
+    <section aria-label="Список руководства" class="bg-[#F8FAFC] py-10 sm:py-14">
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {LEADERSHIP.map((person) => (
+            <article class="flex flex-col justify-between rounded-[4px] border border-[#E2E8F0] bg-white p-6">
+              <div class="space-y-4">
+                <div class="overflow-hidden rounded-[4px] border border-[#E2E8F0] bg-[#F8FAFC]">
+                  <img
+                    src={person.photoPrimarySourceUrl}
+                    alt={`${person.name} — ${person.role}`}
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');"
+                    class="aspect-[3/4] w-full object-cover"
+                  />
+                  <div class="hidden">
+                    <AssetSlot
+                      caption={`${person.name} — ${person.role}`}
+                      sourceUrl={person.photoPrimarySourceUrl}
+                      aspectClass="aspect-[3/4]"
+                      variant="portrait"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-[0.04em] text-[#1E3A8A]">{person.role}</p>
+                  <h2 class="mt-1 text-xl font-bold text-[#0F172A]">{person.name}</h2>
+                </div>
+
+                <div class="space-y-1.5 border-t border-[#F1F5F9] pt-3 text-xs text-[#334155]">
+                  <div class="font-mono">
+                    <a href={person.phoneHref} class="font-medium text-[#0F172A] hover:text-[#1E3A8A]">
+                      {person.phoneDisplay}
+                    </a>
+                  </div>
+                  <div class="font-mono">
+                    <a href={`mailto:${person.email}`} class="text-[#1E3A8A] underline underline-offset-2">
+                      {person.email}
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-[#E2E8F0]">
+                <a
+                  href={person.url}
+                  class="lab-transition inline-flex w-full items-center justify-center rounded-[4px] bg-[#1E3A8A] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#172554]"
+                >
+                  Контакты
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

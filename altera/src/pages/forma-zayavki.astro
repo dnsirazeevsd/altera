@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceRequestForm from '../components/ServiceRequestForm.astro';
+import { APPLICATION_ATTACHMENTS, SITE_INFO } from '../data/site';
+---
+
+<BaseLayout
+  title="Форма заявки - Альтера - испытательная лаборатория"
+  description="Форма заявки на оказание услуг по лабораторным исследованиям ООО «Альтера». Шаблон заявки и Приложение 1 к заявке."
+  canonicalPath="/forma-zayavki"
+>
+  <main id="main-content">
+    <section class="border-b border-[#E2E8F0] bg-white">
+      <div class="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-[0.06em] text-[#1E3A8A]">
+          Оформление обращения
+        </p>
+        <h1 class="text-3xl font-bold text-[#0F172A] sm:text-4xl lg:text-5xl">Форма заявки</h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-[#475569]">
+          Заявка на проведение лабораторных исследований и измерений. При возникновении вопросов обращайтесь по электронной почте{' '}
+          <a href={`mailto:${SITE_INFO.email}`} class="font-mono text-[#1E3A8A] underline">{SITE_INFO.email}</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-[#F8FAFC] py-10 sm:py-14">
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-7">
+            <ServiceRequestForm formType="request" formId="page-request-form" />
+          </div>
+
+          <aside class="lg:col-span-5 space-y-5">
+            {APPLICATION_ATTACHMENTS.map((file) => (
+              <div class="rounded-[4px] border border-[#E2E8F0] bg-white p-6 space-y-3">
+                <h2 class="text-base font-bold text-[#0F172A]">{file.title}</h2>
+                <p class="text-xs leading-relaxed text-[#475569]">{file.subtitle}</p>
+                <a
+                  href={file.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="lab-transition inline-flex items-center justify-center rounded-[4px] bg-[#1E3A8A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#172554]"
+                >
+                  {file.fileLabel}
+                </a>
+              </div>
+            ))}
+
+            <div class="rounded-[4px] border border-[#E2E8F0] bg-white p-6 space-y-2.5 text-xs text-[#334155]">
+              <h2 class="text-sm font-bold text-[#0F172A]">Прямые контакты лаборатории</h2>
+              <p class="font-mono">
+                <a href={SITE_INFO.phones[0].href} class="hover:text-[#1E3A8A]">{SITE_INFO.phones[0].display}</a>
+              </p>
+              <p class="font-mono">
+                <a href={SITE_INFO.phones[1].href} class="hover:text-[#1E3A8A]">{SITE_INFO.phones[1].display}</a>
+              </p>
+              <p class="font-mono">
+                <a href={`mailto:${SITE_INFO.email}`} class="text-[#1E3A8A] underline">{SITE_INFO.email}</a>
+              </p>
+              <div class="border-t border-[#F1F5F9] pt-2.5 space-y-1 text-[#475569]">
+                <p>Офис: {SITE_INFO.officeAddress}</p>
+                <p>Место осуществления деятельности: {SITE_INFO.activityAddress}</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
