@@ -86,7 +86,6 @@ import { ACCREDITATION_DOCUMENTS, SITE_INFO } from '../data/site';
       <div id="doc-viewer-sheet" class="m-auto flex flex-col items-center">
         <img
           id="doc-viewer-img"
-          src=""
           alt=""
           class="block max-h-[calc(100vh-195px)] max-w-full rounded-[2px] bg-white object-contain shadow-2xl"
         />
@@ -223,7 +222,7 @@ import { ACCREDITATION_DOCUMENTS, SITE_INFO } from '../data/site';
         imgEl.classList.add('hidden');
         fallbackEl.classList.remove('hidden');
       };
-      imgEl.src = doc.imageSourceUrl;
+      imgEl.src = doc.localWebp || doc.imageSourceUrl;
     }
 
     setZoom(1);

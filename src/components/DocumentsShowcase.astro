@@ -5,100 +5,73 @@ const primaryDoc = ACCREDITATION_DOCUMENTS[0];
 const secondaryDocs = ACCREDITATION_DOCUMENTS.slice(1);
 ---
 
-<section id="documents-showcase" aria-labelledby="docs-showcase-title" class="space-y-6">
-  <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2E8F0] pb-5">
-    <div class="space-y-1.5">
-      <p class="text-xs font-semibold uppercase tracking-[0.06em] text-[#1E3A8A]">
-        Подтверждение компетентности
-      </p>
-      <h2 id="docs-showcase-title" class="text-2xl font-bold text-[#0F172A] sm:text-3xl">
-        Аттестат и область аккредитации
+<section id="documents-showcase" aria-labelledby="docs-showcase-title" class="space-y-8">
+  <div class="flex flex-col gap-4 border-b border-[#D6DCE5] pb-5 md:flex-row md:items-end md:justify-between">
+    <div class="space-y-2">
+      <h2 id="docs-showcase-title" class="editorial-h2 text-[#11161F]">
+        Аттестат и&nbsp;область аккредитации
       </h2>
-      <p class="text-sm text-[#475569]">
-        Документы аккредитации лаборатории (<span class="font-mono text-[#0F172A]">{SITE_INFO.accreditationNumber}</span>,{' '}
-        <span class="font-mono text-[#0F172A]">{SITE_INFO.standard}</span>)
+      <p class="text-[15px] text-[#4A5565]">
+        Документы аккредитации лаборатории ({SITE_INFO.accreditationNumber}, {SITE_INFO.standard})
       </p>
     </div>
     <a
       href="/about-us/attestat-akkreditatsii"
-      class="lab-transition inline-flex items-center rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-semibold text-[#0F172A] hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+      class="lab-transition shrink-0 text-[14px] font-medium text-[#1B499F] underline decoration-[#1B499F]/35 underline-offset-4 hover:decoration-[#1B499F]"
     >
       Отдельная страница документов →
     </a>
   </div>
 
-  <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-    <!-- Главный документ: Аттестат аккредитации (тёмная рамка + 1 + 2 композиция) -->
-    <article class="lg:col-span-6 flex flex-col justify-between overflow-hidden rounded-[4px] border border-[#E2E8F0] bg-white">
-      <button
-        type="button"
-        data-open-doc={primaryDoc.id}
-        class="group relative flex min-h-[290px] w-full items-center justify-center bg-[#0F172A] p-6 sm:p-8 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
-        aria-label={`Открыть просмотр документа: ${primaryDoc.title}`}
-      >
-        <img
-          src={primaryDoc.imageSourceUrl}
-          alt={primaryDoc.altText}
-          loading="lazy"
-          decoding="async"
-          onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');"
-          class="max-h-[340px] w-auto max-w-full rounded-[2px] bg-white object-contain shadow-lg transition-transform duration-200 group-hover:scale-[1.015]"
-        />
-        <!-- Структурный лист-резерв при недоступности внешнего хоста изображений -->
-        <div class="hidden w-full max-w-[260px] aspect-[3/4] flex-col justify-between rounded-[2px] border border-slate-300 bg-white p-5 text-[#0F172A] shadow-lg">
-          <div class="flex items-center justify-between border-b border-slate-200 pb-2 text-[10px] font-mono text-slate-500">
-            <span>ФСА</span>
-            <span>{SITE_INFO.accreditationNumber}</span>
-          </div>
-          <div class="my-auto space-y-2 py-4">
-            <p class="text-[11px] font-semibold uppercase tracking-wide text-[#1E3A8A]">
-              Официальный документ
-            </p>
-            <p class="text-sm font-bold leading-snug text-[#0F172A]">
-              {primaryDoc.title}
-            </p>
-            <p class="font-mono text-[11px] text-slate-600">
-              {primaryDoc.subtitle}
-            </p>
-          </div>
-          <div class="border-t border-slate-200 pt-2 text-[10px] text-slate-500">
-            {primaryDoc.fileDateLabel}
-          </div>
+  <!-- Листы документов в натуральных пропорциях без тёмных карточек и апскейла -->
+  <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+    <!-- Главный лист: Аттестат аккредитации (нативная ширина <= 424px) -->
+    <article class="lg:col-span-6 space-y-4">
+      <div class="border border-[#D6DCE5] bg-[#ECEFF3] p-6 sm:p-8 flex items-center justify-center">
+        <button
+          type="button"
+          data-open-doc={primaryDoc.id}
+          aria-label={`Открыть просмотр документа: ${primaryDoc.title}`}
+          class="group block bg-white shadow-[0_4px_18px_rgba(17,22,31,0.12)] ring-1 ring-[#D6DCE5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B499F]"
+        >
+          <picture>
+            {primaryDoc.localAvif && <source srcset={primaryDoc.localAvif} type="image/avif" />}
+            <img
+              src={primaryDoc.localWebp || primaryDoc.imageSourceUrl}
+              alt={primaryDoc.altText}
+              width={primaryDoc.width || 424}
+              height={primaryDoc.height || 300}
+              loading="eager"
+              decoding="async"
+              class="block h-auto w-full max-w-[424px] transition-opacity duration-150 group-hover:opacity-90"
+            />
+          </picture>
+        </button>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="text-[12.5px] text-[#4A5565]">
+          {primaryDoc.fileDateLabel}
         </div>
+        <h3 class="editorial-h3 text-[#11161F]">{primaryDoc.title}</h3>
+        {primaryDoc.subtitle && (
+          <p class="text-[13.5px] font-medium text-[#374151]">{primaryDoc.subtitle}</p>
+        )}
+        <p class="text-[14px] leading-relaxed text-[#4A5565]">{primaryDoc.note}</p>
 
-        <span class="absolute bottom-3 right-3 rounded-[3px] border border-slate-700 bg-slate-900/95 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition-colors group-hover:border-slate-500 group-hover:text-white">
-          Просмотр листа ↗
-        </span>
-      </button>
-
-      <div class="flex flex-1 flex-col justify-between p-6 space-y-4">
-        <div class="space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="rounded-[3px] border border-[#1E3A8A]/20 bg-[#EFF6FF] px-2 py-0.5 text-[11px] font-semibold text-[#1E3A8A]">
-              Аттестат
-            </span>
-            <span class="font-mono text-[11px] text-[#64748B]">
-              {primaryDoc.fileDateLabel}
-            </span>
-          </div>
-          <h3 class="text-xl font-bold text-[#0F172A]">{primaryDoc.title}</h3>
-          <p class="font-mono text-xs text-[#475569]">{primaryDoc.subtitle}</p>
-          <p class="text-sm leading-relaxed text-[#334155]">{primaryDoc.note}</p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 border-t border-[#F1F5F9] pt-4">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-[13.5px]">
           <button
             type="button"
             data-open-doc={primaryDoc.id}
-            class="lab-transition rounded-[4px] bg-[#1E3A8A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#172554]"
+            class="lab-transition rounded-[2px] bg-[#1B499F] px-4 py-2 font-medium text-white hover:bg-[#143678]"
           >
-            Увеличить
+            Просмотр листа
           </button>
           <a
             href={primaryDoc.imageSourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="lab-transition rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] hover:border-[#1E3A8A]"
+            class="font-medium text-[#11161F] underline decoration-[#9CA3AF] underline-offset-4 hover:text-[#1B499F] hover:decoration-[#1B499F]"
           >
             Открыть оригинал
           </a>
@@ -107,7 +80,7 @@ const secondaryDocs = ACCREDITATION_DOCUMENTS.slice(1);
               href={primaryDoc.pdfSourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="lab-transition rounded-[4px] border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2 text-xs font-medium text-[#0F172A] hover:border-[#1E3A8A]"
+              class="font-medium text-[#1B499F] underline decoration-[#1B499F]/35 underline-offset-4 hover:decoration-[#1B499F]"
             >
               {primaryDoc.pdfLabel}
             </a>
@@ -116,76 +89,67 @@ const secondaryDocs = ACCREDITATION_DOCUMENTS.slice(1);
       </div>
     </article>
 
-    <!-- Два связанных документа: Приложение к аттестату + Область аккредитации -->
-    <div class="lg:col-span-6 flex flex-col gap-6">
+    <!-- Два листа: Приложение (вертикальный лист <= 212px) и Область аккредитации (<= 425px) -->
+    <div class="lg:col-span-6 space-y-8 border-t border-[#D6DCE5] pt-8 lg:border-t-0 lg:pt-0">
       {secondaryDocs.map((doc) => (
-        <article class="flex-1 overflow-hidden rounded-[4px] border border-[#E2E8F0] bg-white">
-          <div class="grid h-full grid-cols-1 sm:grid-cols-12">
+        <article class="grid grid-cols-1 gap-5 border-b border-[#D6DCE5] pb-8 last:border-b-0 last:pb-0 sm:grid-cols-12 sm:items-start">
+          <div class="sm:col-span-5 border border-[#D6DCE5] bg-[#ECEFF3] p-4 sm:p-5 flex items-center justify-center">
             <button
               type="button"
               data-open-doc={doc.id}
-              class="group relative flex min-h-[200px] items-center justify-center bg-[#0F172A] p-4 sm:col-span-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
               aria-label={`Открыть просмотр документа: ${doc.title}`}
+              class="group block bg-white shadow-[0_3px_14px_rgba(17,22,31,0.1)] ring-1 ring-[#D6DCE5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B499F]"
             >
-              <img
-                src={doc.imageSourceUrl}
-                alt={doc.altText}
-                loading="lazy"
-                decoding="async"
-                onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');"
-                class="max-h-[210px] w-auto max-w-full rounded-[2px] bg-white object-contain shadow transition-transform duration-200 group-hover:scale-[1.02]"
-              />
-              <div class="hidden w-full max-w-[165px] aspect-[3/4] flex-col justify-between rounded-[2px] border border-slate-300 bg-white p-3.5 text-left text-[#0F172A] shadow">
-                <div class="flex items-center justify-between border-b border-slate-200 pb-1.5 text-[9px] font-mono text-slate-500">
-                  <span>ФСА</span>
-                  <span>{SITE_INFO.accreditationNumber}</span>
-                </div>
-                <div class="my-auto py-2">
-                  <p class="text-xs font-bold leading-snug text-[#0F172A]">{doc.title}</p>
-                </div>
-                <div class="border-t border-slate-200 pt-1.5 font-mono text-[9px] text-slate-500">
-                  {doc.fileDateLabel}
-                </div>
-              </div>
+              <picture>
+                {doc.localAvif && <source srcset={doc.localAvif} type="image/avif" />}
+                <img
+                  src={doc.localWebp || doc.imageSourceUrl}
+                  alt={doc.altText}
+                  width={doc.width || 300}
+                  height={doc.height || 300}
+                  loading="eager"
+                  decoding="async"
+                  style={doc.width ? `max-width: ${doc.width}px` : undefined}
+                  class="block h-auto w-full transition-opacity duration-150 group-hover:opacity-90"
+                />
+              </picture>
             </button>
+          </div>
 
-            <div class="flex flex-col justify-between p-5 sm:col-span-7">
-              <div class="space-y-2">
-                <span class="font-mono text-[11px] text-[#64748B]">{doc.fileDateLabel}</span>
-                <h3 class="text-lg font-bold text-[#0F172A]">{doc.title}</h3>
-                {doc.subtitle && (
-                  <p class="font-mono text-xs text-[#475569]">{doc.subtitle}</p>
-                )}
-                <p class="text-xs leading-relaxed text-[#475569]">{doc.note}</p>
-              </div>
+          <div class="sm:col-span-7 space-y-2">
+            <div class="text-[12.5px] text-[#4A5565]">{doc.fileDateLabel}</div>
+            <h3 class="text-[18px] font-semibold leading-snug text-[#11161F]">{doc.title}</h3>
+            {doc.subtitle && (
+              <p class="text-[13px] font-medium text-[#374151]">{doc.subtitle}</p>
+            )}
+            <p class="text-[13.5px] leading-relaxed text-[#4A5565]">{doc.note}</p>
 
-              <div class="mt-4 flex flex-wrap items-center gap-2.5 border-t border-[#F1F5F9] pt-3.5">
-                <button
-                  type="button"
-                  data-open-doc={doc.id}
-                  class="lab-transition rounded-[4px] bg-[#1E3A8A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#172554]"
-                >
-                  Увеличить
-                </button>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-[13px]">
+              <button
+                type="button"
+                data-open-doc={doc.id}
+                class="font-semibold text-[#1B499F] underline decoration-[#1B499F]/35 underline-offset-4 hover:decoration-[#1B499F]"
+              >
+                Увеличить
+              </button>
+              <a
+                href={doc.imageSourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[#11161F] underline decoration-[#9CA3AF] underline-offset-4 hover:text-[#1B499F]"
+              >
+                Оригинал
+              </a>
+              {doc.pdfSourceUrl && (
                 <a
-                  href={doc.imageSourceUrl}
+                  href={doc.pdfSourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="lab-transition rounded-[4px] border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#1E3A8A]"
+                  class="text-[#4A5565] underline decoration-[#9CA3AF] underline-offset-4 hover:text-[#11161F]"
                 >
-                  Открыть оригинал
+                  {doc.pdfLabel || 'Открыть PDF'}
                 </a>
-                {doc.pdfSourceUrl && (
-                  <a
-                    href={doc.pdfSourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="lab-transition rounded-[4px] border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#1E3A8A]"
-                  >
-                    {doc.pdfLabel || 'Открыть PDF'}
-                  </a>
-                )}
-              </div>
+              )}
             </div>
           </div>
         </article>
