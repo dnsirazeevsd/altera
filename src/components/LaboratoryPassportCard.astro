@@ -5,24 +5,23 @@ const requisitesCopyValue = `${SITE_INFO.companyName}, ИНН ${SITE_INFO.inn}, 
 ---
 
 <aside
-  class="rounded-[6px] border border-[#E2E8F0] border-l-4 border-l-[#1E3A8A] bg-white p-5 sm:p-6 space-y-4"
+  class="rounded-[4px] border border-slate-800 bg-[#0F172A] p-5 sm:p-6 text-slate-100"
   aria-label="Паспорт лаборатории"
 >
-  <div class="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
-    <h2 class="text-sm font-bold uppercase tracking-wide text-[#0F172A]">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3.5">
+    <h2 class="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">
       Паспорт лаборатории
     </h2>
-    <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#0F172A]">
-      <span class="h-2 w-2 rounded-[2px] bg-[#10B981]" aria-hidden="true"></span>
+    <span class="rounded-[3px] border border-slate-700 bg-slate-900 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-200">
       {SITE_INFO.standard}
     </span>
   </div>
 
   <!-- Аттестат аккредитации -->
-  <div class="space-y-1">
-    <div class="text-xs text-[#475569]">Номер аттестата аккредитации</div>
+  <div class="border-b border-slate-800/90 py-3.5 space-y-1">
+    <div class="text-[11px] font-medium text-slate-400">Номер аттестата аккредитации</div>
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <span id="passport-attestat" class="select-text font-mono text-lg font-bold text-[#0F172A]">
+      <span id="passport-attestat" class="select-text font-mono text-lg font-bold tracking-tight text-white">
         {SITE_INFO.accreditationNumber}
       </span>
       <button
@@ -30,24 +29,25 @@ const requisitesCopyValue = `${SITE_INFO.companyName}, ИНН ${SITE_INFO.inn}, 
         data-copy-target="passport-attestat"
         data-copy-value={SITE_INFO.accreditationNumber}
         data-copy-label="Номер аттестата аккредитации"
-        class="copy-btn lab-transition rounded-[3px] border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-medium text-[#0F172A] hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+        class="copy-btn lab-transition rounded-[3px] border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-800 hover:text-white"
       >
         Копировать
       </button>
     </div>
-    <div class="text-[11px] text-[#475569]">
-      Внесено в реестр: <span class="font-mono text-[#0F172A]">{SITE_INFO.registryEntryDate}</span> · реестровая запись <span class="font-mono text-[#0F172A]">{SITE_INFO.registryRecordId}</span>
+    <div class="text-[11px] text-slate-400">
+      Внесено в реестр: <span class="font-mono text-slate-200">{SITE_INFO.registryEntryDate}</span> · запись{' '}
+      <span class="font-mono text-slate-200">{SITE_INFO.registryRecordId}</span>
     </div>
   </div>
 
   <!-- Электронная почта -->
-  <div class="border-t border-[#E2E8F0] pt-3 space-y-1">
-    <div class="text-xs text-[#475569]">Электронная почта</div>
+  <div class="border-b border-slate-800/90 py-3.5 space-y-1">
+    <div class="text-[11px] font-medium text-slate-400">Электронная почта</div>
     <div class="flex flex-wrap items-center justify-between gap-2">
       <a
         id="passport-email"
         href={`mailto:${SITE_INFO.email}`}
-        class="select-text font-mono text-sm font-semibold text-[#1E3A8A] underline underline-offset-2"
+        class="select-text font-mono text-sm font-semibold text-blue-300 underline underline-offset-4 hover:text-white"
       >
         {SITE_INFO.email}
       </a>
@@ -56,7 +56,7 @@ const requisitesCopyValue = `${SITE_INFO.companyName}, ИНН ${SITE_INFO.inn}, 
         data-copy-target="passport-email"
         data-copy-value={SITE_INFO.email}
         data-copy-label="Адрес электронной почты"
-        class="copy-btn lab-transition rounded-[3px] border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-medium text-[#0F172A] hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+        class="copy-btn lab-transition rounded-[3px] border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-800 hover:text-white"
       >
         Копировать
       </button>
@@ -64,62 +64,64 @@ const requisitesCopyValue = `${SITE_INFO.companyName}, ИНН ${SITE_INFO.inn}, 
   </div>
 
   <!-- ИНН и подтверждённые реквизиты компании -->
-  <div class="border-t border-[#E2E8F0] pt-3 space-y-2">
+  <div class="border-b border-slate-800/90 py-3.5 space-y-2">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <span class="text-xs font-medium text-[#475569]">Реквизиты организации</span>
+      <span class="text-[11px] font-medium text-slate-400">Реквизиты организации</span>
       <button
         type="button"
         data-copy-target="passport-requisites"
         data-copy-value={requisitesCopyValue}
         data-copy-label="Реквизиты организации"
-        class="copy-btn lab-transition rounded-[3px] border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-medium text-[#0F172A] hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+        class="copy-btn lab-transition rounded-[3px] border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-800 hover:text-white"
       >
         Копировать реквизиты
       </button>
     </div>
 
-    <div id="passport-requisites" class="select-text rounded-[4px] bg-[#F8FAFC] p-2.5 text-xs text-[#0F172A] space-y-1.5 border border-[#E2E8F0]">
-      <div class="font-semibold">{SITE_INFO.legalFullName}</div>
+    <div
+      id="passport-requisites"
+      class="select-text rounded-[4px] border border-slate-800 bg-slate-900/70 p-2.5 text-xs text-slate-200 space-y-1.5"
+    >
+      <div class="font-semibold text-white">{SITE_INFO.legalFullName}</div>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span>
-          ИНН: <span id="passport-inn" class="select-text font-mono font-semibold">{SITE_INFO.inn}</span>
+          ИНН: <span id="passport-inn" class="select-text font-mono font-semibold text-white">{SITE_INFO.inn}</span>
         </span>
         <button
           type="button"
           data-copy-target="passport-inn"
           data-copy-value={SITE_INFO.inn}
           data-copy-label="ИНН"
-          class="copy-btn lab-transition rounded-[3px] border border-[#CBD5E1] bg-white px-2 py-0.5 text-[11px] font-medium text-[#334155] hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+          class="copy-btn lab-transition rounded-[3px] border border-slate-700 bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-200 hover:border-slate-500 hover:text-white"
         >
           Копировать ИНН
         </button>
       </div>
       <div>
-        ОГРН: <span class="select-text font-mono font-semibold">{SITE_INFO.ogrn}</span>
+        ОГРН: <span class="select-text font-mono font-semibold text-white">{SITE_INFO.ogrn}</span>
       </div>
     </div>
   </div>
 
   <!-- Адреса и телефоны -->
-  <dl class="border-t border-[#E2E8F0] pt-3 space-y-2.5 text-xs">
+  <dl class="pt-3.5 space-y-2.5 text-xs">
     <div>
-      <dt class="text-[#475569]">Офис</dt>
-      <dd class="mt-0.5 text-[#0F172A] select-text">{SITE_INFO.officeAddress}</dd>
+      <dt class="text-[11px] text-slate-400">Офис</dt>
+      <dd class="mt-0.5 text-slate-100 leading-snug select-text">{SITE_INFO.officeAddress}</dd>
     </div>
     <div>
-      <dt class="text-[#475569]">Место осуществления деятельности</dt>
-      <dd class="mt-0.5 text-[#0F172A] select-text">{SITE_INFO.activityAddress}</dd>
+      <dt class="text-[11px] text-slate-400">Место осуществления деятельности</dt>
+      <dd class="mt-0.5 text-slate-100 leading-snug select-text">{SITE_INFO.activityAddress}</dd>
     </div>
     <div>
-      <dt class="text-[#475569]">Телефоны</dt>
-      <dd class="mt-0.5 flex flex-wrap gap-x-4 gap-y-1 font-mono font-medium text-[#0F172A]">
-        <a href={SITE_INFO.phones[0].href} class="hover:text-[#1E3A8A]">{SITE_INFO.phones[0].display}</a>
-        <a href={SITE_INFO.phones[1].href} class="hover:text-[#1E3A8A]">{SITE_INFO.phones[1].display}</a>
+      <dt class="text-[11px] text-slate-400">Телефоны</dt>
+      <dd class="mt-1 flex flex-wrap gap-x-4 gap-y-1 font-mono font-medium text-white">
+        <a href={SITE_INFO.phones[0].href} class="transition-colors hover:text-blue-300">{SITE_INFO.phones[0].display}</a>
+        <a href={SITE_INFO.phones[1].href} class="transition-colors hover:text-blue-300">{SITE_INFO.phones[1].display}</a>
       </dd>
     </div>
   </dl>
 
-  <!-- Живая область объявления статуса копирования для скринридеров -->
   <div id="passport-copy-announcer" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></div>
 </aside>
 
@@ -156,13 +158,13 @@ const requisitesCopyValue = `${SITE_INFO.companyName}, ИНН ${SITE_INFO.inn}, 
 
       if (copied) {
         btn.textContent = 'Скопировано';
-        btn.classList.add('border-[#10B981]', 'text-[#065F46]', 'bg-[#ECFDF5]');
+        btn.classList.add('border-emerald-500/60', 'bg-emerald-950/60', 'text-emerald-200');
         if (announcer) {
           announcer.textContent = `${label} скопировано в буфер обмена`;
         }
         setTimeout(() => {
           btn.textContent = defaultText;
-          btn.classList.remove('border-[#10B981]', 'text-[#065F46]', 'bg-[#ECFDF5]');
+          btn.classList.remove('border-emerald-500/60', 'bg-emerald-950/60', 'text-emerald-200');
         }, 2000);
       } else {
         selectTextElement(targetEl);

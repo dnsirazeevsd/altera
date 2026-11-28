@@ -18,7 +18,7 @@ const {
   description = SITE_INFO.metaDescriptionHome,
   canonicalPath = Astro.url.pathname,
   noindex = false,
-  bodyClass = 'bg-[#F4F5F7] text-[#0F172A] font-golos antialiased',
+  bodyClass = 'bg-[#F8FAFC] text-[#0F172A] font-golos antialiased',
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, 'https://altera-lab.ru').toString();
@@ -78,5 +78,34 @@ const organizationSchema = {
     <slot />
     <Footer />
     <CookieConsentBanner />
+
+    <script>
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+      if (!prefersReduced && 'IntersectionObserver' in window && revealEls.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute('data-reveal', 'visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+        );
+
+        revealEls.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.92) {
+            el.setAttribute('data-reveal', 'pending');
+            observer.observe(el);
+          } else {
+            el.setAttribute('data-reveal', 'visible');
+          }
+        });
+      }
+    </script>
   </body>
 </html>

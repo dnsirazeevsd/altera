@@ -1,29 +1,53 @@
 ---
-import { ACCREDITATION_DOCUMENTS } from '../data/site';
+import { ACCREDITATION_DOCUMENTS, SITE_INFO } from '../data/site';
 ---
 
 <div
   id="doc-viewer-modal"
   data-docs={JSON.stringify(ACCREDITATION_DOCUMENTS)}
+  data-open="false"
   role="dialog"
   aria-modal="true"
   aria-labelledby="doc-viewer-title"
-  class="fixed inset-0 z-50 hidden flex-col bg-[#0F172A]/85 p-3 sm:p-6"
+  class="fixed inset-0 z-50 hidden flex-col bg-[#090D16]/90 p-2 sm:p-5"
 >
-  <div class="mx-auto flex h-full w-full max-w-5xl flex-col overflow-hidden rounded-[6px] border border-[#334155] bg-white shadow-xl">
-    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] bg-[#F4F5F7] px-4 py-3">
-      <div class="min-w-0">
-        <h2 id="doc-viewer-title" class="text-base font-semibold text-[#0F172A] truncate">
-          Просмотр документа
-        </h2>
-        <p id="doc-viewer-meta" class="font-mono text-xs text-[#475569] truncate"></p>
+  <div
+    id="doc-viewer-dialog"
+    class="mx-auto flex h-full w-full max-w-6xl flex-col overflow-hidden rounded-[4px] border border-slate-700 bg-[#0F172A] text-white shadow-2xl"
+  >
+    <!-- Верхняя панель управления -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-[#0F172A] px-4 py-3 sm:px-5">
+      <div class="min-w-0 flex-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            id="doc-viewer-counter"
+            class="rounded-[3px] border border-slate-700 bg-slate-900 px-2 py-0.5 font-mono text-[11px] text-slate-300"
+          >
+            1 / 3
+          </span>
+          <h2 id="doc-viewer-title" class="text-sm sm:text-base font-semibold text-white truncate">
+            Просмотр документа
+          </h2>
+        </div>
+        <p id="doc-viewer-meta" class="mt-0.5 font-mono text-xs text-slate-400 truncate"></p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex items-center rounded-[4px] border border-[#CBD5E1] bg-white p-0.5" role="group" aria-label="Масштаб просмотра">
-          <button type="button" data-zoom="1" class="zoom-btn rounded-[3px] bg-[#F4F5F7] px-2.5 py-1 font-mono text-xs font-medium text-[#0F172A]">100%</button>
-          <button type="button" data-zoom="1.5" class="zoom-btn rounded-[3px] px-2.5 py-1 font-mono text-xs font-medium text-[#475569] hover:text-[#0F172A]">150%</button>
-          <button type="button" data-zoom="2" class="zoom-btn rounded-[3px] px-2.5 py-1 font-mono text-xs font-medium text-[#475569] hover:text-[#0F172A]">200%</button>
+        <!-- Масштаб -->
+        <div class="inline-flex items-center rounded-[4px] border border-slate-700 bg-slate-900 p-0.5" role="group" aria-label="Масштаб просмотра">
+          <button type="button" data-zoom="1" class="zoom-btn rounded-[3px] bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-white">100%</button>
+          <button type="button" data-zoom="1.5" class="zoom-btn rounded-[3px] px-2.5 py-1 font-mono text-xs font-medium text-slate-300 hover:text-white">150%</button>
+          <button type="button" data-zoom="2" class="zoom-btn rounded-[3px] px-2.5 py-1 font-mono text-xs font-medium text-slate-300 hover:text-white">200%</button>
+        </div>
+
+        <!-- Навигация по документам -->
+        <div class="inline-flex items-center gap-1">
+          <button type="button" id="doc-prev-btn" aria-label="Предыдущий документ" class="rounded-[4px] border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-500 hover:text-white">
+            ←
+          </button>
+          <button type="button" id="doc-next-btn" aria-label="Следующий документ" class="rounded-[4px] border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-500 hover:text-white">
+            →
+          </button>
         </div>
 
         <a
@@ -31,9 +55,9 @@ import { ACCREDITATION_DOCUMENTS } from '../data/site';
           href="#"
           target="_blank"
           rel="noopener noreferrer"
-          class="lab-transition rounded-[4px] border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+          class="lab-transition rounded-[4px] border border-slate-600 bg-slate-800 px-3 py-1.5 text-xs font-medium text-white hover:border-slate-400"
         >
-          Открыть оригинал
+          Открыть оригинал ↗
         </a>
 
         <a
@@ -41,7 +65,7 @@ import { ACCREDITATION_DOCUMENTS } from '../data/site';
           href="#"
           target="_blank"
           rel="noopener noreferrer"
-          class="lab-transition hidden rounded-[4px] bg-[#1E3A8A] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#172554]"
+          class="lab-transition hidden rounded-[4px] bg-[#1E3A8A] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#2563EB]"
         >
           Открыть PDF
         </a>
@@ -50,39 +74,47 @@ import { ACCREDITATION_DOCUMENTS } from '../data/site';
           type="button"
           id="doc-viewer-close"
           aria-label="Закрыть просмотр документа"
-          class="lab-transition rounded-[4px] border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] hover:bg-[#0F172A] hover:text-white"
+          class="lab-transition rounded-[4px] border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-white hover:text-white"
         >
           Закрыть (Esc)
         </button>
       </div>
     </div>
 
-    <div class="flex-1 overflow-auto bg-[#E2E8F0]/50 p-4 sm:p-8">
-      <div
-        id="doc-viewer-canvas"
-        class="mx-auto flex max-w-2xl origin-top flex-col justify-between rounded-[4px] border border-[#CBD5E1] bg-white p-6 transition-transform duration-200"
-      >
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
-          <span class="font-mono text-xs text-[#1E3A8A]" id="doc-viewer-badge">RA.RU.21НЕ76</span>
-          <span class="font-mono text-xs text-[#475569] break-all" id="doc-viewer-filename"></span>
-        </div>
+    <!-- Прокручиваемая область без обрезки краёв на любом зуме -->
+    <div id="doc-viewer-viewport" class="flex flex-1 overflow-auto bg-[#090D16] p-4 sm:p-8">
+      <div id="doc-viewer-sheet" class="m-auto flex flex-col items-center">
+        <img
+          id="doc-viewer-img"
+          src=""
+          alt=""
+          class="block max-h-[calc(100vh-195px)] max-w-full rounded-[2px] bg-white object-contain shadow-2xl"
+        />
 
-        <div class="my-10 rounded-[4px] border border-dashed border-[#94A3B8] bg-[#F8FAFC] p-6 text-center">
-          <p class="text-sm font-semibold text-[#0F172A]" id="doc-viewer-stage-title"></p>
-          <p class="mt-2 text-xs leading-relaxed text-[#475569]" id="doc-viewer-note"></p>
-          <p class="mt-4 font-mono text-[11px] text-[#475569]">
-            Режим предпросмотра до добавления локального файла в assets/. Пропорции уточняются после загрузки.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-3 text-xs text-[#475569]">
-          <span>Навигация: <kbd class="rounded border border-[#CBD5E1] px-1.5 py-0.5 font-mono text-[11px]">Esc</kbd> — закрыть</span>
-          <div class="flex items-center gap-2">
-            <button type="button" id="doc-prev-btn" class="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F172A] hover:border-[#1E3A8A]">← Пред.</button>
-            <button type="button" id="doc-next-btn" class="rounded border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F172A] hover:border-[#1E3A8A]">След. →</button>
+        <!-- Структурная резервная карточка при недоступности внешнего хоста изображений -->
+        <div
+          id="doc-viewer-fallback"
+          class="hidden w-full max-w-xl rounded-[2px] border border-slate-300 bg-white p-6 sm:p-8 text-[#0F172A] shadow-2xl space-y-5"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <span class="font-mono text-xs font-semibold text-[#1E3A8A]">{SITE_INFO.accreditationNumber}</span>
+            <span class="font-mono text-xs text-slate-500" id="doc-viewer-date"></span>
+          </div>
+          <div class="space-y-2 py-4">
+            <h3 class="text-xl font-bold text-[#0F172A]" id="doc-viewer-stage-title"></h3>
+            <p class="text-sm leading-relaxed text-slate-600" id="doc-viewer-note"></p>
+          </div>
+          <div class="border-t border-slate-200 pt-4 text-xs text-slate-500">
+            Для просмотра исходного изображения или выписки воспользуйтесь кнопкой «Открыть оригинал» в верхней панели.
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Подпись -->
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-[#0F172A] px-4 py-2.5 text-xs text-slate-400 sm:px-5">
+      <span id="doc-viewer-footer-note" class="truncate"></span>
+      <span class="shrink-0">Навигация: ← / → · Esc — закрыть</span>
     </div>
   </div>
 </div>
@@ -96,29 +128,55 @@ import { ACCREDITATION_DOCUMENTS } from '../data/site';
 
   const titleEl = document.getElementById('doc-viewer-title');
   const metaEl = document.getElementById('doc-viewer-meta');
-  const filenameEl = document.getElementById('doc-viewer-filename');
+  const counterEl = document.getElementById('doc-viewer-counter');
+  const dateEl = document.getElementById('doc-viewer-date');
   const stageTitleEl = document.getElementById('doc-viewer-stage-title');
   const noteEl = document.getElementById('doc-viewer-note');
-  const origImgLink = document.getElementById('doc-viewer-original-img');
-  const pdfLink = document.getElementById('doc-viewer-pdf-link');
-  const canvasEl = document.getElementById('doc-viewer-canvas') as HTMLElement | null;
+  const footerNoteEl = document.getElementById('doc-viewer-footer-note');
+  const origImgLink = document.getElementById('doc-viewer-original-img') as HTMLAnchorElement | null;
+  const pdfLink = document.getElementById('doc-viewer-pdf-link') as HTMLAnchorElement | null;
+  const viewportEl = document.getElementById('doc-viewer-viewport');
+  const sheetEl = document.getElementById('doc-viewer-sheet') as HTMLElement | null;
+  const imgEl = document.getElementById('doc-viewer-img') as HTMLImageElement | null;
+  const fallbackEl = document.getElementById('doc-viewer-fallback');
   const closeBtn = document.getElementById('doc-viewer-close') as HTMLButtonElement | null;
   const prevBtn = document.getElementById('doc-prev-btn');
   const nextBtn = document.getElementById('doc-next-btn');
-  const zoomBtns = document.querySelectorAll('.zoom-btn');
+  const zoomBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.zoom-btn'));
 
   let currentIndex = 0;
+  let currentScale = 1;
+  let baseWidth = 0;
   let lastTrigger: HTMLElement | null = null;
 
   function setZoom(scale: number) {
-    if (canvasEl) {
-      canvasEl.style.transform = `scale(${scale})`;
+    currentScale = scale;
+
+    if (imgEl && !imgEl.classList.contains('hidden')) {
+      if (scale === 1) {
+        imgEl.style.width = '';
+        imgEl.style.maxWidth = '100%';
+        imgEl.style.maxHeight = 'calc(100vh - 195px)';
+      } else {
+        if (!baseWidth) {
+          baseWidth = imgEl.getBoundingClientRect().width || 680;
+        }
+        imgEl.style.maxWidth = 'none';
+        imgEl.style.maxHeight = 'none';
+        imgEl.style.width = `${Math.round(baseWidth * scale)}px`;
+      }
+    } else if (sheetEl) {
+      sheetEl.style.width = scale === 1 ? '' : `${Math.round(576 * scale)}px`;
+      if (fallbackEl) {
+        fallbackEl.style.maxWidth = scale === 1 ? '' : 'none';
+      }
     }
+
     zoomBtns.forEach((btn) => {
-      const active = btn.getAttribute('data-zoom') === String(scale);
-      btn.classList.toggle('bg-[#F4F5F7]', active);
-      btn.classList.toggle('text-[#0F172A]', active);
-      btn.classList.toggle('text-[#475569]', !active);
+      const active = Number(btn.getAttribute('data-zoom')) === scale;
+      btn.classList.toggle('bg-slate-800', active);
+      btn.classList.toggle('text-white', active);
+      btn.classList.toggle('text-slate-300', !active);
     });
   }
 
@@ -127,12 +185,18 @@ import { ACCREDITATION_DOCUMENTS } from '../data/site';
     currentIndex = (index + docs.length) % docs.length;
     const doc = docs[currentIndex];
     if (!doc) return;
+
+    baseWidth = 0;
+
     if (titleEl) titleEl.textContent = doc.title;
     if (metaEl) metaEl.textContent = doc.subtitle || 'RA.RU.21НЕ76';
-    if (filenameEl) filenameEl.textContent = doc.imageFile;
+    if (counterEl) counterEl.textContent = `${currentIndex + 1} / ${docs.length}`;
+    if (dateEl) dateEl.textContent = doc.fileDateLabel;
     if (stageTitleEl) stageTitleEl.textContent = doc.title;
     if (noteEl) noteEl.textContent = doc.note;
+    if (footerNoteEl) footerNoteEl.textContent = doc.note;
     if (origImgLink) origImgLink.setAttribute('href', doc.imageSourceUrl);
+
     if (pdfLink) {
       if (doc.pdfSourceUrl) {
         pdfLink.setAttribute('href', doc.pdfSourceUrl);
@@ -142,7 +206,28 @@ import { ACCREDITATION_DOCUMENTS } from '../data/site';
         pdfLink.classList.add('hidden');
       }
     }
+
+    if (imgEl && fallbackEl) {
+      imgEl.classList.remove('hidden');
+      fallbackEl.classList.add('hidden');
+      imgEl.style.width = '';
+      imgEl.style.maxWidth = '100%';
+      imgEl.style.maxHeight = 'calc(100vh - 195px)';
+      imgEl.alt = doc.altText;
+      imgEl.onload = () => {
+        if (currentScale === 1) {
+          baseWidth = imgEl.getBoundingClientRect().width;
+        }
+      };
+      imgEl.onerror = () => {
+        imgEl.classList.add('hidden');
+        fallbackEl.classList.remove('hidden');
+      };
+      imgEl.src = doc.imageSourceUrl;
+    }
+
     setZoom(1);
+    viewportEl?.scrollTo({ top: 0, left: 0 });
   }
 
   function openModal(docId: string, trigger: HTMLElement | null) {
@@ -152,28 +237,37 @@ import { ACCREDITATION_DOCUMENTS } from '../data/site';
     modal?.classList.remove('hidden');
     modal?.classList.add('flex');
     document.body.style.overflow = 'hidden';
-    closeBtn?.focus();
+    requestAnimationFrame(() => {
+      modal?.setAttribute('data-open', 'true');
+      closeBtn?.focus();
+    });
   }
 
   function closeModal() {
+    modal?.setAttribute('data-open', 'false');
     modal?.classList.add('hidden');
     modal?.classList.remove('flex');
     document.body.style.overflow = '';
     if (lastTrigger && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus();
     }
+    lastTrigger = null;
   }
 
-  document.querySelectorAll<HTMLElement>('[data-open-doc]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-open-doc');
-      if (id) openModal(id, btn);
-    });
+  document.addEventListener('click', (e) => {
+    const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-open-doc]');
+    if (trigger) {
+      const id = trigger.getAttribute('data-open-doc');
+      if (id) {
+        e.preventDefault();
+        openModal(id, trigger);
+      }
+    }
   });
 
   closeBtn?.addEventListener('click', closeModal);
   modal?.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
+    if (e.target === modal || e.target === viewportEl) closeModal();
   });
 
   prevBtn?.addEventListener('click', () => renderDoc(currentIndex - 1));
@@ -187,14 +281,30 @@ import { ACCREDITATION_DOCUMENTS } from '../data/site';
   });
 
   document.addEventListener('keydown', (e) => {
-    if (modal?.classList.contains('hidden')) return;
+    if (!modal || modal.classList.contains('hidden')) return;
     if (e.key === 'Escape') {
       e.preventDefault();
       closeModal();
     } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
       renderDoc(currentIndex - 1);
     } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
       renderDoc(currentIndex + 1);
+    } else if (e.key === 'Tab') {
+      const focusable = Array.from(
+        modal.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]')
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 </script>

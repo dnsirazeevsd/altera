@@ -1,0 +1,168 @@
+---
+import type { ServiceGroupId } from '../data/site';
+
+interface Props {
+  kind: ServiceGroupId | 'all';
+  className?: string;
+}
+
+const { kind, className = 'w-full h-auto' } = Astro.props;
+---
+
+{kind === 'all' && (
+  <svg class={className} viewBox="0 0 320 156" fill="none" aria-hidden="true">
+    <!-- Тонкая координатная сетка-основа -->
+    <path d="M16 20h288M16 136h288M24 12v132M296 12v132" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="2 3" />
+    <!-- Угловые визирные метки -->
+    <path d="M20 20h8M24 16v8M292 20h8M296 16v8M20 136h8M24 132v8M292 136h8M296 132v8" stroke="#94A3B8" stroke-width="1.2" />
+
+    <!-- Воздух: выброс и атмосферные слои (левый верхний сектор) -->
+    <rect x="40" y="30" width="76" height="44" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <path d="M54 66V50h8v16M50 66h24" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M58 44h24a4 4 0 1 0-3.2-6.4M68 53h34" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" />
+
+    <!-- Вода: сосуд отбора и стратифицированный горизонт (верх центр) -->
+    <rect x="124" y="30" width="76" height="44" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <path d="M154 36h16M157 36v7l-7 13.5a2.5 2.5 0 0 0 2.2 3.5h19.6a2.5 2.5 0 0 0 2.2-3.5L167 43v-7" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M152 53c3.5-1.6 6.5-1.6 10 0s6.5 1.6 10 0" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" />
+
+    <!-- Почва и отходы: керн и горизонты (верх право) -->
+    <rect x="208" y="30" width="72" height="44" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <path d="M220 42h48M220 53c12 0 16-3 24-3s12 3 24 3M220 64h48" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round" />
+    <path d="M244 36v28" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" />
+    <circle cx="232" cy="59" r="1.6" fill="#1E3A8A" />
+    <circle cx="258" cy="47" r="1.6" fill="#0F172A" />
+
+    <!-- Физические факторы: пространственные дуги у границы зоны (низ лево) -->
+    <rect x="40" y="84" width="116" height="42" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <rect x="54" y="96" width="18" height="22" rx="1.5" stroke="#0F172A" stroke-width="1.5" />
+    <path d="M48 118h36" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round" />
+    <path d="M92 98a11 11 0 0 1 0 18M104 94a17 17 0 0 1 0 26M116 91a22 22 0 0 1 0 32" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" />
+
+    <!-- ГОУ и биотестирование: циклон + чашка Петри (низ право) -->
+    <rect x="164" y="84" width="116" height="42" rx="3" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+    <path d="M180 93h20l-4 14h-12l-4-14Z" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M190 107v10" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" />
+    <circle cx="240" cy="105" r="14" stroke="#0F172A" stroke-width="1.5" />
+    <circle cx="236" cy="102" r="3" stroke="#1E3A8A" stroke-width="1.5" />
+    <circle cx="245" cy="109" r="2.2" stroke="#1E3A8A" stroke-width="1.5" />
+  </svg>
+)}
+
+{kind === 'air' && (
+  <svg class={className} viewBox="0 0 320 156" fill="none" aria-hidden="true">
+    <!-- Атмосферные слои и граничные линии -->
+    <path d="M20 34h280M20 64h280M20 94h280" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
+    <path d="M20 132h280" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" />
+
+    <!-- Промышленный корпус и труба отбора проб -->
+    <path d="M44 132V96h46v36" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M56 96V42h14v54" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M54 58h18M54 74h18" stroke="#94A3B8" stroke-width="1.2" />
+
+    <!-- Точка отбора в санитарно-защитной зоне -->
+    <path d="M254 132V98" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" />
+    <circle cx="254" cy="92" r="6" stroke="#1E3A8A" stroke-width="1.6" fill="#FFFFFF" />
+    <circle cx="254" cy="92" r="2" fill="#1E3A8A" />
+
+    <!-- Дымовой факел и направление воздушного потока -->
+    <path d="M63 36c14-14 38-14 60-6s48 4 74-4c16-5 34-2 52 2" stroke="#1E3A8A" stroke-width="1.75" stroke-linecap="round" />
+    <path d="M74 44c22-8 46-6 72 2s48 4 78-2" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round" />
+    <path d="M132 76h86M156 84h44" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round" />
+    <!-- Контур СЗЗ на земной поверхности -->
+    <path d="M90 132c22-12 52-16 84-16s58 4 80 16" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3" />
+  </svg>
+)}
+
+{kind === 'water' && (
+  <svg class={className} viewBox="0 0 320 156" fill="none" aria-hidden="true">
+    <!-- Горизонты водной среды -->
+    <path d="M24 102c26-5 52 5 78 0s52-5 78 0 52 5 78 0 28-3 38 0" stroke="#CBD5E1" stroke-width="1.3" stroke-linecap="round" />
+    <path d="M24 122c30 4 56-4 86 0s56 4 86 0 56-4 86 0" stroke="#E2E8F0" stroke-width="1.2" stroke-linecap="round" />
+
+    <!-- Лабораторная колба (левая половина) -->
+    <path d="M84 26h28" stroke="#0F172A" stroke-width="1.75" stroke-linecap="round" />
+    <path d="M90 26v24l-26 48a10 10 0 0 0 8.8 14.8h50.4A10 10 0 0 0 132 98l-26-48V26" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round" fill="#FFFFFF" />
+    <!-- Мениск пробы воды -->
+    <path d="M71 84c9-4 18-4 27 0s18 4 27 0" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M78 96c8-3 14-3 22 0s14 3 20 0" stroke="#2563EB" stroke-width="1.3" stroke-linecap="round" />
+
+    <!-- Концентрическая диаграмма пробоотборника (правая половина) -->
+    <circle cx="222" cy="74" r="40" stroke="#E2E8F0" stroke-width="1.2" />
+    <circle cx="222" cy="74" r="26" stroke="#CBD5E1" stroke-width="1.3" stroke-dasharray="3 3" />
+    <path d="M222 42c11 16 17 25 17 34a17 17 0 0 1-34 0c0-9 6-18 17-34Z" stroke="#1E3A8A" stroke-width="1.75" stroke-linejoin="round" fill="#FFFFFF" />
+    <path d="M214 77c4-2 8-2 16 0" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round" />
+  </svg>
+)}
+
+{kind === 'soil' && (
+  <svg class={className} viewBox="0 0 320 156" fill="none" aria-hidden="true">
+    <!-- Почвенные и грунтовые горизонты -->
+    <path d="M24 54h272" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" />
+    <path d="M24 84c44 0 64-8 106-8s64 8 106 8 36-3 60-5" stroke="#475569" stroke-width="1.3" stroke-linecap="round" />
+    <path d="M24 114c46 6 88-6 136 0s88 6 136-2" stroke="#94A3B8" stroke-width="1.3" stroke-linecap="round" />
+    <path d="M24 136h272" stroke="#E2E8F0" stroke-width="1.2" />
+
+    <!-- Пробоотборный керн (разрез) -->
+    <rect x="86" y="26" width="38" height="104" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" />
+    <path d="M86 54h38M86 82h38M86 108h38" stroke="#1E3A8A" stroke-width="1.5" />
+    <path d="M96 38v6M114 38v6M105 64v8M98 94h14M96 118h18" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" />
+
+    <!-- Фракции донных отложений и отходов (полигональные гранулы справа) -->
+    <polygon points="184,74 202,64 218,74 212,92 190,92" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round" />
+    <polygon points="228,88 244,78 260,90 250,106 232,102" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round" />
+    <polygon points="196,104 214,98 224,114 208,124 192,116" fill="#FFFFFF" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" />
+    <circle cx="246" cy="64" r="2.5" fill="#1E3A8A" />
+    <circle cx="270" cy="76" r="2" fill="#0F172A" />
+    <circle cx="170" cy="110" r="2" fill="#1E3A8A" />
+  </svg>
+)}
+
+{kind === 'physical' && (
+  <svg class={className} viewBox="0 0 320 156" fill="none" aria-hidden="true">
+    <!-- Уровень земли и граница СЗЗ -->
+    <path d="M20 130h280" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" />
+    <path d="M188 22v108" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 4" />
+
+    <!-- Производственный объект (источник) -->
+    <rect x="44" y="66" width="54" height="64" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" />
+    <path d="M58 66V48h26v18" stroke="#0F172A" stroke-width="1.5" />
+    <circle cx="71" cy="96" r="6" stroke="#1E3A8A" stroke-width="1.6" />
+
+    <!-- Пространственные дуги распространения физического фактора (без спектров/шкал) -->
+    <path d="M114 70a32 32 0 0 1 0 52" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M134 54a52 52 0 0 1 0 74" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+    <path d="M156 40a72 72 0 0 1 0 88" stroke="#475569" stroke-width="1.3" stroke-linecap="round" />
+    <path d="M180 28a92 92 0 0 1 0 100" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round" />
+
+    <!-- Жилая и общественная застройка за границей -->
+    <rect x="220" y="76" width="48" height="54" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" />
+    <path d="M232 90h8v10h-8zM248 90h8v10h-8zM232 108h8v10h-8zM248 108h8v10h-8z" stroke="#94A3B8" stroke-width="1.2" />
+  </svg>
+)}
+
+{kind === 'other' && (
+  <svg class={className} viewBox="0 0 320 156" fill="none" aria-hidden="true">
+    <!-- Левая часть: газоочистная (пылегазовая) установка (циклонный сепаратор) -->
+    <path d="M48 44h68v34l-24 44H72L48 78V44Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M24 58h24" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M82 22v22" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M68 32l14-10 14 10" stroke="#1E3A8A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Внутренний поток очистки -->
+    <path d="M64 60c10 0 26 2 26 10s-16 10-16 18" stroke="#2563EB" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 3" />
+    <path d="M72 122v12h20v-12" stroke="#0F172A" stroke-width="1.5" />
+
+    <!-- Разделительная ось -->
+    <path d="M160 24v108" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="3 3" />
+
+    <!-- Правая часть: чашка Петри с тест-организмами (биотестирование) -->
+    <circle cx="236" cy="78" r="46" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" />
+    <circle cx="236" cy="78" r="37" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 3" />
+    <circle cx="222" cy="68" r="7" stroke="#1E3A8A" stroke-width="1.6" />
+    <circle cx="222" cy="68" r="2" fill="#1E3A8A" />
+    <circle cx="250" cy="70" r="5" stroke="#0F172A" stroke-width="1.5" />
+    <circle cx="240" cy="94" r="6.5" stroke="#1E3A8A" stroke-width="1.6" />
+    <circle cx="240" cy="94" r="1.8" fill="#1E3A8A" />
+    <circle cx="218" cy="90" r="3.5" stroke="#475569" stroke-width="1.4" />
+  </svg>
+)}

@@ -9,29 +9,40 @@ import { SITE_INFO } from '../data/site';
   description="Порядок обращения с жалобами (претензиями) и форма подачи жалобы в испытательную лабораторию ООО «Альтера»."
   canonicalPath="/zhaloby"
 >
-  <main id="main-content" class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 space-y-8">
-    <header class="border-b border-[#E2E8F0] pb-6 space-y-2">
-      <h1 class="text-3xl font-bold text-[#0F172A] sm:text-4xl">Жалобы</h1>
-      <p class="text-sm leading-relaxed text-[#475569]">
-        * порядок обращения с жалобами (претензиями) доступны всем заинтересованным сторонам по запросу на электронную почту{' '}
-        <a href={`mailto:${SITE_INFO.email}`} class="font-mono text-[#1E3A8A] underline">{SITE_INFO.email}</a>.
-      </p>
-    </header>
-
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-      <div class="lg:col-span-8">
-        <ServiceRequestForm formType="complaint" formId="page-complaint-form" />
-      </div>
-
-      <aside class="lg:col-span-4 rounded-[6px] border border-[#E2E8F0] bg-white p-6 space-y-3 text-xs text-[#334155]">
-        <h2 class="text-sm font-bold text-[#0F172A]">Контакты для направления претензий</h2>
-        <p class="font-mono">
-          <a href={`mailto:${SITE_INFO.email}`} class="text-[#1E3A8A] underline">{SITE_INFO.email}</a>
+  <main id="main-content">
+    <section class="border-b border-[#E2E8F0] bg-white">
+      <div class="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-[0.06em] text-[#1E3A8A]">
+          Обратная связь по качеству работ
         </p>
-        <p class="font-mono">{SITE_INFO.phones[0].display}</p>
-        <p class="font-mono">{SITE_INFO.phones[1].display}</p>
-        <p class="pt-1 text-[#475569]">{SITE_INFO.officeAddress}</p>
-      </aside>
-    </div>
+        <h1 class="text-3xl font-bold text-[#0F172A] sm:text-4xl lg:text-5xl">Жалобы</h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-[#475569]">
+          * порядок обращения с жалобами (претензиями) доступны всем заинтересованным сторонам по запросу на электронную почту{' '}
+          <a href={`mailto:${SITE_INFO.email}`} class="font-mono text-[#1E3A8A] underline">{SITE_INFO.email}</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-[#F8FAFC] py-10 sm:py-14">
+      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-8">
+            <ServiceRequestForm formType="complaint" formId="page-complaint-form" />
+          </div>
+
+          <aside class="lg:col-span-4 rounded-[4px] border border-[#E2E8F0] bg-white p-6 space-y-3 text-xs text-[#334155]">
+            <h2 class="text-sm font-bold text-[#0F172A]">Контакты для направления претензий</h2>
+            <p class="font-mono">
+              <a href={`mailto:${SITE_INFO.email}`} class="text-[#1E3A8A] underline">{SITE_INFO.email}</a>
+            </p>
+            <p class="font-mono">{SITE_INFO.phones[0].display}</p>
+            <p class="font-mono">{SITE_INFO.phones[1].display}</p>
+            <p class="border-t border-[#F1F5F9] pt-2.5 text-[#475569]">
+              Офис: {SITE_INFO.officeAddress}
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
   </main>
 </BaseLayout>

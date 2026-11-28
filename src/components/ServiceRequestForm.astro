@@ -1,5 +1,5 @@
 ---
-import { SITE_INFO } from '../data/site';
+import { HOME_SERVICES, SITE_INFO } from '../data/site';
 
 interface Props {
   formType: 'request' | 'complaint' | 'review';
@@ -10,7 +10,6 @@ const { formType, formId = `form-${formType}` } = Astro.props;
 
 const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
 const isDev = import.meta.env.DEV;
-const canAttemptSubmit = Boolean(formEndpoint) || isDev;
 
 const copy = {
   request: {
@@ -43,7 +42,7 @@ const copy = {
 ---
 
 <div
-  class="rounded-[6px] border border-[#E2E8F0] bg-white p-6 sm:p-8"
+  class="rounded-[4px] border border-[#E2E8F0] bg-white p-6 sm:p-8"
   data-altera-form-wrapper
   data-form-type={formType}
   data-endpoint={formEndpoint}
@@ -86,6 +85,26 @@ const copy = {
     </div>
   )}
 
+  {formType === 'request' && (
+    <div
+      data-selected-service-banner
+      role="status"
+      class="hidden mt-4 flex-wrap items-center justify-between gap-2 rounded-[4px] border border-[#1E3A8A]/25 bg-[#EFF6FF] px-3.5 py-2.5 text-xs text-[#1E3A8A]"
+    >
+      <div>
+        <span>Выбрано направление для заявки: </span>
+        <strong data-selected-service-title class="font-semibold"></strong>
+      </div>
+      <button
+        type="button"
+        data-clear-selected-service
+        class="font-medium underline underline-offset-2 hover:text-[#172554]"
+      >
+        Снять выбор
+      </button>
+    </div>
+  )}
+
   <form
     id={formId}
     method="post"
@@ -120,7 +139,7 @@ const copy = {
             type="email"
             required
             autocomplete="email"
-            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#64748B]"
+            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#1E3A8A] focus:outline-none"
             placeholder="name@company.ru"
           />
         </div>
@@ -135,7 +154,7 @@ const copy = {
             type="tel"
             required
             autocomplete="tel"
-            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 font-mono text-sm text-[#0F172A] placeholder:text-[#64748B]"
+            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 font-mono text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#1E3A8A] focus:outline-none"
             placeholder="+7 (___) ___-__-__"
           />
         </div>
@@ -150,7 +169,7 @@ const copy = {
             type="text"
             required
             autocomplete="organization"
-            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A]"
+            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#1E3A8A] focus:outline-none"
           />
         </div>
 
@@ -164,7 +183,7 @@ const copy = {
             type="text"
             required
             autocomplete="name"
-            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A]"
+            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#1E3A8A] focus:outline-none"
           />
         </div>
 
@@ -177,7 +196,7 @@ const copy = {
             name="message"
             rows="4"
             required
-            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A]"
+            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#1E3A8A] focus:outline-none"
           ></textarea>
           <p class="mt-1.5 text-xs text-[#475569]">{copy.fileHint}</p>
         </div>
@@ -194,7 +213,7 @@ const copy = {
             type="text"
             required
             autocomplete="name"
-            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A]"
+            class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#1E3A8A] focus:outline-none"
           />
         </div>
 
@@ -209,7 +228,7 @@ const copy = {
               type="email"
               required
               autocomplete="email"
-              class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A]"
+              class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#1E3A8A] focus:outline-none"
               placeholder="name@company.ru"
             />
           </div>
@@ -224,11 +243,45 @@ const copy = {
               type="tel"
               required
               autocomplete="tel"
-              class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 font-mono text-sm text-[#0F172A]"
+              class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 font-mono text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#1E3A8A] focus:outline-none"
               placeholder="+7 (___) ___-__-__"
             />
           </div>
         </div>
+
+        {formType === 'request' && (
+          <div>
+            <label for={`${formId}-service`} class="block text-sm font-medium text-[#0F172A]">
+              Направление лабораторных исследований
+            </label>
+            <select
+              id={`${formId}-service`}
+              name="service"
+              data-service-select
+              class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] transition-colors focus:border-[#1E3A8A] focus:outline-none"
+            >
+              <option value="">Не выбрано (указать в комментарии или файле заявки)</option>
+              {HOME_SERVICES.map((svc) => (
+                <option value={svc.id}>{svc.shortTitle}</option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {formType === 'request' && (
+          <div>
+            <label for={`${formId}-comment`} class="block text-sm font-medium text-[#0F172A]">
+              Комментарий к заявке (необязательно)
+            </label>
+            <textarea
+              id={`${formId}-comment`}
+              name="comment"
+              rows="2"
+              placeholder="Укажите объекты контроля, адрес площадки или требуемые показатели"
+              class="mt-1.5 w-full rounded-[4px] border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#1E3A8A] focus:outline-none"
+            ></textarea>
+          </div>
+        )}
 
         {copy.allowUpload && (
           <div>
@@ -241,10 +294,10 @@ const copy = {
               type="file"
               multiple={formType === 'request'}
               accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip"
-              class="mt-1.5 block w-full rounded-[4px] border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 text-xs text-[#0F172A] file:mr-3 file:rounded-[3px] file:border-0 file:bg-[#1E3A8A] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#172554]"
+              class="mt-1.5 block w-full rounded-[4px] border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 text-xs text-[#0F172A] file:mr-3 file:rounded-[3px] file:border-0 file:bg-[#0F172A] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#1E3A8A]"
             />
             <p class="mt-1.5 text-xs text-[#475569]">{copy.fileHint}</p>
-            <p class="mt-1 font-mono text-[11px] text-[#475569]">
+            <p class="mt-1 font-mono text-[11px] text-[#64748B]">
               Допустимые форматы: PDF, DOC, DOCX, XLS, XLSX, JPG, PNG, ZIP · максимум 20 МБ на файл.
             </p>
           </div>
@@ -262,60 +315,117 @@ const copy = {
           class="mt-0.5 h-4 w-4 shrink-0 rounded-[2px] border-[#94A3B8] text-[#1E3A8A]"
         />
         <span>
-          Я даю{' '}
+          Даю{' '}
           <a href="/soglasie-na-obrabotku-pd" class="font-medium text-[#1E3A8A] underline underline-offset-2">
             согласие на обработку персональных данных
           </a>{' '}
-          (требует проверки юристом) в соответствии с{' '}
+          и подтверждаю ознакомление с{' '}
           <a href="/politika-obrabotki-personalnykh-dannykh" class="font-medium text-[#1E3A8A] underline underline-offset-2">
-            Политикой обработки персональных данных
-          </a>
-          . <span class="text-[#B91C1C]" aria-hidden="true">*</span>
+            Политикой обработки персональных данных ООО «Альтера»
+          </a>.
         </span>
       </label>
     </div>
 
-    <!-- Зона ошибок валидации / статуса -->
     <div
       data-form-feedback
-      role="alert"
-      aria-live="assertive"
-      class="hidden rounded-[4px] border p-3.5 text-xs leading-relaxed"
+      role="status"
+      aria-live="polite"
+      class="hidden rounded-[4px] border p-4 text-xs leading-relaxed"
     ></div>
 
     <div class="flex flex-wrap items-center gap-4">
       <button
         type="submit"
-        disabled={!canAttemptSubmit}
-        aria-disabled={!canAttemptSubmit ? 'true' : undefined}
+        disabled={!formEndpoint && !isDev}
+        aria-disabled={!formEndpoint && !isDev ? 'true' : undefined}
         class:list={[
-          'lab-transition rounded-[4px] px-5 py-2.5 text-sm font-semibold text-white',
-          canAttemptSubmit
-            ? 'bg-[#1E3A8A] hover:bg-[#172554]'
-            : 'cursor-not-allowed bg-[#94A3B8]',
+          'lab-transition rounded-[4px] px-6 py-3 text-sm font-semibold',
+          formEndpoint || isDev
+            ? 'bg-[#1E3A8A] text-white hover:bg-[#172554] active:translate-y-[0.5px]'
+            : 'cursor-not-allowed border border-[#CBD5E1] bg-[#E2E8F0] text-[#475569]',
         ]}
       >
         {copy.submitLabel}
       </button>
-
-      {!canAttemptSubmit && (
-        <span class="text-xs text-[#475569]">
-          Отправка отключена — используйте <a href={`mailto:${SITE_INFO.email}`} class="font-mono text-[#1E3A8A] underline">{SITE_INFO.email}</a>
-        </span>
-      )}
     </div>
   </form>
 </div>
 
 <script>
-  const MAX_BYTES = 20 * 1024 * 1024;
   const ALLOWED_EXT = new Set(['pdf', 'doc', 'docx', 'xls', 'xlsx', 'jpg', 'jpeg', 'png', 'zip']);
+  const MAX_BYTES = 20 * 1024 * 1024;
+
+  function applyServiceToRequestWrappers(serviceId: string, serviceTitle?: string, scrollIntoForm = false) {
+    const reqWrapper = document.querySelector<HTMLElement>('[data-altera-form-wrapper][data-form-type="request"]');
+    if (!reqWrapper || !serviceId) return;
+
+    const select = reqWrapper.querySelector<HTMLSelectElement>('[data-service-select]');
+    const banner = reqWrapper.querySelector<HTMLElement>('[data-selected-service-banner]');
+    const titleEl = reqWrapper.querySelector<HTMLElement>('[data-selected-service-title]');
+
+    if (!select) return;
+    const opt = Array.from(select.options).find((o) => o.value === serviceId);
+    if (!opt) return;
+
+    // Обновляем ТОЛЬКО выбор услуги, не затрагивая введённые пользователем поля
+    select.value = serviceId;
+
+    if (banner && titleEl) {
+      titleEl.textContent = serviceTitle || opt.textContent || serviceId;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+    }
+
+    if (scrollIntoForm) {
+      const targetAnchor = document.getElementById('request-form') || reqWrapper;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      targetAnchor.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      select.classList.add('border-[#1E3A8A]');
+      setTimeout(() => select.focus({ preventScroll: true }), 180);
+    }
+  }
+
+  // Предвыбор из URL (?service=...) при загрузке
+  const initialService = new URLSearchParams(window.location.search).get('service');
+  if (initialService) {
+    applyServiceToRequestWrappers(initialService, undefined, false);
+  }
+
+  // Слушаем выбор услуги из карточек навигатора и /uslugi
+  window.addEventListener('altera:select-service', (e: Event) => {
+    const detail = (e as CustomEvent<{ id?: string; title?: string }>).detail;
+    if (detail?.id) {
+      applyServiceToRequestWrappers(detail.id, detail.title, true);
+    }
+  });
 
   document.querySelectorAll<HTMLElement>('[data-altera-form-wrapper]').forEach((wrapper) => {
     const form = wrapper.querySelector<HTMLFormElement>('form');
     const feedback = wrapper.querySelector<HTMLElement>('[data-form-feedback]');
     const endpoint = wrapper.getAttribute('data-endpoint') || '';
     const isDev = wrapper.getAttribute('data-is-dev') === 'true';
+    const clearServiceBtn = wrapper.querySelector<HTMLButtonElement>('[data-clear-selected-service]');
+    const banner = wrapper.querySelector<HTMLElement>('[data-selected-service-banner]');
+    const select = wrapper.querySelector<HTMLSelectElement>('[data-service-select]');
+
+    clearServiceBtn?.addEventListener('click', () => {
+      if (select) select.value = '';
+      banner?.classList.add('hidden');
+      banner?.classList.remove('flex');
+    });
+
+    select?.addEventListener('change', () => {
+      const titleEl = wrapper.querySelector<HTMLElement>('[data-selected-service-title]');
+      if (!select.value) {
+        banner?.classList.add('hidden');
+        banner?.classList.remove('flex');
+      } else if (banner && titleEl) {
+        titleEl.textContent = select.selectedOptions[0]?.textContent || select.value;
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+      }
+    });
 
     if (!form || !feedback) return;
 
@@ -346,7 +456,6 @@ const copy = {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      // В production без реального обработчика никогда не имитируем отправку
       if (!endpoint && !isDev) {
         showFeedback(
           'error',
@@ -416,6 +525,8 @@ const copy = {
         }
         showFeedback('success', 'Обращение успешно принято сервером.');
         form.reset();
+        banner?.classList.add('hidden');
+        banner?.classList.remove('flex');
       } catch {
         showFeedback('error', 'Сбой сети при отправке формы. Свяжитесь с нами по электронной почте l.altera@yandex.ru.');
       }
