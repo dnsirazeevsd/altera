@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import AssetSlot from '../components/AssetSlot.astro';
 import LaboratoryPassportCard from '../components/LaboratoryPassportCard.astro';
 import ServicesExplorer from '../components/ServicesExplorer.astro';
 import DocumentsShowcase from '../components/DocumentsShowcase.astro';
@@ -9,133 +8,172 @@ import ServiceRequestForm from '../components/ServiceRequestForm.astro';
 import {
   SITE_INFO,
   ADVANTAGES,
-  CLIENT_LOGOS,
+  HOME_EDITORIAL_PHOTOS,
+  HOME_CLIENT_LOGOS,
   APPLICATION_ATTACHMENTS,
 } from '../data/site';
 
-const advantageSpanClasses = [
-  'lg:col-span-6 bg-white',
-  'lg:col-span-3 bg-[#F8FAFC]',
-  'lg:col-span-3 bg-white',
-  'lg:col-span-4 bg-white',
-  'lg:col-span-4 bg-[#EFF6FF]/45',
-  'lg:col-span-4 bg-white',
-  'lg:col-span-5 bg-[#F8FAFC]',
-  'lg:col-span-7 bg-white',
-];
+const heroPhoto = HOME_EDITORIAL_PHOTOS.labHero;
+const protocolPhoto = HOME_EDITORIAL_PHOTOS.noiseProtocols;
 ---
 
 <BaseLayout
   title="О нас - Альтера - испытательная лаборатория"
   description={SITE_INFO.metaDescriptionHome}
   canonicalPath="/"
+  bodyClass="bg-[#F5F6F7] text-[#11161F] font-golos antialiased"
 >
   <main id="main-content">
-    <!-- 1. HERO: компактная 65 / 35 сетка без блокировки высоты экрана -->
-    <section aria-labelledby="home-hero-title" class="border-b border-[#E2E8F0] bg-white">
-      <div class="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 sm:py-11 lg:px-8 lg:py-14">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-[1.65fr_1fr] lg:items-start lg:gap-10">
-          <div class="space-y-5">
-            <div class="hero-stagger flex flex-wrap items-center gap-2 text-xs" style="--enter-delay: 0ms">
-              <span class="rounded-[3px] border border-[#1E3A8A]/20 bg-[#EFF6FF] px-2.5 py-1 font-mono font-semibold text-[#1E3A8A]">
-                {SITE_INFO.accreditationNumber}
-              </span>
-              <span class="font-mono text-[#475569]">{SITE_INFO.standard}</span>
-            </div>
-
-            <h1
-              id="home-hero-title"
-              class="hero-display hero-stagger font-bold text-[#0F172A]"
-              style="--enter-delay: 60ms"
-            >
-              Испытательная лаборатория ООО «Альтера»
+    <!-- 1. HERO: асимметричный разворот (крупная фотография + типографика) и паспортная строка -->
+    <section aria-labelledby="home-hero-title" class="bg-[#F5F6F7] pt-7 pb-10 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-14">
+      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 gap-y-5 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6">
+          <!-- Заголовок и формальный идентификатор аккредитации -->
+          <div class="space-y-3.5 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:pt-1">
+            <p class="text-[13px] font-medium leading-snug text-[#1B499F]">
+              Аттестат ФСА №&nbsp;{SITE_INFO.accreditationNumber} · ГОСТ&nbsp;ISO/IEC&nbsp;17025-2019
+            </p>
+            <h1 id="home-hero-title" class="editorial-h1 text-[#11161F]">
+              Испытательная лаборатория ООО&nbsp;«Альтера»
             </h1>
+          </div>
 
-            <p
-              class="hero-stagger max-w-2xl text-base leading-relaxed text-[#334155] sm:text-lg"
-              style="--enter-delay: 120ms"
-            >
+          <!-- Фотодоминанта первого экрана (на мобильном сразу под заголовком, на десктопе справа) -->
+          <figure class="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:self-start">
+            <picture>
+              <source
+                media="(max-width: 639px)"
+                srcset={heroPhoto.mobile.avifSrcSet}
+                sizes={heroPhoto.mobile.sizes}
+                type="image/avif"
+              />
+              <source
+                media="(max-width: 639px)"
+                srcset={heroPhoto.mobile.webpSrcSet}
+                sizes={heroPhoto.mobile.sizes}
+                type="image/webp"
+              />
+              <source
+                srcset={heroPhoto.desktop.avifSrcSet}
+                sizes={heroPhoto.desktop.sizes}
+                type="image/avif"
+              />
+              <source
+                srcset={heroPhoto.desktop.webpSrcSet}
+                sizes={heroPhoto.desktop.sizes}
+                type="image/webp"
+              />
+              <img
+                src={heroPhoto.desktop.fallbackSrc}
+                alt={heroPhoto.alt}
+                width={heroPhoto.desktop.width}
+                height={heroPhoto.desktop.height}
+                fetchpriority="high"
+                decoding="sync"
+                class="block h-auto w-full max-w-[865px] border border-[#D6DCE5] bg-white object-cover"
+              />
+            </picture>
+            <figcaption class="mt-2.5 text-[12.5px] leading-snug text-[#4A5565]">
+              {heroPhoto.caption}
+            </figcaption>
+          </figure>
+
+          <!-- Описание и основные действия -->
+          <div class="space-y-6 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start">
+            <p class="max-w-[44ch] text-[15.5px] leading-[1.62] text-[#374151]">
               {SITE_INFO.companyDescription}
             </p>
 
-            <div class="hero-stagger flex flex-wrap items-center gap-3 pt-1" style="--enter-delay: 180ms">
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
                 href="#request-form"
-                class="lab-transition inline-flex items-center justify-center rounded-[4px] bg-[#1E3A8A] px-6 py-3 text-sm font-semibold text-white hover:bg-[#172554] active:translate-y-[0.5px]"
+                class="lab-transition inline-flex items-center justify-center rounded-[2px] bg-[#1B499F] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#143678]"
               >
                 Оставить заявку
               </a>
               <a
                 href="#services-navigator"
-                class="lab-transition inline-flex items-center justify-center rounded-[4px] border border-[#CBD5E1] bg-white px-5 py-3 text-sm font-medium text-[#0F172A] hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
+                class="lab-transition text-[14px] font-medium text-[#11161F] underline decoration-[#9CA3AF] underline-offset-4 hover:text-[#1B499F] hover:decoration-[#1B499F]"
               >
-                Выбрать объект исследования
+                Реестр видов испытаний ↓
               </a>
             </div>
           </div>
+        </div>
 
-          <div class="hero-stagger" style="--enter-delay: 140ms">
-            <LaboratoryPassportCard />
-          </div>
+        <!-- Плотная спецификация реквизитов и контактов -->
+        <div class="mt-8 sm:mt-10 lg:mt-12">
+          <LaboratoryPassportCard />
         </div>
       </div>
     </section>
 
-    <!-- 2. ДЕЯТЕЛЬНОСТЬ ЛАБОРАТОРИИ: двухпанельный навигатор + SVG-система объектов исследований -->
-    <div class="bg-[#F8FAFC] py-12 sm:py-16 lg:py-20">
-      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+    <!-- 2. ВИДЫ ИССЛЕДОВАНИЙ: типографический индекс + панель деталей -->
+    <div class="border-t border-[#D6DCE5] bg-white py-14 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10">
         <ServicesExplorer />
       </div>
     </div>
 
-    <!-- 3. ПРОТОКОЛЫ ИСПЫТАНИЙ -->
+    <!-- 3. ФОТОДОМИНАНТНАЯ СЕКЦИЯ: оформление протоколов испытаний -->
     <section
       aria-labelledby="protocols-title"
-      data-reveal
-      class="border-y border-[#E2E8F0] bg-white py-12 sm:py-16 lg:py-20"
+      class="border-t border-[#D6DCE5] bg-[#F5F6F7] py-14 sm:py-20 lg:py-24"
     >
-      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10">
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <div class="lg:col-span-5">
-            <div class="overflow-hidden rounded-[4px] border border-[#E2E8F0] bg-[#F8FAFC]">
+          <figure class="lg:col-span-7">
+            <picture>
+              <source
+                media="(max-width: 639px)"
+                srcset={protocolPhoto.mobile.avifSrcSet}
+                sizes={protocolPhoto.mobile.sizes}
+                type="image/avif"
+              />
+              <source
+                media="(max-width: 639px)"
+                srcset={protocolPhoto.mobile.webpSrcSet}
+                sizes={protocolPhoto.mobile.sizes}
+                type="image/webp"
+              />
+              <source
+                srcset={protocolPhoto.desktop.avifSrcSet}
+                sizes={protocolPhoto.desktop.sizes}
+                type="image/avif"
+              />
+              <source
+                srcset={protocolPhoto.desktop.webpSrcSet}
+                sizes={protocolPhoto.desktop.sizes}
+                type="image/webp"
+              />
               <img
-                src="https://altera-lab.ru/media/yootheme/cache/06/zamer_shuma-06f26d7d.jpg"
-                alt="Замер уровня шума специалистом испытательной лаборатории ООО «Альтера»"
+                src={protocolPhoto.desktop.fallbackSrc}
+                alt={protocolPhoto.alt}
+                width={protocolPhoto.desktop.width}
+                height={protocolPhoto.desktop.height}
                 loading="lazy"
                 decoding="async"
-                onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');"
-                class="aspect-[4/3] w-full object-cover"
+                class="block h-auto w-full max-w-[899px] border border-[#D6DCE5] bg-white object-cover"
               />
-              <div class="hidden">
-                <AssetSlot
-                  caption="Замер уровня шума и проведение инструментальных измерений"
-                  sourceUrl="https://altera-lab.ru/media/yootheme/cache/06/zamer_shuma-06f26d7d.jpg"
-                  aspectClass="aspect-[4/3]"
-                />
-              </div>
-            </div>
-          </div>
+            </picture>
+            <figcaption class="mt-2.5 text-[12.5px] leading-snug text-[#4A5565]">
+              {protocolPhoto.caption}
+            </figcaption>
+          </figure>
 
-          <div class="lg:col-span-7 space-y-5">
-            <div class="space-y-2">
-              <p class="text-xs font-semibold uppercase tracking-[0.06em] text-[#1E3A8A]">
-                Юридическая сила результатов
-              </p>
-              <h2 id="protocols-title" class="text-2xl font-bold text-[#0F172A] sm:text-3xl">
-                Оформление протоколов результатов химических анализов
-              </h2>
-            </div>
+          <div class="space-y-6 lg:col-span-5">
+            <h2 id="protocols-title" class="editorial-h2 text-[#11161F]">
+              Оформление протоколов результатов химических анализов
+            </h2>
 
-            <p class="text-base leading-relaxed text-[#0F172A]">
+            <p class="text-[15.5px] leading-[1.62] text-[#374151]">
               {SITE_INFO.protocolStatement}
             </p>
 
-            <ul class="space-y-3 border-t border-[#F1F5F9] pt-4 text-sm leading-relaxed text-[#334155]">
+            <ul class="border-t border-[#D6DCE5] divide-y divide-[#D6DCE5] text-[14.5px] leading-[1.55] text-[#11161F]">
               {SITE_INFO.protocolBenefits.map((benefit) => (
-                <li class="flex items-start gap-3">
-                  <svg class="mt-1 h-4 w-4 shrink-0 text-[#1E3A8A]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M3.5 8.5l3 3 6-6.5" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
+                <li class="flex gap-3 py-3.5">
+                  <span class="shrink-0 text-[#1B499F]" aria-hidden="true">—</span>
                   <span>{benefit}</span>
                 </li>
               ))}
@@ -145,71 +183,63 @@ const advantageSpanClasses = [
       </div>
     </section>
 
-    <!-- 4. НАШИ ПРЕИМУЩЕСТВА: неравномерная hairline-матрица (8 ячеек, без декоративных номеров) -->
+    <!-- 4. НАШИ ПРЕИМУЩЕСТВА: хорошо набранный текст без бенто-матрицы и иконок -->
     <section
       aria-labelledby="advantages-title"
-      data-reveal
-      class="bg-[#F8FAFC] py-12 sm:py-16 lg:py-20"
+      class="border-t border-[#D6DCE5] bg-white py-14 sm:py-16 lg:py-20"
     >
-      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 space-y-6">
-        <div class="max-w-2xl space-y-1.5">
-          <p class="text-xs font-semibold uppercase tracking-[0.06em] text-[#1E3A8A]">
-            Принципы работы
-          </p>
-          <h2 id="advantages-title" class="text-2xl font-bold text-[#0F172A] sm:text-3xl">
-            Наши преимущества
-          </h2>
-        </div>
+      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+          <div class="space-y-3 lg:col-span-4">
+            <h2 id="advantages-title" class="editorial-h2 text-[#11161F]">
+              Наши преимущества
+            </h2>
+            <p class="max-w-[34ch] text-[14.5px] leading-relaxed text-[#4A5565]">
+              Аккредитованные методики, соблюдение договорных сроков и защита полученных результатов.
+            </p>
+          </div>
 
-        <div class="grid grid-cols-1 border-t border-l border-[#E2E8F0] sm:grid-cols-2 lg:grid-cols-12">
-          {ADVANTAGES.map((item, idx) => (
-            <article
-              class:list={[
-                'border-r border-b border-[#E2E8F0] p-6 sm:p-7 flex flex-col justify-between gap-2',
-                advantageSpanClasses[idx] || 'lg:col-span-4 bg-white',
-              ]}
-            >
-              <h3 class="text-base sm:text-lg font-bold text-[#0F172A]">
-                {item.title}
-              </h3>
-              <p class="text-sm leading-relaxed text-[#475569]">
-                {item.description}
-              </p>
-            </article>
-          ))}
+          <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:col-span-8">
+            {ADVANTAGES.map((item) => (
+              <article class="border-t border-[#D6DCE5] pt-3.5 space-y-1.5">
+                <h3 class="text-[16px] font-semibold leading-snug text-[#11161F]">
+                  {item.title}
+                </h3>
+                <p class="text-[14px] leading-relaxed text-[#4A5565]">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. ПРЕДЛОЖЕНИЕ ДЛЯ РАЗРАБОТЧИКОВ ЭКОЛОГИЧЕСКОЙ ДОКУМЕНТАЦИИ (тёмный сланец) -->
+    <!-- 5. ПРЕДЛОЖЕНИЕ ДЛЯ РАЗРАБОТЧИКОВ ЭКОЛОГИЧЕСКОЙ ДОКУМЕНТАЦИИ (светлая акцентная полоса) -->
     <section
       aria-labelledby="developers-offer-title"
-      data-reveal
-      class="border-y border-slate-800 bg-[#0F172A] py-12 text-white sm:py-14"
+      class="border-y border-[#C7D7F0] bg-[#EEF3FB] py-10 sm:py-12"
     >
-      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10">
         <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div class="max-w-2xl space-y-2">
-            <p class="text-xs font-semibold uppercase tracking-[0.06em] text-blue-300">
-              Сотрудничество с проектными организациями
-            </p>
-            <h2 id="developers-offer-title" class="text-2xl font-bold text-white sm:text-3xl">
+          <div class="max-w-2xl space-y-1.5">
+            <h2 id="developers-offer-title" class="editorial-h2 text-[#11161F]">
               {SITE_INFO.developersBlock.heading}
             </h2>
-            <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p class="text-[15.5px] leading-relaxed text-[#374151]">
               {SITE_INFO.developersBlock.text}
             </p>
           </div>
-          <div class="flex shrink-0 flex-wrap items-center gap-3">
+          <div class="flex shrink-0 flex-wrap items-center gap-5">
             <a
               href="#request-form"
-              class="lab-transition inline-flex items-center justify-center rounded-[4px] bg-white px-6 py-3 text-sm font-semibold text-[#0F172A] hover:bg-slate-100 active:translate-y-[0.5px]"
+              class="lab-transition inline-flex items-center justify-center rounded-[2px] bg-[#1B499F] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#143678]"
             >
               {SITE_INFO.developersBlock.ctaLabel}
             </a>
             <a
               href="/uslugi"
-              class="lab-transition inline-flex items-center justify-center rounded-[4px] border border-slate-600 px-5 py-3 text-sm font-medium text-slate-200 hover:border-white hover:text-white"
+              class="lab-transition text-[14px] font-medium text-[#11161F] underline decoration-[#9CA3AF] underline-offset-4 hover:text-[#1B499F]"
             >
               Перечень услуг
             </a>
@@ -218,50 +248,43 @@ const advantageSpanClasses = [
       </div>
     </section>
 
-    <!-- 6. ДОКУМЕНТЫ АККРЕДИТАЦИИ (1 + 2 витрина + тёмные рамки) -->
-    <div data-reveal class="border-b border-[#E2E8F0] bg-white py-12 sm:py-16 lg:py-20">
-      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+    <!-- 6. ДОКУМЕНТЫ АККРЕДИТАЦИИ: реальные бумажные листы без тёмных рамок -->
+    <div class="bg-white py-14 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10">
         <DocumentsShowcase />
       </div>
     </div>
 
-    <!-- 7. НАМ ДОВЕРЯЮТ (5 × 4 на десктопе, монохром -> цвет на hover, разборчиво на touch) -->
+    <!-- 7. НАМ ДОВЕРЯЮТ: сбалансированные по оптическому размеру разборчивые логотипы -->
     <section
       aria-labelledby="clients-title"
-      data-reveal
-      class="bg-[#F8FAFC] py-12 sm:py-16 lg:py-20"
+      class="border-t border-[#D6DCE5] bg-[#F5F6F7] py-14 sm:py-16 lg:py-20"
     >
-      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 space-y-6">
-        <div class="space-y-1.5">
-          <p class="text-xs font-semibold uppercase tracking-[0.06em] text-[#1E3A8A]">
-            Заказчики лаборатории
-          </p>
-          <h2 id="clients-title" class="text-2xl font-bold text-[#0F172A] sm:text-3xl">
-            Нам доверяют
-          </h2>
-        </div>
+      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10 space-y-7">
+        <h2 id="clients-title" class="editorial-h2 text-[#11161F]">
+          Нам доверяют
+        </h2>
 
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">
-          {CLIENT_LOGOS.map((client, index) => (
-            <div class="group flex h-24 items-center justify-center rounded-[4px] border border-[#E2E8F0] bg-white px-4 py-3">
-              <img
-                src={client.sourceUrl}
-                alt={client.label}
-                loading="lazy"
-                decoding="async"
-                onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');"
-                class="client-logo-tile max-h-14 w-auto max-w-full object-contain"
-              />
-              <div class="hidden flex-col items-center text-center">
-                <span class="font-mono text-[11px] font-semibold text-[#475569]">
-                  № {String(index + 1).padStart(2, '0')}
-                </span>
-                <span class="mt-0.5 text-[11px] text-[#64748B]">
-                  {client.label}
-                </span>
-              </div>
-            </div>
-          ))}
+        <div class="border border-[#D6DCE5] bg-white px-5 py-8 sm:px-8 sm:py-10">
+          <ul class="grid grid-cols-2 items-center justify-items-center gap-x-5 gap-y-7 sm:grid-cols-4 lg:grid-cols-7 lg:gap-x-6 lg:gap-y-8">
+            {HOME_CLIENT_LOGOS.map((client) => (
+              <li class="client-logo-item flex items-center justify-center py-1">
+                <picture>
+                  <source srcset={client.avifSrc} type="image/avif" />
+                  <img
+                    src={client.webpSrc}
+                    alt={client.alt}
+                    width={client.nativeWidth}
+                    height={client.nativeHeight}
+                    loading="eager"
+                    decoding="async"
+                    style={`width: ${client.opticalWidth}px; height: ${client.opticalHeight}px;`}
+                    class="client-logo-img block object-contain"
+                  />
+                </picture>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -270,41 +293,38 @@ const advantageSpanClasses = [
     <section
       id="request-form"
       aria-labelledby="home-request-title"
-      class="border-t border-[#E2E8F0] bg-white py-12 sm:py-16 lg:py-20"
+      class="border-t border-[#D6DCE5] bg-white py-14 sm:py-16 lg:py-20"
     >
-      <div class="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 space-y-8">
-        <div class="max-w-3xl space-y-1.5">
-          <p class="text-xs font-semibold uppercase tracking-[0.06em] text-[#1E3A8A]">
-            Заочный приём обращений
-          </p>
-          <h2 id="home-request-title" class="text-2xl font-bold text-[#0F172A] sm:text-3xl">
-            Оставить заявку на лабораторные исследования
+      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10 space-y-8">
+        <div class="max-w-3xl space-y-2">
+          <h2 id="home-request-title" class="editorial-h2 text-[#11161F]">
+            Оставить заявку на&nbsp;лабораторные исследования
           </h2>
-          <p class="text-sm text-[#475569]">
+          <p class="text-[15px] text-[#4A5565]">
             Вы можете скачать шаблон заявки и список методик в ФИФ ОЕИ перед направлением обращения.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           <div class="lg:col-span-7">
             <ServiceRequestForm formType="request" formId="home-request-form" />
           </div>
 
-          <aside class="lg:col-span-5 space-y-4">
+          <aside class="lg:col-span-5 border-t border-[#11161F] divide-y divide-[#D6DCE5]">
             {APPLICATION_ATTACHMENTS.map((file) => (
-              <div class="rounded-[4px] border border-[#E2E8F0] bg-[#F8FAFC] p-5 space-y-3">
+              <div class="py-5 space-y-2.5">
+                <h3 class="text-[15px] font-semibold text-[#11161F]">{file.title}</h3>
+                <p class="text-[13.5px] leading-relaxed text-[#4A5565]">{file.subtitle}</p>
                 <div>
-                  <h3 class="text-sm font-bold text-[#0F172A]">{file.title}</h3>
-                  <p class="mt-1 text-xs leading-relaxed text-[#475569]">{file.subtitle}</p>
+                  <a
+                    href={file.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="lab-transition inline-flex items-center text-[13.5px] font-medium text-[#1B499F] underline decoration-[#1B499F]/35 underline-offset-4 hover:decoration-[#1B499F]"
+                  >
+                    {file.fileLabel} ↗
+                  </a>
                 </div>
-                <a
-                  href={file.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="lab-transition inline-flex items-center justify-center rounded-[4px] border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-semibold text-[#1E3A8A] hover:border-[#1E3A8A]"
-                >
-                  {file.fileLabel}
-                </a>
               </div>
             ))}
           </aside>

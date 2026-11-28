@@ -12,39 +12,28 @@ const activePath = normalize(currentPath);
 
 <a
   href="#main-content"
-  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[4px] focus:bg-[#1E3A8A] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[2px] focus:bg-[#1B499F] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
 >
   Перейти к содержимому
 </a>
 
-<header class="header-glass sticky top-0 z-40 border-b border-[#E2E8F0]">
-  <div class="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+<header class="sticky top-0 z-40 border-b border-[#D6DCE5] bg-white">
+  <div class="mx-auto flex h-[68px] max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-10">
     <a
       href="/"
-      class="group flex shrink-0 items-center gap-2.5 focus-visible:outline-none"
+      class="flex shrink-0 items-center py-1 focus-visible:outline-none"
       aria-label="ООО «Альтера» — Испытательная лаборатория, на главную"
     >
-      <svg
-        class="h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]"
-        viewBox="0 0 36 36"
-        fill="none"
-        aria-hidden="true"
-      >
-        <rect x="2" y="2" width="32" height="32" rx="4" fill="#0F172A" />
-        <path d="M10.5 26L18 9.5L25.5 26" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M13.5 20.5H22.5" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round" />
-      </svg>
-      <div class="flex flex-col leading-none">
-        <span class="font-[var(--font-golos)] text-[15px] font-bold tracking-tight text-[#0F172A]">
-          {SITE_INFO.brandShort}
-        </span>
-        <span class="mt-0.5 whitespace-nowrap text-[11px] font-medium text-[#475569]">
-          {SITE_INFO.descriptor}
-        </span>
-      </div>
+      <img
+        src="/images/brand/logo-color.svg"
+        alt="АЛЬТЕРА — Лаборатория, которой доверяют"
+        width="249"
+        height="76"
+        class="h-9 w-auto sm:h-10"
+      />
     </a>
 
-    <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] xl:text-sm font-medium text-[#334155]" aria-label="Основное меню">
+    <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-[14px] font-medium text-[#374151]" aria-label="Основное меню">
       {NAV_ITEMS.map((item) => {
         const hasChildren = 'children' in item && item.children && item.children.length > 0;
         const isAboutActive =
@@ -61,8 +50,8 @@ const activePath = normalize(currentPath);
                   href={item.href}
                   aria-current={activePath === '/' ? 'page' : undefined}
                   class:list={[
-                    'lab-transition whitespace-nowrap py-1 hover:text-[#1E3A8A]',
-                    isAboutActive ? 'font-semibold text-[#1E3A8A]' : '',
+                    'lab-transition whitespace-nowrap py-1 hover:text-[#1B499F]',
+                    isAboutActive ? 'font-semibold text-[#11161F] underline decoration-[#1B499F] decoration-2 underline-offset-[6px]' : '',
                   ]}
                 >
                   {item.label}
@@ -73,7 +62,7 @@ const activePath = normalize(currentPath);
                   aria-controls="submenu-about"
                   aria-label="Открыть подменю раздела «О нас»"
                   data-dropdown-toggle
-                  class="rounded-[3px] p-1 text-[#475569] hover:bg-[#F1F5F9] hover:text-[#1E3A8A]"
+                  class="p-1 text-[#4A5565] hover:text-[#1B499F]"
                 >
                   <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -85,11 +74,11 @@ const activePath = normalize(currentPath);
                 data-dropdown-menu
                 class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-2 z-40 min-w-[235px]"
               >
-                <ul class="rounded-[4px] border border-[#E2E8F0] bg-white py-1.5 shadow-lg">
+                <ul class="border border-[#D6DCE5] bg-white py-1.5 shadow-sm">
                   <li>
                     <a
                       href="/"
-                      class="block px-4 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC] hover:text-[#1E3A8A]"
+                      class="block px-4 py-2 text-[13px] font-medium text-[#11161F] hover:bg-[#F5F6F7] hover:text-[#1B499F]"
                     >
                       О лаборатории (Главная)
                     </a>
@@ -100,8 +89,8 @@ const activePath = normalize(currentPath);
                         href={sub.href}
                         aria-current={activePath === normalize(sub.href) ? 'page' : undefined}
                         class:list={[
-                          'block px-4 py-2 text-xs font-medium hover:bg-[#F8FAFC] hover:text-[#1E3A8A]',
-                          activePath === normalize(sub.href) ? 'bg-[#F8FAFC] text-[#1E3A8A] font-semibold' : 'text-[#0F172A]',
+                          'block px-4 py-2 text-[13px] font-medium hover:bg-[#F5F6F7] hover:text-[#1B499F]',
+                          activePath === normalize(sub.href) ? 'bg-[#F5F6F7] text-[#1B499F] font-semibold' : 'text-[#11161F]',
                         ]}
                       >
                         {sub.label}
@@ -119,8 +108,8 @@ const activePath = normalize(currentPath);
             href={item.href}
             aria-current={isCurrent ? 'page' : undefined}
             class:list={[
-              'lab-transition whitespace-nowrap py-1 hover:text-[#1E3A8A]',
-              isCurrent ? 'font-semibold text-[#1E3A8A] underline underline-offset-4' : '',
+              'lab-transition whitespace-nowrap py-1 hover:text-[#1B499F]',
+              isCurrent ? 'font-semibold text-[#11161F] underline decoration-[#1B499F] decoration-2 underline-offset-[6px]' : '',
             ]}
           >
             {item.label}
@@ -129,22 +118,22 @@ const activePath = normalize(currentPath);
       })}
       <a
         href="/#contacts"
-        class="lab-transition whitespace-nowrap py-1 hover:text-[#1E3A8A]"
+        class="lab-transition whitespace-nowrap py-1 hover:text-[#1B499F]"
       >
         Контакты
       </a>
     </nav>
 
-    <div class="flex shrink-0 items-center gap-3">
+    <div class="flex shrink-0 items-center gap-4">
       <a
         href={SITE_INFO.phones[0].href}
-        class="hidden xl:inline-flex font-mono text-[13px] font-medium text-[#334155] whitespace-nowrap transition-colors hover:text-[#1E3A8A]"
+        class="hidden xl:inline-flex text-[14px] font-medium tabular-nums text-[#11161F] whitespace-nowrap transition-colors hover:text-[#1B499F]"
       >
         {SITE_INFO.phones[0].display}
       </a>
       <a
         href="/forma-zayavki"
-        class="lab-transition hidden sm:inline-flex items-center justify-center rounded-[4px] bg-[#1E3A8A] px-3.5 py-2 text-xs xl:text-[13px] font-semibold text-white whitespace-nowrap hover:bg-[#172554] active:translate-y-[0.5px]"
+        class="lab-transition hidden sm:inline-flex items-center justify-center rounded-[2px] bg-[#1B499F] px-4 py-2 text-[13px] font-medium text-white whitespace-nowrap hover:bg-[#143678]"
       >
         Оставить заявку
       </a>
@@ -154,7 +143,7 @@ const activePath = normalize(currentPath);
         aria-expanded="false"
         aria-controls="site-mobile-nav"
         aria-label="Открыть меню навигации"
-        class="inline-flex h-10 items-center justify-center rounded-[4px] border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#0F172A] hover:border-[#1E3A8A] lg:hidden"
+        class="inline-flex min-h-[40px] items-center justify-center rounded-[2px] border border-[#D6DCE5] bg-white px-3.5 text-[13px] font-medium text-[#11161F] hover:border-[#1B499F] lg:hidden"
       >
         Меню
       </button>
@@ -162,32 +151,34 @@ const activePath = normalize(currentPath);
   </div>
 
   <!-- Мобильное меню (< 1024px) -->
-  <nav id="site-mobile-nav" class="hidden border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-4 lg:hidden" aria-label="Мобильное меню">
-    <ul class="space-y-1.5 text-sm text-[#0F172A]">
-      <li><a href="/" class="block rounded-[4px] px-2.5 py-2 font-semibold hover:bg-white">О нас (Главная)</a></li>
-      <li class="pl-3">
-        <a href="/about-us/attestat-akkreditatsii" class="block rounded-[4px] px-2.5 py-1.5 text-xs font-medium text-[#334155] hover:bg-white">
+  <nav id="site-mobile-nav" class="hidden border-t border-[#D6DCE5] bg-[#F5F6F7] px-4 py-4 lg:hidden" aria-label="Мобильное меню">
+    <ul class="divide-y divide-[#D6DCE5] text-[15px] text-[#11161F]">
+      <li><a href="/" class="block py-2.5 font-semibold hover:text-[#1B499F]">О нас (Главная)</a></li>
+      <li>
+        <a href="/about-us/attestat-akkreditatsii" class="block py-2.5 pl-4 text-[14px] text-[#4A5565] hover:text-[#1B499F]">
           Аттестат аккредитации
         </a>
       </li>
-      <li class="pl-3">
-        <a href="/about-us/rukovodstvo-laboratorii" class="block rounded-[4px] px-2.5 py-1.5 text-xs font-medium text-[#334155] hover:bg-white">
+      <li>
+        <a href="/about-us/rukovodstvo-laboratorii" class="block py-2.5 pl-4 text-[14px] text-[#4A5565] hover:text-[#1B499F]">
           Руководство лаборатории
         </a>
       </li>
-      <li><a href="/uslugi" class="block rounded-[4px] px-2.5 py-2 font-medium hover:bg-white">Услуги</a></li>
-      <li><a href="/forma-zayavki" class="block rounded-[4px] px-2.5 py-2 font-medium hover:bg-white">Форма заявки</a></li>
-      <li><a href="/zhaloby" class="block rounded-[4px] px-2.5 py-2 font-medium hover:bg-white">Жалобы</a></li>
-      <li><a href="/otzyvy" class="block rounded-[4px] px-2.5 py-2 font-medium hover:bg-white">Отзывы</a></li>
-      <li><a href="/#contacts" class="block rounded-[4px] px-2.5 py-2 font-medium hover:bg-white">Контакты</a></li>
+      <li><a href="/uslugi" class="block py-2.5 font-medium hover:text-[#1B499F]">Услуги</a></li>
+      <li><a href="/forma-zayavki" class="block py-2.5 font-medium hover:text-[#1B499F]">Форма заявки</a></li>
+      <li><a href="/zhaloby" class="block py-2.5 font-medium hover:text-[#1B499F]">Жалобы</a></li>
+      <li><a href="/otzyvy" class="block py-2.5 font-medium hover:text-[#1B499F]">Отзывы</a></li>
+      <li><a href="/#contacts" class="block py-2.5 font-medium hover:text-[#1B499F]">Контакты</a></li>
     </ul>
 
-    <div class="mt-4 border-t border-[#E2E8F0] pt-3 space-y-1.5 text-xs text-[#334155]">
-      <div class="flex flex-wrap gap-x-4 gap-y-1 font-mono">
-        <a href={SITE_INFO.phones[0].href} class="font-medium text-[#0F172A] hover:text-[#1E3A8A]">{SITE_INFO.phones[0].display}</a>
-        <a href={SITE_INFO.phones[1].href} class="font-medium text-[#0F172A] hover:text-[#1E3A8A]">{SITE_INFO.phones[1].display}</a>
+    <div class="mt-4 border-t border-[#D6DCE5] pt-3 space-y-2 text-[13px] text-[#4A5565]">
+      <div class="flex flex-wrap gap-x-4 gap-y-1 tabular-nums">
+        <a href={SITE_INFO.phones[0].href} class="font-medium text-[#11161F] hover:text-[#1B499F]">{SITE_INFO.phones[0].display}</a>
+        <a href={SITE_INFO.phones[1].href} class="font-medium text-[#11161F] hover:text-[#1B499F]">{SITE_INFO.phones[1].display}</a>
       </div>
-      <div class="font-mono">{SITE_INFO.email}</div>
+      <div>
+        <a href={`mailto:${SITE_INFO.email}`} class="text-[#1B499F] underline underline-offset-4">{SITE_INFO.email}</a>
+      </div>
       <div>Офис: {SITE_INFO.officeAddress}</div>
     </div>
   </nav>

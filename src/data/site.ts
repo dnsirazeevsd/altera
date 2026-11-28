@@ -57,11 +57,48 @@ export interface AccreditationDocument {
   imageFile: string;
   imageSourceUrl: string;
   cachePreviewUrl: string;
+  localAvif?: string;
+  localWebp?: string;
+  width?: number;
+  height?: number;
   altText: string;
   pdfFile?: string;
   pdfSourceUrl?: string;
   pdfLabel?: string;
   note: string;
+}
+
+export interface HomeEditorialPhoto {
+  id: string;
+  alt: string;
+  caption: string;
+  desktop: {
+    width: number;
+    height: number;
+    avifSrcSet: string;
+    webpSrcSet: string;
+    fallbackSrc: string;
+    sizes: string;
+  };
+  mobile: {
+    width: number;
+    height: number;
+    avifSrcSet: string;
+    webpSrcSet: string;
+    sizes: string;
+  };
+}
+
+export interface EditorialClientLogo {
+  id: string;
+  name: string;
+  alt: string;
+  avifSrc: string;
+  webpSrc: string;
+  nativeWidth: number;
+  nativeHeight: number;
+  opticalWidth: number;
+  opticalHeight: number;
 }
 
 export interface ClientLogoItem {
@@ -492,12 +529,16 @@ export const ACCREDITATION_DOCUMENTS: AccreditationDocument[] = [
     id: 'attestat',
     title: 'Аттестат аккредитации',
     subtitle: 'RA.RU.21НЕ76 · ГОСТ ISO/IEC 17025-2019',
-    fileDateLabel: 'Дата в имени изображения: 10.07.2025 · PDF-выписка от 10.07.2024',
+    fileDateLabel: 'Дата выписки на листе: 24.02.2023 · Имя файла: 10.07.2025 · PDF: 10.07.2024',
     imageFile: 'public/images/doc/Attestat_RA.RU.21NE76_10.07.2025.png',
     imageSourceUrl: 'https://altera-lab.ru/images/doc/Attestat_RA.RU.21NE76_10.07.2025.png',
     cachePreviewUrl:
       'https://altera-lab.ru/media/yootheme/cache/85/Attestat_RA.RU.21NE76_10.07.2025-85eed9c0.png',
-    altText: 'Аттестат аккредитации',
+    localAvif: '/media/docs/attestat-424.avif',
+    localWebp: '/media/docs/attestat-424.webp',
+    width: 424,
+    height: 300,
+    altText: 'Выписка из реестра: аттестат аккредитации RA.RU.21НЕ76 ООО «Альтера», ГОСТ ISO/IEC 17025-2019',
     pdfFile: 'public/images/doc/pdf/RA.RU.21HE76_10.07.2024.pdf',
     pdfSourceUrl: 'https://altera-lab.ru/images/doc/pdf/RA.RU.21HE76_10.07.2024.pdf',
     pdfLabel: 'Открыть PDF (132 Кб)',
@@ -507,12 +548,16 @@ export const ACCREDITATION_DOCUMENTS: AccreditationDocument[] = [
     id: 'prilozhenie',
     title: 'Приложение к аттестату аккредитации',
     subtitle: 'RA.RU.21НЕ76 · Места осуществления деятельности',
-    fileDateLabel: 'Дата в имени файла: 10.07.2024',
+    fileDateLabel: 'Дата выписки: 10 июля 2024 г.',
     imageFile: 'public/images/doc/Prilozhenie_RA.RU.21NE76_10.07.2024.png',
     imageSourceUrl: 'https://altera-lab.ru/images/doc/Prilozhenie_RA.RU.21NE76_10.07.2024.png',
     cachePreviewUrl:
       'https://altera-lab.ru/media/yootheme/cache/3a/Prilozhenie_RA.RU.21NE76_10.07.2024-3afcc761.png',
-    altText: 'Приложение к аттестату аккредитации',
+    localAvif: '/media/docs/prilozhenie-212.avif',
+    localWebp: '/media/docs/prilozhenie-212.webp',
+    width: 212,
+    height: 300,
+    altText: 'Приложение к аттестату аккредитации RA.RU.21НЕ76: адрес осуществления деятельности в г. Азнакаево',
     pdfFile: 'public/images/doc/pdf/RA.RU.21HE76_10.07.2024.pdf',
     pdfSourceUrl: 'https://altera-lab.ru/images/doc/pdf/RA.RU.21HE76_10.07.2024.pdf',
     pdfLabel: 'Открыть PDF (132 Кб)',
@@ -526,11 +571,226 @@ export const ACCREDITATION_DOCUMENTS: AccreditationDocument[] = [
     imageFile: 'public/images/doc/oa_23.02.2026.jpg',
     imageSourceUrl: 'https://altera-lab.ru/images/doc/oa_23.02.2026.jpg',
     cachePreviewUrl: 'https://altera-lab.ru/media/yootheme/cache/40/oa_23.02.2026-409e4b5d.jpg',
-    altText: 'Область аккредитации RA.RU.21НЕ76',
+    localAvif: '/media/docs/oa-425.avif',
+    localWebp: '/media/docs/oa-425.webp',
+    width: 425,
+    height: 300,
+    altText: 'Титульный лист области аккредитации испытательной лаборатории ООО «Альтера» RA.RU.21НЕ76',
     pdfFile: 'public/images/doc/pdf/oa_23.02.2026.pdf',
     pdfSourceUrl: 'https://altera-lab.ru/images/doc/pdf/oa_23.02.2026.pdf',
     pdfLabel: 'Открыть PDF',
     note: 'Испытания (исследования), измерения объектов окружающей среды (в доступном PDF — раздел 3, пп. 3.1.–3.61.).',
+  },
+];
+
+export const HOME_EDITORIAL_PHOTOS: {
+  labHero: HomeEditorialPhoto;
+  noiseProtocols: HomeEditorialPhoto;
+} = {
+  labHero: {
+    id: 'lab-hero',
+    alt: 'Специалист в белом халате, защитных очках и голубых перчатках работает за компьютером в лаборатории; на столе — два монитора, бинокулярный микроскоп, пробирки с жидкостью и стеклянные флаконы с синими крышками.',
+    caption: 'Лабораторное рабочее место: микроскоп, пробирки, стеклянные флаконы с реагентами и рабочие станции анализа.',
+    desktop: {
+      width: 865,
+      height: 506,
+      avifSrcSet:
+        '/media/photos/lab-hero-desktop-480.avif 480w, /media/photos/lab-hero-desktop-640.avif 640w, /media/photos/lab-hero-desktop-865.avif 865w',
+      webpSrcSet:
+        '/media/photos/lab-hero-desktop-480.webp 480w, /media/photos/lab-hero-desktop-640.webp 640w, /media/photos/lab-hero-desktop-865.webp 865w',
+      fallbackSrc: '/media/photos/lab-hero-desktop-865.webp',
+      sizes: '(min-width: 1024px) 56vw, 94vw',
+    },
+    mobile: {
+      width: 759,
+      height: 506,
+      avifSrcSet:
+        '/media/photos/lab-hero-mobile-480.avif 480w, /media/photos/lab-hero-mobile-759.avif 759w',
+      webpSrcSet:
+        '/media/photos/lab-hero-mobile-480.webp 480w, /media/photos/lab-hero-mobile-759.webp 759w',
+      sizes: '(max-width: 639px) 92vw, 759px',
+    },
+  },
+  noiseProtocols: {
+    id: 'noise-protocols',
+    alt: 'Рука в синем рукаве держит портативный шумомер с показанием 84,2 дБ(A) на фоне производственного цеха с линией розлива и оператора у пульта управления.',
+    caption: 'Замер уровня звука в производственном цехе: на дисплее шумомера зафиксировано значение 84,2 дБ(A).',
+    desktop: {
+      width: 899,
+      height: 674,
+      avifSrcSet:
+        '/media/photos/noise-protocols-desktop-480.avif 480w, /media/photos/noise-protocols-desktop-680.avif 680w, /media/photos/noise-protocols-desktop-899.avif 899w',
+      webpSrcSet:
+        '/media/photos/noise-protocols-desktop-480.webp 480w, /media/photos/noise-protocols-desktop-680.webp 680w, /media/photos/noise-protocols-desktop-899.webp 899w',
+      fallbackSrc: '/media/photos/noise-protocols-desktop-899.webp',
+      sizes: '(min-width: 1024px) 54vw, 94vw',
+    },
+    mobile: {
+      width: 676,
+      height: 507,
+      avifSrcSet:
+        '/media/photos/noise-protocols-mobile-480.avif 480w, /media/photos/noise-protocols-mobile-676.avif 676w',
+      webpSrcSet:
+        '/media/photos/noise-protocols-mobile-480.webp 480w, /media/photos/noise-protocols-mobile-676.webp 676w',
+      sizes: '(max-width: 639px) 92vw, 676px',
+    },
+  },
+};
+
+export const HOME_CLIENT_LOGOS: EditorialClientLogo[] = [
+  {
+    id: 'mendeleevskazot',
+    name: 'МенделеевскАзот',
+    alt: 'МенделеевскАзот',
+    avifSrc: '/media/clients/mendeleevskazot.avif',
+    webpSrc: '/media/clients/mendeleevskazot.webp',
+    nativeWidth: 286,
+    nativeHeight: 50,
+    opticalWidth: 160,
+    opticalHeight: 28,
+  },
+  {
+    id: 'begishevo',
+    name: 'Международный аэропорт Бегишево имени Н.В. Лемаева',
+    alt: 'Международный аэропорт Бегишево имени Н.В. Лемаева',
+    avifSrc: '/media/clients/begishevo.avif',
+    webpSrc: '/media/clients/begishevo.webp',
+    nativeWidth: 251,
+    nativeHeight: 50,
+    opticalWidth: 150,
+    opticalHeight: 30,
+  },
+  {
+    id: 'avgust',
+    name: 'Август',
+    alt: 'Август — 30 лет',
+    avifSrc: '/media/clients/avgust.avif',
+    webpSrc: '/media/clients/avgust.webp',
+    nativeWidth: 238,
+    nativeHeight: 50,
+    opticalWidth: 143,
+    opticalHeight: 30,
+  },
+  {
+    id: 'tehnonikol',
+    name: 'ТЕХНОНИКОЛЬ',
+    alt: 'TN ТЕХНОНИКОЛЬ',
+    avifSrc: '/media/clients/tehnonikol.avif',
+    webpSrc: '/media/clients/tehnonikol.webp',
+    nativeWidth: 221,
+    nativeHeight: 50,
+    opticalWidth: 141,
+    opticalHeight: 32,
+  },
+  {
+    id: 'kamgesziab',
+    name: 'КамгэсЗЯБ',
+    alt: 'КамгэсЗЯБ',
+    avifSrc: '/media/clients/kamgesziab.avif',
+    webpSrc: '/media/clients/kamgesziab.webp',
+    nativeWidth: 188,
+    nativeHeight: 50,
+    opticalWidth: 128,
+    opticalHeight: 34,
+  },
+  {
+    id: 'transneft',
+    name: 'Транснефть',
+    alt: 'Транснефть',
+    avifSrc: '/media/clients/transneft.avif',
+    webpSrc: '/media/clients/transneft.webp',
+    nativeWidth: 186,
+    nativeHeight: 50,
+    opticalWidth: 126,
+    opticalHeight: 34,
+  },
+  {
+    id: 'tatprof',
+    name: 'Татпроф',
+    alt: 'Татпроф',
+    avifSrc: '/media/clients/tatprof.avif',
+    webpSrc: '/media/clients/tatprof.webp',
+    nativeWidth: 164,
+    nativeHeight: 50,
+    opticalWidth: 118,
+    opticalHeight: 36,
+  },
+  {
+    id: 'eaz',
+    name: 'ЕАЗ',
+    alt: 'ЕАЗ — Елабужский аккумуляторный завод',
+    avifSrc: '/media/clients/eaz.avif',
+    webpSrc: '/media/clients/eaz.webp',
+    nativeWidth: 160,
+    nativeHeight: 50,
+    opticalWidth: 118,
+    opticalHeight: 37,
+  },
+  {
+    id: 'himtrast',
+    name: 'Химтраст',
+    alt: 'Химтраст',
+    avifSrc: '/media/clients/himtrast.avif',
+    webpSrc: '/media/clients/himtrast.webp',
+    nativeWidth: 159,
+    nativeHeight: 50,
+    opticalWidth: 118,
+    opticalHeight: 37,
+  },
+  {
+    id: 'asteis',
+    name: 'ASTAIS',
+    alt: 'ASTAIS',
+    avifSrc: '/media/clients/asteis.avif',
+    webpSrc: '/media/clients/asteis.webp',
+    nativeWidth: 143,
+    nativeHeight: 50,
+    opticalWidth: 109,
+    opticalHeight: 38,
+  },
+  {
+    id: 'pek',
+    name: 'Поволжская Экологическая Компания',
+    alt: 'Поволжская Экологическая Компания',
+    avifSrc: '/media/clients/pek.avif',
+    webpSrc: '/media/clients/pek.webp',
+    nativeWidth: 157,
+    nativeHeight: 50,
+    opticalWidth: 100,
+    opticalHeight: 32,
+  },
+  {
+    id: 'petrolain',
+    name: 'Петролайн-А',
+    alt: 'Петролайн-А',
+    avifSrc: '/media/clients/petrolain.avif',
+    webpSrc: '/media/clients/petrolain.webp',
+    nativeWidth: 152,
+    nativeHeight: 50,
+    opticalWidth: 97,
+    opticalHeight: 32,
+  },
+  {
+    id: 'rosla',
+    name: 'Росла',
+    alt: 'Росла',
+    avifSrc: '/media/clients/rosla.avif',
+    webpSrc: '/media/clients/rosla.webp',
+    nativeWidth: 104,
+    nativeHeight: 50,
+    opticalWidth: 87,
+    opticalHeight: 42,
+  },
+  {
+    id: 'stm-servis',
+    name: 'СТМ Сервис',
+    alt: 'СТМ Сервис',
+    avifSrc: '/media/clients/stm-servis.avif',
+    webpSrc: '/media/clients/stm-servis.webp',
+    nativeWidth: 92,
+    nativeHeight: 50,
+    opticalWidth: 74,
+    opticalHeight: 40,
   },
 ];
 
