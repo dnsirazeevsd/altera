@@ -6,3 +6,13 @@ dist/
 !.env.example
 .DS_Store
 *.log
+
+# Working material for the home-page redesign: reference captures and
+# design-source PNG masters (17 MB). Not served, not needed by the build.
+# Keep design-sources/home-images/hero-c-chosen.webp committed — IMAGE_MANIFEST
+# refers to it. QA screenshots live in shots/ and are committed.
+image-search/
+design-sources/*
+!design-sources/home-images/
+design-sources/home-images/*
+!design-sources/home-images/hero-c-chosen.webp

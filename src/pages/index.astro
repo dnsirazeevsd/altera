@@ -1,341 +1,108 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LaboratoryPassportCard from '../components/LaboratoryPassportCard.astro';
-import ServicesExplorer from '../components/ServicesExplorer.astro';
-import DocumentsShowcase from '../components/DocumentsShowcase.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import HomePassportStrip from '../components/home/HomePassportStrip.astro';
+import HomeServicesGallery from '../components/home/HomeServicesGallery.astro';
+import HomeProtocols from '../components/home/HomeProtocols.astro';
+import HomeAccreditation from '../components/home/HomeAccreditation.astro';
+import HomeAdvantages from '../components/home/HomeAdvantages.astro';
+import HomeAbout from '../components/home/HomeAbout.astro';
+import HomeClients from '../components/home/HomeClients.astro';
 import DocumentViewerModal from '../components/DocumentViewerModal.astro';
 import ServiceRequestForm from '../components/ServiceRequestForm.astro';
-import {
-  SITE_INFO,
-  ADVANTAGES,
-  HOME_EDITORIAL_PHOTOS,
-  HOME_CLIENT_LOGOS,
-  APPLICATION_ATTACHMENTS,
-} from '../data/site';
-
-const heroPhoto = HOME_EDITORIAL_PHOTOS.labHero;
-const protocolPhoto = HOME_EDITORIAL_PHOTOS.noiseProtocols;
+import { SITE_INFO, APPLICATION_ATTACHMENTS } from '../data/site';
 ---
 
 <BaseLayout
   title="О нас - Альтера - испытательная лаборатория"
   description={SITE_INFO.metaDescriptionHome}
   canonicalPath="/"
-  bodyClass="bg-[#F5F6F7] text-[#11161F] font-golos antialiased"
+  headerVariant="home"
+  bodyClass="bg-[#f6f5f1] text-[#0d141c] font-golos antialiased"
 >
-  <main id="main-content">
-    <!-- 1. HERO: асимметричный разворот (крупная фотография + типографика) и паспортная строка -->
-    <section aria-labelledby="home-hero-title" class="bg-[#F5F6F7] pt-7 pb-10 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-14">
-      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10">
-        <div class="grid grid-cols-1 gap-y-5 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6">
-          <!-- Заголовок и формальный идентификатор аккредитации -->
-          <div class="space-y-3.5 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:pt-1">
-            <p class="text-[13px] font-medium leading-snug text-[#1B499F]">
-              Аттестат ФСА №&nbsp;{SITE_INFO.accreditationNumber} · ГОСТ&nbsp;ISO/IEC&nbsp;17025-2019
-            </p>
-            <h1 id="home-hero-title" class="editorial-h1 text-[#11161F]">
-              Испытательная лаборатория ООО&nbsp;«Альтера»
-            </h1>
-          </div>
+  <div class="hp">
+    <main id="main-content">
+      <HomeHero />
+      <HomePassportStrip />
+      <HomeServicesGallery />
+      <HomeProtocols />
+      <HomeAccreditation />
+      <HomeAdvantages />
 
-          <!-- Фотодоминанта первого экрана (на мобильном сразу под заголовком, на десктопе справа) -->
-          <figure class="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:self-start">
-            <picture>
-              <source
-                media="(max-width: 639px)"
-                srcset={heroPhoto.mobile.avifSrcSet}
-                sizes={heroPhoto.mobile.sizes}
-                type="image/avif"
-              />
-              <source
-                media="(max-width: 639px)"
-                srcset={heroPhoto.mobile.webpSrcSet}
-                sizes={heroPhoto.mobile.sizes}
-                type="image/webp"
-              />
-              <source
-                srcset={heroPhoto.desktop.avifSrcSet}
-                sizes={heroPhoto.desktop.sizes}
-                type="image/avif"
-              />
-              <source
-                srcset={heroPhoto.desktop.webpSrcSet}
-                sizes={heroPhoto.desktop.sizes}
-                type="image/webp"
-              />
-              <img
-                src={heroPhoto.desktop.fallbackSrc}
-                alt={heroPhoto.alt}
-                width={heroPhoto.desktop.width}
-                height={heroPhoto.desktop.height}
-                fetchpriority="high"
-                decoding="sync"
-                class="block h-auto w-full max-w-[865px] border border-[#D6DCE5] bg-white object-cover"
-              />
-            </picture>
-            <figcaption class="mt-2.5 text-[12.5px] leading-snug text-[#4A5565]">
-              {heroPhoto.caption}
-            </figcaption>
-          </figure>
+      <!-- Company + developers: one editorial spread, visually distinct from
+           the advantages index above and the client grid below. -->
+      <HomeAbout />
+      <HomeClients />
 
-          <!-- Описание и основные действия -->
-          <div class="space-y-6 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start">
-            <p class="max-w-[44ch] text-[15.5px] leading-[1.62] text-[#374151]">
-              {SITE_INFO.companyDescription}
-            </p>
+      <!-- Request form: dark ground, so the closing block reads as a
+           deliberate act rather than a default contact section. -->
+      <section id="request" class="hp--dark bg-[#0d141c] py-16 text-[#edeae4] sm:py-20 lg:py-28" aria-labelledby="hp-request-title">
+        <div class="hp-shell">
+          <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div class="lg:col-span-5">
+              <p class="hp-eyebrow text-[#a8c9d6]">Заявка</p>
+              <h2 id="hp-request-title" class="hp-h2 mt-4 text-[#f3f1eb]">
+                Оставить заявку на лабораторные исследования
+              </h2>
+              <p class="hp-body mt-5 max-w-[38ch] text-[#c9c6c0]">
+                Укажите объект и показатели — или приложите готовый план-график.
+                Перед направлением обращения можно скачать шаблон заявки и
+                список методик в ФИФ ОЕИ.
+              </p>
 
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a
-                href="#request-form"
-                class="lab-transition inline-flex items-center justify-center rounded-[2px] bg-[#1B499F] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#143678]"
-              >
-                Оставить заявку
-              </a>
-              <a
-                href="#services-navigator"
-                class="lab-transition text-[14px] font-medium text-[#11161F] underline decoration-[#9CA3AF] underline-offset-4 hover:text-[#1B499F] hover:decoration-[#1B499F]"
-              >
-                Реестр видов испытаний ↓
-              </a>
+              <div class="mt-8 divide-y divide-[#edeae4]/15 border-y border-[#edeae4]/15">
+                {APPLICATION_ATTACHMENTS.map((file) => (
+                  <div class="py-4">
+                    <p class="text-[0.9375rem] font-medium text-[#f3f1eb]">{file.title}</p>
+                    <p class="mt-1 text-[0.8125rem] leading-relaxed text-[#b9b6b0]">{file.subtitle}</p>
+                    <a
+                      href={file.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hp-arrow-link mt-2 text-[0.8125rem] text-[#f3f1eb]"
+                    >
+                      {file.fileLabel} <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                ))}
+              </div>
+
+              <div class="mt-8 space-y-1 font-mono text-[0.875rem] tabular-nums text-[#d9d7d1]">
+                <p><a href={SITE_INFO.phones[0].href} class="hover:text-white">{SITE_INFO.phones[0].display}</a></p>
+                <p><a href={SITE_INFO.phones[1].href} class="hover:text-white">{SITE_INFO.phones[1].display}</a></p>
+                <p>
+                  <a href={`mailto:${SITE_INFO.email}`} class="underline decoration-[#a8c9d6]/50 underline-offset-4 hover:decoration-[#a8c9d6]">
+                    {SITE_INFO.email}
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            <div class="hp-form lg:col-span-7">
+              <!-- The form is intentionally on light ground inside the dark band:
+                   inputs stay legible and keep their existing validation logic. -->
+              <div class="bg-[#f6f5f1] p-5 sm:p-8 lg:p-10">
+                <ServiceRequestForm formType="request" formId="home-request-form" />
+              </div>
             </div>
           </div>
         </div>
+      </section>
+    </main>
 
-        <!-- Плотная спецификация реквизитов и контактов -->
-        <div class="mt-8 sm:mt-10 lg:mt-12">
-          <LaboratoryPassportCard />
-        </div>
-      </div>
-    </section>
+    <DocumentViewerModal />
+  </div>
 
-    <!-- 2. ВИДЫ ИССЛЕДОВАНИЙ: типографический индекс + панель деталей -->
-    <div class="border-t border-[#D6DCE5] bg-white py-14 sm:py-16 lg:py-20">
-      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10">
-        <ServicesExplorer />
-      </div>
-    </div>
+  <Fragment slot="after-main">
+    <!-- Reset the layout's page ground under the dark footer's neighbour. -->
+    <style is:global>
+      /* Home page only: the cookie banner keeps its own styling but adopts the
+         new accent so it does not look like a leftover from another page. */
+      .hp ~ #cookie-consent-banner { border-radius: 2px; }
+    </style>
+  </Fragment>
 
-    <!-- 3. ФОТОДОМИНАНТНАЯ СЕКЦИЯ: оформление протоколов испытаний -->
-    <section
-      aria-labelledby="protocols-title"
-      class="border-t border-[#D6DCE5] bg-[#F5F6F7] py-14 sm:py-20 lg:py-24"
-    >
-      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <figure class="lg:col-span-7">
-            <picture>
-              <source
-                media="(max-width: 639px)"
-                srcset={protocolPhoto.mobile.avifSrcSet}
-                sizes={protocolPhoto.mobile.sizes}
-                type="image/avif"
-              />
-              <source
-                media="(max-width: 639px)"
-                srcset={protocolPhoto.mobile.webpSrcSet}
-                sizes={protocolPhoto.mobile.sizes}
-                type="image/webp"
-              />
-              <source
-                srcset={protocolPhoto.desktop.avifSrcSet}
-                sizes={protocolPhoto.desktop.sizes}
-                type="image/avif"
-              />
-              <source
-                srcset={protocolPhoto.desktop.webpSrcSet}
-                sizes={protocolPhoto.desktop.sizes}
-                type="image/webp"
-              />
-              <img
-                src={protocolPhoto.desktop.fallbackSrc}
-                alt={protocolPhoto.alt}
-                width={protocolPhoto.desktop.width}
-                height={protocolPhoto.desktop.height}
-                loading="lazy"
-                decoding="async"
-                class="block h-auto w-full max-w-[899px] border border-[#D6DCE5] bg-white object-cover"
-              />
-            </picture>
-            <figcaption class="mt-2.5 text-[12.5px] leading-snug text-[#4A5565]">
-              {protocolPhoto.caption}
-            </figcaption>
-          </figure>
-
-          <div class="space-y-6 lg:col-span-5">
-            <h2 id="protocols-title" class="editorial-h2 text-[#11161F]">
-              Оформление протоколов результатов химических анализов
-            </h2>
-
-            <p class="text-[15.5px] leading-[1.62] text-[#374151]">
-              {SITE_INFO.protocolStatement}
-            </p>
-
-            <ul class="border-t border-[#D6DCE5] divide-y divide-[#D6DCE5] text-[14.5px] leading-[1.55] text-[#11161F]">
-              {SITE_INFO.protocolBenefits.map((benefit) => (
-                <li class="flex gap-3 py-3.5">
-                  <span class="shrink-0 text-[#1B499F]" aria-hidden="true">—</span>
-                  <span>{benefit}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. НАШИ ПРЕИМУЩЕСТВА: хорошо набранный текст без бенто-матрицы и иконок -->
-    <section
-      aria-labelledby="advantages-title"
-      class="border-t border-[#D6DCE5] bg-white py-14 sm:py-16 lg:py-20"
-    >
-      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10">
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          <div class="space-y-3 lg:col-span-4">
-            <h2 id="advantages-title" class="editorial-h2 text-[#11161F]">
-              Наши преимущества
-            </h2>
-            <p class="max-w-[34ch] text-[14.5px] leading-relaxed text-[#4A5565]">
-              Аккредитованные методики, соблюдение договорных сроков и защита полученных результатов.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:col-span-8">
-            {ADVANTAGES.map((item) => (
-              <article class="border-t border-[#D6DCE5] pt-3.5 space-y-1.5">
-                <h3 class="text-[16px] font-semibold leading-snug text-[#11161F]">
-                  {item.title}
-                </h3>
-                <p class="text-[14px] leading-relaxed text-[#4A5565]">
-                  {item.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. ПРЕДЛОЖЕНИЕ ДЛЯ РАЗРАБОТЧИКОВ ЭКОЛОГИЧЕСКОЙ ДОКУМЕНТАЦИИ (светлая акцентная полоса) -->
-    <section
-      aria-labelledby="developers-offer-title"
-      class="border-y border-[#C7D7F0] bg-[#EEF3FB] py-10 sm:py-12"
-    >
-      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10">
-        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div class="max-w-2xl space-y-1.5">
-            <h2 id="developers-offer-title" class="editorial-h2 text-[#11161F]">
-              {SITE_INFO.developersBlock.heading}
-            </h2>
-            <p class="text-[15.5px] leading-relaxed text-[#374151]">
-              {SITE_INFO.developersBlock.text}
-            </p>
-          </div>
-          <div class="flex shrink-0 flex-wrap items-center gap-5">
-            <a
-              href="#request-form"
-              class="lab-transition inline-flex items-center justify-center rounded-[2px] bg-[#1B499F] px-6 py-3 text-[14px] font-medium text-white hover:bg-[#143678]"
-            >
-              {SITE_INFO.developersBlock.ctaLabel}
-            </a>
-            <a
-              href="/uslugi"
-              class="lab-transition text-[14px] font-medium text-[#11161F] underline decoration-[#9CA3AF] underline-offset-4 hover:text-[#1B499F]"
-            >
-              Перечень услуг
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. ДОКУМЕНТЫ АККРЕДИТАЦИИ: реальные бумажные листы без тёмных рамок -->
-    <div class="bg-white py-14 sm:py-16 lg:py-20">
-      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10">
-        <DocumentsShowcase />
-      </div>
-    </div>
-
-    <!-- 7. НАМ ДОВЕРЯЮТ: сбалансированные по оптическому размеру разборчивые логотипы -->
-    <section
-      aria-labelledby="clients-title"
-      class="border-t border-[#D6DCE5] bg-[#F5F6F7] py-14 sm:py-16 lg:py-20"
-    >
-      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10 space-y-7">
-        <h2 id="clients-title" class="editorial-h2 text-[#11161F]">
-          Нам доверяют
-        </h2>
-
-        <div class="border border-[#D6DCE5] bg-white px-5 py-8 sm:px-8 sm:py-10">
-          <ul class="grid grid-cols-2 items-center justify-items-center gap-x-5 gap-y-7 sm:grid-cols-4 lg:grid-cols-7 lg:gap-x-6 lg:gap-y-8">
-            {HOME_CLIENT_LOGOS.map((client) => (
-              <li class="client-logo-item flex items-center justify-center py-1">
-                <picture>
-                  <source srcset={client.avifSrc} type="image/avif" />
-                  <img
-                    src={client.webpSrc}
-                    alt={client.alt}
-                    width={client.nativeWidth}
-                    height={client.nativeHeight}
-                    loading="eager"
-                    decoding="async"
-                    style={`width: ${client.opticalWidth}px; height: ${client.opticalHeight}px;`}
-                    class="client-logo-img block object-contain"
-                  />
-                </picture>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. ФОРМА ЗАЯВКИ НА ГЛАВНОЙ СТРАНИЦЕ -->
-    <section
-      id="request-form"
-      aria-labelledby="home-request-title"
-      class="border-t border-[#D6DCE5] bg-white py-14 sm:py-16 lg:py-20"
-    >
-      <div class="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10 space-y-8">
-        <div class="max-w-3xl space-y-2">
-          <h2 id="home-request-title" class="editorial-h2 text-[#11161F]">
-            Оставить заявку на&nbsp;лабораторные исследования
-          </h2>
-          <p class="text-[15px] text-[#4A5565]">
-            Вы можете скачать шаблон заявки и список методик в ФИФ ОЕИ перед направлением обращения.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          <div class="lg:col-span-7">
-            <ServiceRequestForm formType="request" formId="home-request-form" />
-          </div>
-
-          <aside class="lg:col-span-5 border-t border-[#11161F] divide-y divide-[#D6DCE5]">
-            {APPLICATION_ATTACHMENTS.map((file) => (
-              <div class="py-5 space-y-2.5">
-                <h3 class="text-[15px] font-semibold text-[#11161F]">{file.title}</h3>
-                <p class="text-[13.5px] leading-relaxed text-[#4A5565]">{file.subtitle}</p>
-                <div>
-                  <a
-                    href={file.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="lab-transition inline-flex items-center text-[13.5px] font-medium text-[#1B499F] underline decoration-[#1B499F]/35 underline-offset-4 hover:decoration-[#1B499F]"
-                  >
-                    {file.fileLabel} ↗
-                  </a>
-                </div>
-              </div>
-            ))}
-          </aside>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <DocumentViewerModal />
-
-  <!-- Обработка устаревших query-параметров Joomla (/?view=article&id=...) для статического хостинга -->
+  <!-- Legacy Joomla query parameters (/?view=article&id=…) → static routes -->
   <script>
     const params = new URLSearchParams(window.location.search);
     if (params.get('view') === 'article' && params.has('id')) {
@@ -351,9 +118,7 @@ const protocolPhoto = HOME_EDITORIAL_PHOTOS.noiseProtocols;
         '9': '/about-us/rukovodstvo-laboratorii/bilyalova-regina-renatovna',
         '10': '/about-us/rukovodstvo-laboratorii/garaeva-gulnara-radikovna',
       };
-      if (legacyMap[id]) {
-        window.location.replace(legacyMap[id]);
-      }
+      if (legacyMap[id]) window.location.replace(legacyMap[id]);
     }
   </script>
 </BaseLayout>

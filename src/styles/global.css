@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+/* Fonts: Golos Text (display + text) and JetBrains Mono (codes, file names).
+   Inter imports were removed — no page uses that family. */
 @import "@fontsource/golos-text/cyrillic-400.css";
 @import "@fontsource/golos-text/cyrillic-500.css";
 @import "@fontsource/golos-text/cyrillic-600.css";
@@ -9,25 +11,14 @@
 @import "@fontsource/golos-text/latin-600.css";
 @import "@fontsource/golos-text/latin-700.css";
 
-@import "@fontsource/inter/cyrillic-400.css";
-@import "@fontsource/inter/cyrillic-500.css";
-@import "@fontsource/inter/cyrillic-600.css";
-@import "@fontsource/inter/cyrillic-700.css";
-@import "@fontsource/inter/latin-400.css";
-@import "@fontsource/inter/latin-500.css";
-@import "@fontsource/inter/latin-600.css";
-@import "@fontsource/inter/latin-700.css";
 
 @import "@fontsource/jetbrains-mono/cyrillic-400.css";
 @import "@fontsource/jetbrains-mono/cyrillic-500.css";
-@import "@fontsource/jetbrains-mono/cyrillic-600.css";
 @import "@fontsource/jetbrains-mono/latin-400.css";
 @import "@fontsource/jetbrains-mono/latin-500.css";
-@import "@fontsource/jetbrains-mono/latin-600.css";
 
 @theme {
   --font-golos: "Golos Text", system-ui, -apple-system, sans-serif;
-  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-canvas: #F5F6F7;
@@ -172,4 +163,602 @@ html.js-enabled .services-inline-fallback {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ==========================================================================
+   HOME PAGE REDESIGN (2026-11) — namespaced .hp-*, loaded globally but only
+   consumed by /index.astro. Other pages are unaffected.
+   ========================================================================== */
+
+.hp {
+  --hp-ink: #0d141c;
+  --hp-ink-soft: #1a242f;
+  --hp-paper: #f6f5f1;
+  --hp-paper-deep: #eae7e0;
+  --hp-rule: #d8d4cb;
+  --hp-rule-soft: #e4e1da;
+  --hp-muted: #565a61;
+  --hp-accent: #0e4c66;
+  --hp-accent-strong: #093a4e;
+  --hp-accent-soft: #a8c9d6;
+  --hp-max: 1280px;
+  --hp-pad: clamp(1.25rem, 4.4vw, 4.5rem);
+  --hp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  background-color: var(--hp-paper);
+  color: var(--hp-ink);
+}
+
+.hp-shell {
+  width: 100%;
+  max-width: var(--hp-max);
+  margin-inline: auto;
+  padding-inline: var(--hp-pad);
+}
+
+/* --- display typography: few sizes, hard jumps --------------------------- */
+.hp-display {
+  font-family: var(--font-golos);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hp-h1 {
+  font-family: var(--font-golos);
+  font-weight: 700;
+  font-size: clamp(2.55rem, 0.95rem + 6.1vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+
+.hp-h2 {
+  font-family: var(--font-golos);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.15rem + 2.95vw, 3.95rem);
+  line-height: 0.96;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.hp-h3 {
+  font-family: var(--font-golos);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+
+.hp-statement {
+  font-family: var(--font-golos);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 0.95rem + 3.1vw, 4.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* A statement that has to hold a full company description: large, but a size
+   step below the protocols band so the two never compete. */
+.hp-lead {
+  font-family: var(--font-golos);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.1rem + 1.55vw, 2.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  text-wrap: pretty;
+}
+
+.hp-body {
+  font-size: clamp(1rem, 0.96rem + 0.16vw, 1.0625rem);
+  line-height: 1.62;
+  color: var(--hp-muted);
+  text-wrap: pretty;
+}
+
+.hp-body-lg {
+  font-size: clamp(1.0625rem, 1rem + 0.32vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.hp-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* --- rules, links, buttons ---------------------------------------------- */
+.hp-rule-t {
+  border-top: 1px solid var(--hp-rule);
+}
+
+.hp-link {
+  color: var(--hp-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  transition: color 180ms ease-out, text-decoration-color 180ms ease-out;
+}
+
+.hp-link:hover {
+  color: var(--hp-accent-strong);
+  text-decoration-color: currentColor;
+}
+
+.hp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.85rem 1.6rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background-color: var(--hp-accent);
+  color: #fff;
+  font-family: var(--font-golos);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out;
+}
+
+.hp-btn:hover {
+  background-color: var(--hp-accent-strong);
+}
+
+.hp-btn--ghost {
+  background-color: transparent;
+  border-color: var(--hp-rule);
+  color: var(--hp-ink);
+}
+
+.hp-btn--ghost:hover {
+  background-color: transparent;
+  border-color: var(--hp-ink);
+  color: var(--hp-ink);
+}
+
+.hp-btn--on-dark {
+  background-color: transparent;
+  border-color: rgba(237, 234, 228, 0.45);
+  color: #edeae4;
+}
+
+.hp-btn--on-dark:hover {
+  background-color: #edeae4;
+  border-color: #edeae4;
+  color: var(--hp-ink);
+}
+
+.hp-arrow-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45em;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.1em;
+  transition: gap 200ms var(--hp-ease), color 180ms ease-out;
+}
+
+.hp-arrow-link:hover {
+  gap: 0.8em;
+}
+
+/* --- focus: visible on both grounds ------------------------------------- */
+.hp a:focus-visible,
+.hp button:focus-visible,
+.hp input:focus-visible,
+.hp select:focus-visible,
+.hp textarea:focus-visible,
+.hp summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.hp--dark a:focus-visible,
+.hp--dark button:focus-visible,
+.hp--dark summary:focus-visible {
+  outline-color: #f6f5f1;
+}
+
+/* --- hero ----------------------------------------------------------------- */
+.hp-hero {
+  position: relative;
+  isolation: isolate;
+  color: #f3f1eb;
+  background-color: var(--hp-ink);
+}
+
+.hp-hero-media,
+.hp-hero-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Legibility is bought from the photograph itself: a deep, even darkening at
+   the bottom-left where the type sits — not a glass panel or a card. */
+.hp-hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(8, 13, 19, 0.9) 0%, rgba(8, 13, 19, 0.62) 34%, rgba(8, 13, 19, 0.1) 68%, rgba(8, 13, 19, 0.28) 100%);
+}
+
+.hp-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(34rem, 78vh, 52rem);
+  padding-top: clamp(6rem, 16vh, 10rem);
+  padding-bottom: clamp(2rem, 5vh, 3.5rem);
+}
+
+@media (min-width: 768px) {
+  .hp-hero-media::after {
+    background:
+      linear-gradient(100deg, rgba(8, 13, 19, 0.88) 0%, rgba(8, 13, 19, 0.7) 38%, rgba(8, 13, 19, 0.18) 72%, rgba(8, 13, 19, 0.05) 100%),
+      linear-gradient(to top, rgba(8, 13, 19, 0.72) 0%, rgba(8, 13, 19, 0) 45%);
+  }
+}
+
+/* --- entrance: one motion, on the hero only, progressive ----------------- */
+@keyframes hp-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.hp-motion .hp-rise {
+  animation: hp-rise 760ms var(--hp-ease) both;
+}
+
+html.hp-motion .hp-rise-1 { animation-delay: 60ms; }
+html.hp-motion .hp-rise-2 { animation-delay: 150ms; }
+html.hp-motion .hp-rise-3 { animation-delay: 240ms; }
+html.hp-motion .hp-rise-4 { animation-delay: 330ms; }
+
+/* --- services gallery (signature moment) --------------------------------- */
+.hp-stage {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--hp-ink-soft);
+  aspect-ratio: 4 / 3;
+}
+
+@media (max-width: 767px) {
+  .hp-stage {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* tablet column: a portrait plate, and it must not stretch to the panel height */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hp-stage--tall {
+    aspect-ratio: 21 / 25;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hp-stage {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.hp-stage--tall {
+  aspect-ratio: 3 / 4;
+  align-self: start;
+}
+
+.hp-stage figure {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 520ms var(--hp-ease), visibility 520ms;
+}
+
+.hp-stage figure[data-active] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hp-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.035);
+  transition: transform 1400ms var(--hp-ease);
+}
+
+.hp-stage figure[data-active] img {
+  transform: scale(1);
+}
+
+.hp-stage-caption {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 0;
+  padding: 0.65rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(246, 245, 241, 0.86);
+  background-color: rgba(8, 13, 19, 0.55);
+}
+
+/* object switcher */
+.hp-object-btn {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.8rem 0;
+  border: 0;
+  border-top: 1px solid var(--hp-rule);
+  background: none;
+  text-align: left;
+  color: var(--hp-muted);
+  font-family: var(--font-golos);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: color 180ms ease-out, padding-left 240ms var(--hp-ease);
+}
+
+.hp-object-btn:hover {
+  color: var(--hp-ink);
+}
+
+.hp-object-btn[aria-selected='true'],
+.hp-object-btn[data-tab-state='on'] {
+  color: var(--hp-ink);
+}
+
+.hp-object-btn[aria-selected='true']::before,
+.hp-object-btn[data-tab-state='on']::before {
+  content: '';
+  position: absolute;
+  left: -0.9rem;
+  top: 0.95rem;
+  bottom: 0.95rem;
+  width: 2px;
+  background-color: var(--hp-accent);
+}
+
+.hp-object-btn .hp-object-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--hp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* mobile: the switcher becomes a horizontal rail */
+@media (max-width: 1023px) {
+  .hp-object-rail {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-bottom: 0.35rem;
+    margin-inline: calc(var(--hp-pad) * -1);
+    padding-inline: var(--hp-pad);
+    scrollbar-width: none;
+    /* a soft right edge so a clipped item reads as "scrollable", not broken */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent 100%);
+  }
+  .hp-object-rail::-webkit-scrollbar { display: none; }
+  .hp-object-rail .hp-object-btn {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: auto;
+    grid-template-columns: none;
+    gap: 0.5rem;
+    padding: 0.7rem 0;
+    border-top: 0;
+    border-bottom: 2px solid transparent;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+  .hp-object-rail .hp-object-btn[aria-selected='true'] {
+    border-bottom-color: var(--hp-accent);
+  }
+  .hp-object-rail .hp-object-btn[aria-selected='true']::before,
+.hp-object-btn[data-tab-state='on']::before {
+    display: none;
+  }
+}
+
+/* service panels */
+.hp-panel .hp-panel-row {
+  opacity: 1;
+  transition: opacity 260ms ease-out, transform 320ms var(--hp-ease);
+}
+
+html.js-gallery .hp-panel:not([data-active]) {
+  display: none;
+}
+
+/* The transition runs only when the visitor changes the object — never on
+   load, so a static render is always at full opacity. */
+.hp-panel[data-switching] .hp-panel-row {
+  animation: hp-panel-in 340ms var(--hp-ease) both;
+}
+
+@keyframes hp-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hp-service-row {
+  border-top: 1px solid var(--hp-rule);
+}
+
+.hp-service-row:last-child {
+  border-bottom: 1px solid var(--hp-rule);
+}
+
+.hp-param-list li {
+  border-bottom: 1px solid var(--hp-rule-soft);
+  padding-block: 0.3rem;
+}
+
+/* --- quiet passport strip ------------------------------------------------ */
+.hp-copy-btn {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--hp-accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: color 160ms ease-out;
+}
+
+.hp-copy-btn:hover { color: var(--hp-accent-strong); }
+
+/* --- logos --------------------------------------------------------------- */
+.hp-logo-grid {
+  /* auto-fit so a short or long list never leaves a half-empty row */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  align-items: center;
+  gap: 2rem 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .hp-logo-grid { gap: 2.5rem 2rem; }
+}
+
+.hp-logo-grid li {
+  min-height: 3.5rem;
+}
+
+.hp-logo-grid img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(100%) contrast(1.05);
+  opacity: 0.72;
+  transition: filter 200ms ease-out, opacity 200ms ease-out;
+}
+
+.hp-logo-grid li:hover img,
+.hp-logo-grid li:focus-within img {
+  filter: none;
+  opacity: 1;
+}
+
+/* --- form: restyle only inside the home request block -------------------- */
+.hp-form [data-altera-form-wrapper] {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.hp-form h2 {
+  font-family: var(--font-golos);
+  font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  color: var(--hp-ink);
+}
+
+.hp-form input[type='text'],
+.hp-form input[type='email'],
+.hp-form input[type='tel'],
+.hp-form select,
+.hp-form textarea {
+  border-radius: 2px;
+  border-color: var(--hp-rule);
+  background-color: #fff;
+  color: var(--hp-ink);
+  font-family: var(--font-golos);
+  font-size: 0.9375rem;
+}
+
+.hp-form input:focus,
+.hp-form select:focus,
+.hp-form textarea:focus {
+  border-color: var(--hp-accent);
+  box-shadow: 0 0 0 1px var(--hp-accent);
+}
+
+.hp-form label {
+  font-family: var(--font-golos);
+  font-size: 0.8125rem;
+  color: var(--hp-ink);
+}
+
+.hp-form [type='submit'] {
+  border-radius: 2px;
+  background-color: var(--hp-accent);
+  font-family: var(--font-golos);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.hp-form [type='submit']:hover {
+  background-color: var(--hp-accent-strong);
+}
+
+/* --- reduced motion ------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html.hp-motion .hp-rise {
+    animation: none !important;
+  }
+  .hp-stage figure,
+  .hp-stage img,
+  .hp-panel .hp-panel-row,
+  .hp-panel[data-switching] .hp-panel-row {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  .hp-arrow-link:hover { gap: 0.45em; }
 }

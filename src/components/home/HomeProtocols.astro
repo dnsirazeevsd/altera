@@ -1,0 +1,66 @@
+---
+/**
+ * Editorial band about how results are issued. Uses only the laboratory's own
+ * verified wording about protocols; the image is illustrative atmosphere.
+ */
+import { SITE_INFO } from '../../data/site';
+import { HOME_IMAGES } from '../../data/home';
+
+const img = HOME_IMAGES.protocols;
+---
+
+<section class="hp--dark relative isolate overflow-hidden bg-[#0d141c] text-[#edeae4]" aria-labelledby="hp-protocols-title">
+  <div class="absolute inset-0 -z-10">
+    <picture>
+      <source srcset={img.avifSrcSet} sizes="100vw" type="image/avif" />
+      <source srcset={img.webpSrcSet} sizes="100vw" type="image/webp" />
+      <img
+        src={img.fallbackSrc}
+        alt=""
+        width={img.width}
+        height={img.height}
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover"
+      />
+    </picture>
+    <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(13,20,28,0.78)_0%,rgba(13,20,28,0.9)_55%,rgba(13,20,28,0.97)_100%)]"></div>
+  </div>
+
+  <div class="hp-shell py-16 sm:py-20 lg:py-32">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7">
+        <p class="hp-eyebrow text-[#a8c9d6]">Протокол результатов</p>
+        <h2 id="hp-protocols-title" class="hp-statement mt-5 text-[#f3f1eb]">
+          Официальный протокол, который принимают контролирующие органы
+        </h2>
+
+        <p class="hp-body-lg mt-7 max-w-[54ch] text-[#d9d7d1]">
+          {SITE_INFO.protocolStatement}
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 lg:pt-16">
+        <ol class="border-t border-[#f3f1eb]/25">
+          {SITE_INFO.protocolBenefits.map((benefit, i) => (
+            <li class="flex gap-5 border-b border-[#f3f1eb]/15 py-5">
+              <span aria-hidden="true" class="mt-1 font-mono text-[0.75rem] tabular-nums text-[#a8c9d6]">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="hp-body-lg max-w-[34ch] text-[#f3f1eb]">{benefit}</span>
+            </li>
+          ))}
+        </ol>
+
+        <p class="mt-6 max-w-[40ch] text-[0.875rem] leading-relaxed text-[#b9b6b0]">
+          Деятельность по испытаниям и измерениям осуществляется в пределах
+          утверждённой области аккредитации.
+        </p>
+
+        <a href="/about-us/attestat-akkreditatsii" class="hp-arrow-link mt-6 text-[#f3f1eb]">
+          Документы аккредитации <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

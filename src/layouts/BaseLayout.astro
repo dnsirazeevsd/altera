@@ -11,6 +11,7 @@ interface Props {
   canonicalPath?: string;
   noindex?: boolean;
   bodyClass?: string;
+  headerVariant?: 'default' | 'home';
 }
 
 const {
@@ -19,6 +20,7 @@ const {
   canonicalPath = Astro.url.pathname,
   noindex = false,
   bodyClass = 'bg-[#F8FAFC] text-[#0F172A] font-golos antialiased',
+  headerVariant = 'default',
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, 'https://altera-lab.ru').toString();
@@ -74,8 +76,9 @@ const organizationSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
   </head>
   <body class={bodyClass}>
-    <Header currentPath={Astro.url.pathname} />
+    <Header currentPath={Astro.url.pathname} variant={headerVariant} />
     <slot />
+    <slot name="after-main" />
     <Footer />
     <CookieConsentBanner />
 

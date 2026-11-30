@@ -3,20 +3,95 @@ import { SITE_INFO, NAV_ITEMS } from '../data/site';
 
 interface Props {
   currentPath?: string;
+  /** Home-page redesign preview: transparent header over the hero. */
+  variant?: 'default' | 'home';
 }
 
-const { currentPath = '/' } = Astro.props;
+const { currentPath = '/', variant = 'default' } = Astro.props;
+const isHome = variant === 'home';
 const normalize = (p: string) => (p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p);
 const activePath = normalize(currentPath);
 ---
 
 <a
   href="#main-content"
-  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[2px] focus:bg-[#1B499F] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[2px] focus:bg-[#0e4c66] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
 >
   Перейти к содержимому
 </a>
 
+{isHome ? (
+  /* Dark, transparent header that sits on the hero photograph. No panel,
+     no blur — the hero image itself provides the contrast. */
+  <header class="fixed inset-x-0 top-0 z-40 text-[#f3f1eb] transition-colors duration-300 [&[data-scrolled]]:bg-[#0d141c] [&[data-scrolled]]:shadow-[0_1px_0_0_rgba(246,245,241,0.12)]" data-home-header>
+    <div aria-hidden="true" data-header-scrim class="pointer-events-none absolute inset-x-0 top-0 h-[132px] bg-[linear-gradient(180deg,rgba(8,13,19,0.72)_0%,rgba(8,13,19,0.42)_52%,rgba(8,13,19,0)_100%)] transition-opacity duration-300"></div>
+    <div class="relative">
+    <div class="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+      <a href="/" class="flex shrink-0 items-center py-1" aria-label="ООО «Альтера» — Испытательная лаборатория, на главную">
+        <img
+          src="/images/brand/logo-footer-white.svg"
+          alt="АЛЬТЕРА — Лаборатория, которой доверяют"
+          width="249"
+          height="76"
+          class="h-7 w-auto sm:h-9"
+        />
+      </a>
+
+      <nav class="hidden items-center gap-7 text-[0.875rem] font-medium lg:flex" aria-label="Основное меню">
+        <a href="/about-us/attestat-akkreditatsii" class="py-1 transition-colors hover:text-[#a8c9d6]">Аттестат</a>
+        <a href="/about-us/rukovodstvo-laboratorii" class="py-1 transition-colors hover:text-[#a8c9d6]">Руководство</a>
+        <a href="/uslugi" class="py-1 transition-colors hover:text-[#a8c9d6]">Услуги</a>
+        <a href="/forma-zayavki" class="py-1 transition-colors hover:text-[#a8c9d6]">Форма заявки</a>
+        <a href="/zhaloby" class="py-1 transition-colors hover:text-[#a8c9d6]">Жалобы</a>
+        <a href="/otzyvy" class="py-1 transition-colors hover:text-[#a8c9d6]">Отзывы</a>
+      </nav>
+
+      <div class="flex shrink-0 items-center gap-3 sm:gap-5">
+        <a
+          href={SITE_INFO.phones[0].href}
+          class="hidden text-[0.875rem] font-medium tabular-nums transition-colors hover:text-[#a8c9d6] sm:inline-flex"
+        >
+          {SITE_INFO.phones[0].display}
+        </a>
+        <a
+          href="#request"
+          class="inline-flex min-h-[2.75rem] items-center justify-center rounded-[2px] bg-[#f3f1eb] px-3 text-[0.75rem] font-semibold text-[#0d141c] transition-colors hover:bg-white sm:px-4 sm:text-[0.8125rem]"
+        >
+          <span class="sm:hidden">Заявка</span>
+          <span class="hidden sm:inline">Оставить заявку</span>
+        </a>
+        <button
+          type="button"
+          id="home-menu-btn"
+          aria-expanded="false"
+          aria-controls="home-mobile-nav"
+          class="inline-flex min-h-[2.75rem] items-center justify-center rounded-[2px] border border-current/40 px-3.5 text-[0.8125rem] font-medium lg:hidden"
+          aria-label="Открыть меню навигации"
+        >
+          Меню
+        </button>
+      </div>
+    </div>
+
+    <nav id="home-mobile-nav" class="hidden border-t border-[#f3f1eb]/15 bg-[#0d141c] px-5 pb-5 pt-2 lg:hidden" aria-label="Мобильное меню">
+      <ul class="divide-y divide-[#f3f1eb]/12 text-[1rem]">
+        <li><a href="/" class="block py-3">О нас (Главная)</a></li>
+        <li><a href="/about-us/attestat-akkreditatsii" class="block py-3">Аттестат аккредитации</a></li>
+        <li><a href="/about-us/rukovodstvo-laboratorii" class="block py-3">Руководство лаборатории</a></li>
+        <li><a href="/uslugi" class="block py-3">Услуги</a></li>
+        <li><a href="/forma-zayavki" class="block py-3">Форма заявки</a></li>
+        <li><a href="/zhaloby" class="block py-3">Жалобы</a></li>
+        <li><a href="/otzyvy" class="block py-3">Отзывы</a></li>
+        <li><a href="/kontakty" class="block py-3">Контакты</a></li>
+      </ul>
+      <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[0.8125rem] tabular-nums text-[#d9d7d1]">
+        <a href={SITE_INFO.phones[0].href} class="hover:text-white">{SITE_INFO.phones[0].display}</a>
+        <a href={SITE_INFO.phones[1].href} class="hover:text-white">{SITE_INFO.phones[1].display}</a>
+      </div>
+    </nav>
+    </div>
+  </header>
+) : (
 <header class="sticky top-0 z-40 border-b border-[#D6DCE5] bg-white">
   <div class="mx-auto flex h-[68px] max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-10">
     <a
@@ -183,8 +258,37 @@ const activePath = normalize(currentPath);
     </div>
   </nav>
 </header>
+)}
 
 <script>
+  /* Home header: transparent over the hero, solid once the page is scrolled
+     (so links never sit on a light section). */
+  const homeHeader = document.querySelector<HTMLElement>('[data-home-header]');
+  if (homeHeader) {
+    const scrim = homeHeader.querySelector<HTMLElement>('[data-header-scrim]');
+    const syncHeader = () => {
+      const scrolled = window.scrollY > 24;
+      homeHeader.toggleAttribute('data-scrolled', scrolled);
+      if (scrim) scrim.style.opacity = scrolled ? '0' : '1';
+    };
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+  }
+
+  const homeBtn = document.getElementById('home-menu-btn');
+  const homeNav = document.getElementById('home-mobile-nav');
+  homeBtn?.addEventListener('click', () => {
+    const open = homeBtn.getAttribute('aria-expanded') === 'true';
+    homeBtn.setAttribute('aria-expanded', String(!open));
+    homeNav?.classList.toggle('hidden', open);
+  });
+  homeNav?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      homeBtn?.setAttribute('aria-expanded', 'false');
+      homeNav?.classList.add('hidden');
+    })
+  );
+
   const menuBtn = document.getElementById('site-mobile-menu-btn');
   const mobileNav = document.getElementById('site-mobile-nav');
   menuBtn?.addEventListener('click', () => {
