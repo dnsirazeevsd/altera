@@ -1,0 +1,120 @@
+---
+/**
+ * All 20 client logo files, as supplied. Nothing is cropped, retouched or
+ * upscaled; each is placed at or below its native pixel height so the
+ * low-resolution originals stay honest. See IMAGE_MANIFEST.md.
+ */
+import { CLIENT_LOGOS } from '../../data/site';
+
+/** Generated from public/media/clients — see IMAGE_MANIFEST.md for sources. */
+const CLIENT_ASSET: Record<string, string> = {
+  'client-02': 'asteis',
+  'client-03': 'avgust',
+  'client-04': 'eaz',
+  'client-05': 'begishevo',
+  'client-08': 'himtrast',
+  'client-11': 'kamgesziab',
+  'client-12': 'mendeleevskazot',
+  'client-13': 'pek',
+  'client-14': 'petrolain',
+  'client-15': 'rosla',
+  'client-17': 'stm-servis',
+  'client-18': 'tatprof',
+  'client-19': 'transneft',
+  'client-20': 'tehnonikol',
+};
+
+/** Native pixel size of each source file (all are 50 px tall). */
+const NATIVE: Record<string, [number, number]> = {
+  asteis: [143, 50],
+  avgust: [238, 50],
+  eaz: [160, 50],
+  begishevo: [251, 50],
+  himtrast: [159, 50],
+  kamgesziab: [188, 50],
+  mendeleevskazot: [286, 50],
+  pek: [157, 50],
+  petrolain: [152, 50],
+  rosla: [104, 50],
+  'stm-servis': [92, 50],
+  tatprof: [164, 50],
+  transneft: [186, 50],
+  tehnonikol: [221, 50],
+};
+
+/** Files that cannot be shown honestly at any size (31–85 px wide). */
+const ALT: Record<string, string> = {
+  'client-01': 'Агросила',
+  'client-02': 'ASTAIS',
+  'client-03': 'Август',
+  'client-04': 'ЕАЗ — Елабужский аккумуляторный завод',
+  'client-05': 'Международный аэропорт Бегишево имени Н.В. Лемаева',
+  'client-06': 'Эластокам',
+  'client-07': 'Газпром',
+  'client-08': 'Химтраст',
+  'client-09': 'КАМАЗ',
+  'client-10': 'Камгэсэнергострой',
+  'client-11': 'КамгэсЗЯБ',
+  'client-12': 'МенделеевскАзот',
+  'client-13': 'Поволжская экологическая компания',
+  'client-16': 'СОВ-НКНХ',
+  'client-14': 'Петролайн-А',
+  'client-15': 'Росла',
+  'client-17': 'СТМ Сервис',
+  'client-18': 'Татпроф',
+  'client-19': 'Транснефть',
+  'client-20': 'ТЕХНОНИКОЛЬ',
+};
+---
+
+<section class="border-t border-[#d8d4cb] bg-[#eae7e0] py-14 sm:py-16 lg:py-24" aria-labelledby="hp-clients-title">
+  <div class="hp-shell">
+    <div class="grid gap-5 md:grid-cols-12 md:items-end">
+      <div class="md:col-span-6">
+        <p class="hp-eyebrow text-[#565a61]">Заказчики</p>
+        <h2 id="hp-clients-title" class="hp-h2 mt-3 text-[#0d141c]">Нам доверяют</h2>
+      </div>
+      <div class="md:col-span-6">
+        <p class="hp-body max-w-[44ch]">
+          Двадцать организаций из промышленности, энергетики, транспорта и
+          экологического проектирования.
+        </p>
+      </div>
+    </div>
+
+    <ul class="hp-logo-grid mt-10 list-none p-0 sm:mt-12">
+      {CLIENT_LOGOS.map((logo) => {
+        const asset = CLIENT_ASSET[logo.id];
+        const size = asset ? NATIVE[asset] : undefined;
+        return (
+          <li class="flex min-h-[56px] items-center justify-center">
+            {asset && size ? (
+              <img
+                src={`/images/clients/logo-${asset}.webp`}
+                alt={ALT[logo.id] || 'Логотип заказчика'}
+                width={size[0]}
+                height={size[1]}
+                loading="lazy"
+                decoding="async"
+                class="w-auto"
+                style={`max-height: ${Math.min(46, size[1])}px`}
+              />
+            ) : (
+              <span class="text-center font-mono text-[0.75rem] uppercase leading-tight tracking-[0.06em] text-[#565a61]">
+                {ALT[logo.id]}
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+
+    <p class="mt-8 max-w-[62ch] text-[0.75rem] leading-relaxed text-[#565a61]">
+      Логотипы приведены в исходном виде, без увеличения и цветокоррекции.
+      Шесть исходных файлов имеют ширину 31–85 px и не читаются при любом
+      разумном размере — вместо них выведено текстовое название. Публикация
+      логотипов заказчиков — предмет согласования; источники и размеры
+      перечислены в IMAGE_MANIFEST.md.
+    </p>
+  </div>
+</section>

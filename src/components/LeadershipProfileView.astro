@@ -54,7 +54,7 @@ const { member } = Astro.props;
         <dl class="space-y-4 text-sm">
           <div>
             <dt class="text-xs font-medium text-[#475569]">Телефон</dt>
-            <dd class="mt-1 font-mono text-base font-semibold text-[#0F172A]">
+            <dd class="mt-1 font-mono text-base font-medium text-[#0F172A]">
               <a href={member.phoneHref} class="hover:text-[#1E3A8A] hover:underline">
                 {member.phoneDisplay}
               </a>
@@ -63,7 +63,7 @@ const { member } = Astro.props;
 
           <div>
             <dt class="text-xs font-medium text-[#475569]">Электронная почта</dt>
-            <dd class="mt-1 font-mono text-base font-semibold">
+            <dd class="mt-1 font-mono text-base font-medium">
               <a
                 href={`mailto:${member.email}`}
                 class="text-[#1E3A8A] underline underline-offset-4 hover:text-[#172554]"

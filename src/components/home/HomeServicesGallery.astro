@@ -1,0 +1,722 @@
+---
+import { HOME_SERVICES, type HomeServiceItem } from '../../data/site';
+import { HOME_IMAGES, TEST_OBJECTS } from '../../data/home';
+
+const serviceUrlMap: Record<string, string> = {
+  emissions: '/uslugi#air-emissions',
+  gou: '/uslugi#air-emissions',
+  'szz-air': '/uslugi#air-emissions',
+  'water-chem': '/uslugi#water',
+  toxicity: '/uslugi#toxicity',
+  'soil-waste-chem': '/uslugi#soil',
+  'waste-hazard': '/uslugi#waste',
+  noise: '/uslugi#air-emissions',
+};
+
+const byId = new Map(HOME_SERVICES.map((s) => [s.id, s]));
+
+/** Search corpus: wording + detail points + every accredited parameter. */
+const searchCorpus = (service: HomeServiceItem) =>
+  [
+    service.shortTitle,
+    service.text,
+    service.detailSectionTitle,
+    ...service.detailPoints,
+    ...(service.measuredParameters?.items ?? []),
+  ]
+    .join(' ')
+    .toLowerCase()
+    .replace(/ё/g, 'е');
+
+const groups = TEST_OBJECTS.map((group) => {
+  const services = group.serviceIds
+    .map((id) => byId.get(id))
+    .filter((s): s is HomeServiceItem => Boolean(s));
+
+  const params = services.flatMap((s) => s.measuredParameters?.items ?? []);
+  const uniqueParams = Array.from(new Set(params));
+
+  return {
+    ...group,
+    services,
+    params: uniqueParams,
+    paramSource:
+      services.find((s) => s.measuredParameters)?.measuredParameters?.sourceLabel ?? '',
+    haystack: services.map(searchCorpus).join(' '),
+  };
+});
+
+const totalParams = groups.reduce((n, g) => n + g.params.length, 0);
+const firstGroup = groups[0];
+---
+
+<section
+  id="services"
+  aria-labelledby="services-heading"
+  class="hp-services relative bg-[#f6f5f1] pb-16 pt-14 sm:pt-16 lg:pb-28 lg:pt-24" data-hp-services
+>
+  <style is:global>
+    /* Without JS every panel is shown in document order; the object list stays
+       as plain anchors-level content so nothing is hidden behind a control. */
+    html:not(.js-gallery) .hp-panel[data-active] { display: block; }
+    html:not(.js-gallery) .hp-stage figure:not([data-active]) { opacity: 1; visibility: visible; position: relative; }
+    html:not(.js-gallery) .hp-stage { aspect-ratio: auto; display: grid; gap: 1rem; }
+    html:not(.js-gallery) .hp-stage figure img { position: relative; height: auto; aspect-ratio: 16 / 9; }
+    html:not(.js-gallery) .hp-stage--tall {
+  aspect-ratio: 3 / 4;
+}
+
+.hp-stage-caption { display: none; }
+    html:not(.js-gallery) .hp-object-rail { flex-wrap: wrap; }
+  </style>
+
+  <div class="hp-shell">
+    <noscript>
+      <p class="mb-6 border-l-2 border-[#0e4c66] bg-white px-4 py-3 text-[0.9375rem] leading-relaxed text-[#1a242f]">
+        Без JavaScript все объекты и услуги показаны подряд: выберите нужный раздел в списке
+        и прокрутите страницу. Поиск и переключение изображений работают при включённых скриптах.
+      </p>
+    </noscript>
+
+    <div class="grid gap-6 border-b border-[#d8d4cb] pb-6 md:grid-cols-12 md:items-end md:gap-8 md:pb-8">
+      <div class="md:col-span-7">
+        <p class="hp-eyebrow text-[#565a61]">Виды испытаний</p>
+        <h2 id="services-heading" class="hp-h2 mt-3 text-[#0d141c]">
+          Что именно проверяет лаборатория
+        </h2>
+      </div>
+      <div class="md:col-span-5">
+        <p class="hp-body max-w-[46ch]">
+          Выберите объект — изменится изображение и перечень работ. Или найдите
+          конкретный показатель: «дымовые газы», «нефтепродукты», «БПК5», «шум».
+        </p>
+      </div>
+    </div>
+
+    <!-- Search: spans all tested objects, not just the active one -->
+    <div class="grid gap-4 py-6 md:grid-cols-12 md:items-end md:gap-8 md:py-8">
+      <div class="md:col-span-6 lg:col-span-5">
+        <label for="hp-search" class="hp-eyebrow mb-2 block text-[#565a61]">
+          Поиск по услугам и показателям
+        </label>
+        <div class="relative">
+          <input
+            id="hp-search"
+            type="search"
+            autocomplete="off"
+            placeholder="Например: БПК5, нефтепродукты, дымовые газы"
+            class="w-full rounded-[2px] border border-[#c9c4ba] bg-white py-3 pl-3.5 pr-10 text-[0.9375rem] text-[#0d141c] placeholder:text-[#7a7d83] focus:border-[#0e4c66] focus:outline-none"
+          />
+          <button
+            type="button"
+            id="hp-search-clear"
+            class="absolute right-2 top-1/2 hidden -translate-y-1/2 px-2 py-1 text-sm text-[#565a61] hover:text-[#0d141c]"
+            aria-label="Очистить строку поиска"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="md:col-span-6 md:col-start-7 lg:col-span-6 lg:col-start-7">
+        <p id="hp-search-status" class="hp-body text-[0.875rem] leading-relaxed" role="status" aria-live="polite">
+          Объектов: {groups.length} · направлений: {HOME_SERVICES.length} · показателей в области аккредитации: {totalParams}
+        </p>
+      </div>
+    </div>
+
+    <!-- No-JS / no-match notice -->
+    <div id="hp-search-empty" class="mb-6 hidden border-t-2 border-[#0d141c] py-5">
+      <p class="hp-h3 text-[#0d141c]">Совпадений нет.</p>
+      <p class="hp-body mt-1.5 text-[0.9375rem]">
+        Проверьте написание показателя или посмотрите полный перечень услуг.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <button type="button" id="hp-search-reset" class="hp-btn hp-btn--ghost !min-h-0 !py-2.5 !text-[0.875rem]">
+          Сбросить поиск
+        </button>
+        <a href="/uslugi" class="hp-btn !min-h-0 !bg-transparent !py-2.5 !text-[0.875rem] !text-[#0e4c66] underline decoration-[#0e4c66]/40 underline-offset-4 hover:!bg-transparent hover:decoration-[#0e4c66]">
+          Все услуги на сайте
+        </a>
+      </div>
+    </div>
+
+    <!-- ================= >=1024: gallery + typographic index ============= -->
+    <div class="hidden gap-10 lg:grid lg:grid-cols-12 lg:gap-12" data-layout="wide">
+      <div class="lg:col-span-6">
+        <div class="lg:sticky lg:top-28">
+          <div class="hp-stage" id="hp-stage" role="group" aria-label="Иллюстрация объекта испытаний">
+            {groups.map((group) => {
+              const img = HOME_IMAGES[group.image];
+              return (
+                <figure data-stage={group.id} data-active={group.id === firstGroup.id ? '' : undefined}>
+                  <picture>
+                    <source srcset={img.avifSrcSet} sizes={img.sizes} type="image/avif" />
+                    <source srcset={img.webpSrcSet} sizes={img.sizes} type="image/webp" />
+                    <img
+                      src={img.fallbackSrc}
+                      alt={img.alt}
+                      width={img.width}
+                      height={img.height}
+                      loading={group.id === firstGroup.id ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                  </picture>
+                </figure>
+              );
+            })}
+            <p class="hp-stage-caption" id="hp-stage-caption">
+              Демонстрационный макет · иллюстративное фото
+            </p>
+          </div>
+
+          <ul id="hp-object-list" role="tablist" aria-label="Объекты испытаний" class="mt-6">
+            {groups.map((group, i) => (
+              <li>
+                <button
+                  type="button"
+                  role="tab"
+                  id={`hp-tab-${group.id}`}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  aria-controls={`hp-panel-${group.id}`}
+                  tabindex={i === 0 ? 0 : -1}
+                  data-object-tab={group.id}
+                  class="hp-object-btn"
+                >
+                  <span class="hp-object-index hp-eyebrow text-[#686b70]">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{group.label}</span>
+                  <span class="hp-object-count">
+                    {group.services.length}
+                    <span class="sr-only"> направления</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        {groups.map((group, i) => (
+          <div
+            id={`hp-panel-${group.id}`}
+            role="tabpanel"
+            aria-labelledby={`hp-tab-${group.id}`}
+            data-object-panel={group.id}
+            data-active={i === 0 ? '' : undefined}
+            data-haystack={group.haystack}
+            data-param-drawers
+            class="hp-panel"
+          >
+            <div class="hp-panel-row">
+              <p class="hp-eyebrow text-[#0b4055]">{group.short}</p>
+              <p class="hp-body-lg mt-3 max-w-[46ch] text-[#1a242f]">{group.intro}</p>
+
+              <div class="mt-6">
+                {group.services.map((service) => (
+                  <article class="hp-service-row py-4">
+                    <h3 class="hp-h3 text-[#0d141c]">{service.shortTitle}</h3>
+                    <ul class="mt-2 space-y-1.5">
+                      {service.detailPoints.map((point) => (
+                        <li class="flex gap-2.5 text-[0.9375rem] leading-relaxed text-[#565a61]">
+                          <span aria-hidden="true" class="mt-[0.62em] block h-px w-3 shrink-0 bg-[#b6b1a7]" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {service.measuredParameters && (
+                      <details class="mt-3 border-t border-[#e4e1da] pt-3">
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-[0.875rem] font-semibold text-[#0b4055]">
+                          <span>
+                            Показатели области аккредитации
+                            <span class="font-mono text-[0.75rem] font-normal text-[#565a61]">
+                              ({service.measuredParameters.items.length})
+                            </span>
+                          </span>
+                          <span aria-hidden="true" class="text-[0.875rem]">＋</span>
+                        </summary>
+                        <p class="mt-2 text-[0.75rem] leading-relaxed text-[#565a61]">
+                          {service.measuredParameters.sourceLabel}
+                        </p>
+                        <ul class="hp-param-list mt-2 grid gap-x-6 text-[0.8125rem] leading-snug text-[#1a242f] sm:grid-cols-2">
+                          {service.measuredParameters.items.map((param) => (
+                            <li data-param-item>{param}</li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+
+                    <div class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+                      <button
+                        type="button"
+                        data-select-service={service.id}
+                        data-select-title={service.shortTitle}
+                        class="text-[0.875rem] font-semibold text-[#0d141c] underline decoration-[#0e4c66] decoration-2 underline-offset-[5px] transition-colors hover:text-[#0e4c66]"
+                      >
+                        Выбрать для заявки
+                      </button>
+                      <a
+                        href={serviceUrlMap[service.id] || '/uslugi'}
+                        class="text-[0.875rem] text-[#565a61] underline decoration-[#c9c4ba] underline-offset-4 transition-colors hover:text-[#0d141c]"
+                      >
+                        Подробнее об услуге
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              {group.params.length > 0 && group.id !== 'water' && (
+                <details class="mt-4">
+                  <summary class="cursor-pointer text-[0.875rem] font-semibold text-[#0b4055]">
+                    Все контролируемые показатели группы ({group.params.length})
+                  </summary>
+                  <ul class="hp-param-list mt-3 grid gap-x-6 text-[0.8125rem] text-[#1a242f] sm:grid-cols-2">
+                    {group.params.map((param) => (
+                      <li data-param-item>{param}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+
+              <div class="hp-panel-cta mt-6 flex flex-wrap items-center gap-4">
+                <a href="#request" class="hp-btn">
+                  Оставить заявку
+                </a>
+                <a href="/uslugi" class="hp-arrow-link text-[#0d141c]">
+                  Полный перечень услуг <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- ================= 768–1023: image beside the rail ================= -->
+    <div class="hidden md:block lg:hidden" data-layout="tablet">
+      <div class="hp-object-rail" id="hp-object-rail-t" aria-label="Объекты испытаний">
+        {groups.map((group, i) => (
+          <button
+            type="button"
+            id={`hp-ttab-${group.id}`}
+            data-tab-state={i === 0 ? 'on' : 'off'}
+
+            tabindex={i === 0 ? 0 : -1}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            data-object-tab={group.id}
+            class="hp-object-btn"
+          >
+            <span>{group.label}</span>
+            <span class="hp-object-count">{group.services.length}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="mt-6 grid grid-cols-12 gap-6">
+        <div class="col-span-6 self-start">
+          <div class="hp-stage hp-stage--tall" role="group" aria-label="Иллюстрация объекта испытаний">
+            {groups.map((group) => {
+              const img = HOME_IMAGES[group.image];
+              return (
+                <figure data-stage={group.id} data-active={group.id === firstGroup.id ? '' : undefined}>
+                  <picture>
+                    <source srcset={img.avifSrcSet} sizes="(min-width: 768px) 46vw, 100vw" type="image/avif" />
+                    <source srcset={img.webpSrcSet} sizes="(min-width: 768px) 46vw, 100vw" type="image/webp" />
+                    <img
+                      src={img.fallbackSrc}
+                      alt={img.alt}
+                      width={img.width}
+                      height={img.height}
+                      loading={group.id === firstGroup.id ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                  </picture>
+                </figure>
+              );
+            })}
+            <p class="hp-stage-caption">Демонстрационный макет · иллюстративное фото</p>
+          </div>
+        </div>
+
+        <div class="col-span-6">
+          {groups.map((group, i) => (
+            <div
+              id={`hp-tpanel-${group.id}`}
+              role="tabpanel"
+              aria-labelledby={`hp-ttab-${group.id}`}
+              data-object-panel={group.id}
+              data-active={i === 0 ? '' : undefined}
+              data-haystack={group.haystack}
+              data-param-drawers
+              class="hp-panel"
+            >
+              <div class="hp-panel-row">
+                <p class="hp-eyebrow text-[#0b4055]">{group.short}</p>
+                <p class="hp-body-lg mt-2 text-[#1a242f]">{group.intro}</p>
+                <div class="mt-4">
+                  {group.services.map((service) => (
+                    <article class="hp-service-row py-4">
+                      <h3 class="hp-h3 text-[#0d141c]">{service.shortTitle}</h3>
+                      <ul class="mt-2 space-y-1.5">
+                        {service.detailPoints.map((point) => (
+                          <li class="flex gap-2.5 text-[0.9375rem] leading-relaxed text-[#565a61]">
+                            <span aria-hidden="true" class="mt-[0.62em] block h-px w-3 shrink-0 bg-[#b6b1a7]" />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      {service.measuredParameters && (
+                        <details class="mt-3 border-t border-[#e4e1da] pt-3">
+                          <summary class="cursor-pointer text-[0.875rem] font-semibold text-[#0b4055]">
+                            Показатели области аккредитации ({service.measuredParameters.items.length})
+                          </summary>
+                          <ul class="hp-param-list mt-2 grid text-[0.8125rem] text-[#1a242f]">
+                            {service.measuredParameters.items.map((param) => (
+                              <li data-param-item>{param}</li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                      <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+                        <button
+                          type="button"
+                          data-select-service={service.id}
+                          data-select-title={service.shortTitle}
+                          class="text-[0.875rem] font-semibold text-[#0d141c] underline decoration-[#0e4c66] decoration-2 underline-offset-[5px]"
+                        >
+                          Выбрать для заявки
+                        </button>
+                        <a href={serviceUrlMap[service.id] || '/uslugi'} class="text-[0.875rem] text-[#565a61] underline underline-offset-4">
+                          Подробнее
+                        </a>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+                <a href="#request" class="hp-btn mt-5 w-full">Оставить заявку</a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= <768: its own layout ============================ -->
+    <div class="md:hidden" data-layout="compact">
+      <div class="hp-object-rail" id="hp-object-rail" aria-label="Объекты испытаний">
+        {groups.map((group, i) => (
+          <button
+            type="button"
+            id={`hp-mtab-${group.id}`}
+            data-tab-state={i === 0 ? 'on' : 'off'}
+
+            tabindex={i === 0 ? 0 : -1}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            data-object-tab={group.id}
+            class="hp-object-btn"
+          >
+            <span>{group.label}</span>
+            <span class="hp-object-count">{group.services.length}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="mt-3">
+        {groups.map((group, i) => {
+          const img = HOME_IMAGES[group.image];
+          return (
+            <div
+              id={`hp-mpanel-${group.id}`}
+              role="tabpanel"
+              aria-labelledby={`hp-mtab-${group.id}`}
+              data-object-panel={group.id}
+              data-mobile-panel={group.id}
+              data-active={i === 0 ? '' : undefined}
+              data-haystack={group.haystack}
+              data-param-drawers
+              class="hp-panel"
+            >
+              <div class="hp-panel-row">
+                <figure class="relative -mx-[var(--hp-pad)] sm:mx-0">
+                  <picture>
+                    <source srcset={img.avifSrcSet} sizes="100vw" type="image/avif" />
+                    <source srcset={img.webpSrcSet} sizes="100vw" type="image/webp" />
+                    <img
+                      src={img.fallbackSrc}
+                      alt={img.alt}
+                      width={img.width}
+                      height={img.height}
+                      loading="lazy"
+                      decoding="async"
+                      class="block aspect-[5/4] max-h-[420px] w-full object-cover sm:aspect-[16/9] sm:max-h-[360px]"
+                    />
+                  </picture>
+                  <figcaption class="absolute bottom-0 left-0 right-0 bg-[#080d13]/60 px-5 py-2 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-[#f6f5f1]/85">
+                    Демонстрационный макет · иллюстративное фото
+                  </figcaption>
+                </figure>
+
+                <p class="hp-eyebrow mt-5 text-[#0b4055]">{group.short}</p>
+                <p class="hp-body-lg mt-2 text-[#1a242f]">{group.intro}</p>
+
+                <div class="mt-5">
+                  {group.services.map((service) => (
+                    <article class="hp-service-row py-4">
+                      <h3 class="hp-h3 text-[#0d141c]">{service.shortTitle}</h3>
+                      <ul class="mt-2 space-y-1.5">
+                        {service.detailPoints.map((point) => (
+                          <li class="flex gap-2.5 text-[0.9375rem] leading-relaxed text-[#565a61]">
+                            <span aria-hidden="true" class="mt-[0.62em] block h-px w-3 shrink-0 bg-[#b6b1a7]" />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {service.measuredParameters && (
+                        <details class="mt-3 border-t border-[#e4e1da] pt-3">
+                          <summary class="cursor-pointer text-[0.875rem] font-semibold text-[#0b4055]">
+                            Показатели области аккредитации ({service.measuredParameters.items.length})
+                          </summary>
+                          <ul class="hp-param-list mt-2 grid text-[0.8125rem] text-[#1a242f]">
+                            {service.measuredParameters.items.map((param) => (
+                              <li data-param-item>{param}</li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+
+                      <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+                        <button
+                          type="button"
+                          data-select-service={service.id}
+                          data-select-title={service.shortTitle}
+                          class="text-[0.875rem] font-semibold text-[#0d141c] underline decoration-[#0e4c66] decoration-2 underline-offset-[5px]"
+                        >
+                          Выбрать для заявки
+                        </button>
+                        <a
+                          href={serviceUrlMap[service.id] || '/uslugi'}
+                          class="text-[0.875rem] text-[#565a61] underline underline-offset-4"
+                        >
+                          Подробнее
+                        </a>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                <a href="#request" class="hp-btn mt-5 w-full">Оставить заявку</a>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const OBJECT_OF_SERVICE: Record<string, string> = {
+    emissions: 'air',
+    'szz-air': 'air',
+    gou: 'air',
+    'water-chem': 'water',
+    'soil-waste-chem': 'soil',
+    'waste-hazard': 'soil',
+    noise: 'physical',
+    toxicity: 'other',
+  };
+
+  const root = document.getElementById('services');
+  if (root) {
+    root.classList.add('services-done');
+    document.documentElement.classList.add('js-gallery');
+
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-object-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-object-panel]'));
+    const stages = Array.from(root.querySelectorAll<HTMLElement>('[data-stage]'));
+    const searchInput = root.querySelector<HTMLInputElement>('#hp-search');
+    const clearBtn = root.querySelector<HTMLButtonElement>('#hp-search-clear');
+    const resetBtn = root.querySelector<HTMLButtonElement>('#hp-search-reset');
+    const statusEl = root.querySelector<HTMLElement>('#hp-search-status');
+    const emptyEl = root.querySelector<HTMLElement>('#hp-search-empty');
+    const rail = root.querySelector<HTMLElement>('#hp-object-rail');
+    const defaultStatus = statusEl?.textContent ?? '';
+    const totalObjects = new Set(tabs.map((t) => t.dataset.objectTab)).size;
+
+    let active = tabs.find((t) => t.getAttribute('aria-selected') === 'true')?.dataset.objectTab || 'air';
+
+    const stemRu = (token: string) => {
+      const t = token.toLowerCase().replace(/ё/g, 'е').trim();
+      if (t.length <= 4) return t;
+      return t.replace(
+        /(ами|ями|ого|ему|ому|ыми|ими|иях|ах|ях|ов|ев|ей|ом|ем|им|ым|ую|юю|ое|ее|ые|ие|ая|яя|ой|ий|ый|ам|ям|у|ю|а|я|е|и|ы|о)$/u,
+        ''
+      );
+    };
+
+    const setActive = (id: string, focusTab = false) => {
+      if (!id) return;
+      const previous = active;
+      active = id;
+
+      tabs.forEach((tab) => {
+        const isCurrent = tab.dataset.objectTab === id;
+        tab.setAttribute('aria-selected', String(isCurrent));
+        tab.setAttribute('aria-pressed', String(isCurrent));
+        tab.dataset.tabState = isCurrent ? 'on' : 'off';
+        tab.tabIndex = isCurrent ? 0 : -1;
+        if (isCurrent && focusTab) tab.focus();
+        if (isCurrent && rail && rail.contains(tab)) {
+          tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+      });
+
+      panels.forEach((panel) => {
+        if (panel.dataset.objectPanel === id) {
+          panel.dataset.active = '';
+          if (previous !== id) {
+            panel.setAttribute('data-switching', '');
+            window.setTimeout(() => panel.removeAttribute('data-switching'), 420);
+          }
+        } else {
+          delete panel.dataset.active;
+        }
+      });
+
+      stages.forEach((stage) => {
+        if (stage.dataset.stage === id) stage.dataset.active = '';
+        else delete stage.dataset.active;
+      });
+    };
+
+    const runSearch = (raw: string) => {
+      const query = raw.trim();
+      const tokens = query
+        .toLowerCase()
+        .replace(/ё/g, 'е')
+        .split(/\s+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      clearBtn?.classList.toggle('hidden', query.length === 0);
+
+      if (tokens.length === 0) {
+        emptyEl?.classList.add('hidden');
+        panels.forEach((p) => (p.hidden = false));
+        tabs.forEach((t) => (t.hidden = false));
+        if (statusEl) statusEl.textContent = defaultStatus;
+        root.querySelectorAll('[data-param-item]').forEach((li) => {
+          li.classList.remove('font-semibold', 'text-[#0e4c66]');
+        });
+        root.querySelectorAll<HTMLDetailsElement>('[data-param-drawers] details').forEach((d) => (d.open = false));
+        return;
+      }
+
+      let matchCount = 0;
+      panels.forEach((panel) => {
+        const hay = (panel.dataset.haystack || '').replace(/ё/g, 'е');
+        const hit =
+          hay.includes(query.toLowerCase().replace(/ё/g, 'е')) ||
+          tokens.every((tok) => {
+            const stem = stemRu(tok);
+            return hay.includes(tok) || (stem.length >= 3 && hay.includes(stem));
+          });
+        panel.hidden = !hit;
+        if (hit) matchCount += 1;
+      });
+
+      const visibleIds = new Set(
+        panels.filter((p) => !p.hidden).map((p) => p.dataset.objectPanel || '')
+      );
+      tabs.forEach((tab) => {
+        tab.hidden = !visibleIds.has(tab.dataset.objectTab || '');
+      });
+
+      root.querySelectorAll<HTMLElement>('[data-param-item]').forEach((li) => {
+        const text = (li.textContent || '').toLowerCase().replace(/ё/g, 'е');
+        const hit = tokens.some((tok) => {
+          const stem = stemRu(tok);
+          return text.includes(tok) || (stem.length >= 3 && text.includes(stem));
+        });
+        li.classList.toggle('font-semibold', hit);
+        li.classList.toggle('text-[#0e4c66]', hit);
+        if (hit) li.closest('details')?.setAttribute('open', '');
+      });
+
+      emptyEl?.classList.toggle('hidden', matchCount > 0);
+      if (statusEl) {
+        statusEl.textContent =
+          matchCount > 0
+            ? `Найдено объектов: ${visibleIds.size} из ${totalObjects}. Совпадения в показателях подсвечены.`
+            : 'Совпадений нет';
+      }
+
+      if (matchCount > 0 && !visibleIds.has(active)) {
+        const nextId = panels.find((p) => !p.hidden)?.dataset.objectPanel;
+        if (nextId) setActive(nextId);
+      }
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => setActive(tab.dataset.objectTab || ''));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'Home' && event.key !== 'End') {
+          return;
+        }
+        event.preventDefault();
+        const list = tabs.filter((t) => !t.hidden && t.closest('[role="tablist"]') === tab.closest('[role="tablist"]'));
+        const idx = list.indexOf(tab);
+        if (idx === -1) return;
+        let next = list[idx + 1];
+        if (event.key === 'ArrowLeft') next = list[idx - 1];
+        if (event.key === 'Home') next = list[0];
+        if (event.key === 'End') next = list[list.length - 1];
+        if (!next) return;
+        setActive(next.dataset.objectTab || '', true);
+      });
+    });
+
+    searchInput?.addEventListener('input', () => runSearch(searchInput.value));
+    clearBtn?.addEventListener('click', () => {
+      if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+      }
+      runSearch('');
+    });
+    resetBtn?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      runSearch('');
+      setActive('air');
+    });
+
+    /* preselect the request form, then travel to it */
+    root.querySelectorAll<HTMLButtonElement>('[data-select-service]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.selectService || '';
+        const title = btn.dataset.selectTitle || '';
+        const target = document.querySelector('[data-altera-form-wrapper][data-form-type="request"]');
+        if (target) {
+          window.dispatchEvent(new CustomEvent('altera:select-service', { detail: { id, title } }));
+          document.getElementById('request')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (id) {
+          window.location.href = `/forma-zayavki?service=${encodeURIComponent(id)}`;
+        }
+      });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+
+    const wantedService = params.get('service');
+    if (wantedService && OBJECT_OF_SERVICE[wantedService]) {
+      setActive(OBJECT_OF_SERVICE[wantedService]);
+    }
+
+    const wantedObject = params.get('object');
+    if (wantedObject && tabs.some((t) => t.dataset.objectTab === wantedObject)) {
+      setActive(wantedObject);
+    }
+  }
+</script>

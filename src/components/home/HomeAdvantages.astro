@@ -1,0 +1,45 @@
+---
+/**
+ * Advantages as a numbered editorial index — deliberately not an icon-card
+ * grid and not a bento. Two columns of rows separated by hairlines, with the
+ * first item carrying the display weight.
+ */
+import { ADVANTAGES } from '../../data/site';
+---
+
+<section class="border-t border-[#d8d4cb] bg-[#eae7e0] py-16 sm:py-20 lg:py-28" aria-labelledby="hp-advantages-title">
+  <div class="hp-shell">
+    <div class="grid gap-8 md:grid-cols-12 md:items-end md:gap-10">
+      <div class="md:col-span-7">
+        <p class="hp-eyebrow text-[#565a61]">Принципы работы</p>
+        <h2 id="hp-advantages-title" class="hp-h2 mt-3 text-[#0d141c]">Наши преимущества</h2>
+      </div>
+      <div class="md:col-span-5">
+        <p class="hp-body max-w-[34ch]">
+          Аккредитованные методики, соблюдение договорных сроков и защита
+          полученных результатов.
+        </p>
+        <a href="#request" class="hp-btn mt-6 !bg-[#0d141c] hover:!bg-[#1a242f]">Оставить заявку</a>
+      </div>
+    </div>
+
+    <ol class="mt-12 grid list-none gap-x-10 p-0 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+      {ADVANTAGES.map((item, i) => (
+        <li class="flex gap-4 border-t border-[#d0ccc2] py-5">
+          <span aria-hidden="true" class="mt-0.5 font-mono text-[0.75rem] tabular-nums text-[#686b70]">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <div>
+            <h3 class:list={[
+              'text-[#0d141c]',
+              i === 0 ? 'hp-h3 !text-[1.2rem]' : 'text-[1.0625rem] font-semibold leading-snug tracking-[-0.015em]',
+            ]}>
+              {item.title}
+            </h3>
+            <p class="mt-1 text-[0.9375rem] leading-relaxed text-[#565a61]">{item.description}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,136 @@
+---
+/**
+ * Quiet requisites strip directly below the hero.
+ * Same facts and the same copy behaviour as the previous passport block,
+ * rebuilt as a typographic band with hairline dividers — no cards.
+ */
+import { SITE_INFO } from '../../data/site';
+
+const requisites = `${SITE_INFO.companyName}, ИНН ${SITE_INFO.inn}, ОГРН ${SITE_INFO.ogrn}, Аттестат ${SITE_INFO.accreditationNumber}, ${SITE_INFO.officeAddress}`;
+---
+
+<section class="border-b border-[#d8d4cb] bg-[#eae7e0]" aria-label="Реквизиты и контакты лаборатории">
+  <div class="hp-shell">
+    <div class="grid divide-y divide-[#d8d4cb] md:grid-cols-2 md:divide-y-0 lg:grid-cols-4">
+      <div class="py-5 pr-6 md:border-r md:border-[#d8d4cb] lg:py-6">
+        <div class="flex items-baseline justify-between gap-3">
+          <p class="hp-eyebrow text-[#565a61]">Аттестат ФСА</p>
+          <button
+            type="button"
+            class="hp-copy-btn"
+            data-copy-value={SITE_INFO.accreditationNumber}
+            data-copy-label="Номер аттестата аккредитации"
+            data-copy-target="hp-passport-attestat"
+          >
+            Копировать
+          </button>
+        </div>
+        <p id="hp-passport-attestat" class="mt-2 select-text font-mono text-[1.0625rem] font-medium text-[#0d141c]">
+          {SITE_INFO.accreditationNumber}
+        </p>
+        <p class="mt-1 text-[0.75rem] leading-snug text-[#565a61]">
+          В реестре с {SITE_INFO.registryEntryDate} · запись <span class="tabular-nums">{SITE_INFO.registryRecordId}</span>
+        </p>
+      </div>
+
+      <div class="py-5 md:px-6 lg:border-r lg:border-[#d8d4cb] lg:py-6">
+        <div class="flex items-baseline justify-between gap-3">
+          <p class="hp-eyebrow text-[#565a61]">ИНН / ОГРН</p>
+          <button
+            type="button"
+            class="hp-copy-btn"
+            data-copy-value={requisites}
+            data-copy-label="Реквизиты организации"
+            data-copy-target="hp-passport-requisites"
+          >
+            Копировать
+          </button>
+        </div>
+        <p id="hp-passport-requisites" class="mt-2 select-text font-mono text-[1.0625rem] font-medium tabular-nums text-[#0d141c]">
+          {SITE_INFO.inn} / {SITE_INFO.ogrn}
+        </p>
+        <p class="mt-1 text-[0.75rem] leading-snug text-[#565a61]">ООО «Альтера»</p>
+      </div>
+
+      <div class="py-5 md:border-r md:border-[#d8d4cb] md:pr-6 lg:px-6 lg:py-6">
+        <div class="flex items-baseline justify-between gap-3">
+          <p class="hp-eyebrow text-[#565a61]">Связь</p>
+          <button
+            type="button"
+            class="hp-copy-btn"
+            data-copy-value={SITE_INFO.email}
+            data-copy-label="Адрес электронной почты"
+            data-copy-target="hp-passport-email"
+          >
+            Копировать
+          </button>
+        </div>
+        <p class="mt-2 text-[0.9375rem] font-medium text-[#0d141c]">
+          <a id="hp-passport-email" href={`mailto:${SITE_INFO.email}`} class="hp-link select-text">{SITE_INFO.email}</a>
+        </p>
+        <p class="mt-1 flex flex-col font-mono text-[0.8125rem] tabular-nums leading-snug text-[#565a61]">
+          <a href={SITE_INFO.phones[0].href} class="hover:text-[#0d141c]">{SITE_INFO.phones[0].display}</a>
+          <a href={SITE_INFO.phones[1].href} class="hover:text-[#0d141c]">{SITE_INFO.phones[1].display}</a>
+        </p>
+      </div>
+
+      <div class="py-5 md:pl-6 lg:py-6">
+        <p class="hp-eyebrow text-[#565a61]">Адреса</p>
+        <p class="mt-2 text-[0.8125rem] leading-snug text-[#1a242f]">
+          <span class="text-[#565a61]">Офис: </span><span class="select-text">{SITE_INFO.officeAddress}</span>
+        </p>
+        <p class="mt-1.5 text-[0.8125rem] leading-snug text-[#1a242f]">
+          <span class="text-[#565a61]">Лаборатория: </span><span class="select-text">{SITE_INFO.activityAddress}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <p id="hp-copy-announcer" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></p>
+</section>
+
+<script>
+  const announcer = document.getElementById('hp-copy-announcer');
+
+  const selectText = (el: HTMLElement | null) => {
+    if (!el || !window.getSelection) return;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel?.removeAllRanges();
+    sel?.addRange(range);
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('.hp-copy-btn').forEach((btn) => {
+    const original = btn.textContent?.trim() || 'Копировать';
+    btn.addEventListener('click', async () => {
+      const value = btn.dataset.copyValue || '';
+      const label = btn.dataset.copyLabel || 'Значение';
+      const target = btn.dataset.copyTarget ? document.getElementById(btn.dataset.copyTarget) : null;
+      let copied = false;
+
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+
+      if (copied) {
+        btn.textContent = 'Скопировано';
+        if (announcer) announcer.textContent = `${label} скопировано в буфер обмена`;
+      } else {
+        selectText(target);
+        btn.textContent = 'Выделено';
+        if (announcer) {
+          announcer.textContent = `Автоматическое копирование недоступно. ${label}: выделено для ручного копирования.`;
+        }
+      }
+
+      window.setTimeout(() => {
+        btn.textContent = original;
+      }, 2000);
+    });
+  });
+</script>

@@ -1,0 +1,73 @@
+---
+import { HOME_IMAGES } from '../../data/home';
+import { SITE_INFO } from '../../data/site';
+
+const hero = HOME_IMAGES.hero;
+const heroMobile = HOME_IMAGES.heroMobile;
+---
+
+<section class="hp-hero" aria-labelledby="hp-hero-title" data-hp-hero>
+  <div class="hp-hero-media" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 767px)" srcset={heroMobile.avifSrcSet} sizes="100vw" type="image/avif" />
+      <source media="(max-width: 767px)" srcset={heroMobile.webpSrcSet} sizes="100vw" type="image/webp" />
+      <source srcset={hero.avifSrcSet} sizes="100vw" type="image/avif" />
+      <source srcset={hero.webpSrcSet} sizes="100vw" type="image/webp" />
+      <img
+        src={hero.fallbackSrc}
+        alt=""
+        width={hero.width}
+        height={hero.height}
+        fetchpriority="high"
+        decoding="sync"
+      />
+    </picture>
+  </div>
+
+  <div class="hp-shell hp-hero-inner">
+    <p class="hp-rise hp-rise-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[#a8c9d6]">
+      <span>Аттестат {SITE_INFO.accreditationNumber}</span>
+      <span aria-hidden="true" class="h-3 w-px bg-[#a8c9d6]/40"></span>
+      <span class="text-[#d9d7d1]/85">{SITE_INFO.standard}</span>
+    </p>
+    <p class="hp-rise hp-rise-1 mt-2 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-[#a8c9d6]/90 sm:text-[0.6875rem]">
+      Демонстрационный макет · фото иллюстративные
+    </p>
+
+    <h1 id="hp-hero-title" class="hp-h1 hp-rise hp-rise-2 mt-5 max-w-[17ch] text-[#f3f1eb]">
+      Испытательная лаборатория ООО «Альтера»
+    </h1>
+
+    <p class="hp-body-lg hp-rise hp-rise-3 mt-5 max-w-[48ch] text-[#d9d7d1] sm:mt-6">
+      Исследования и контроль содержания загрязняющих веществ в объектах
+      окружающей и производственной среды — по всей территории России.
+    </p>
+
+    <div class="hp-rise hp-rise-4 mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-8">
+      <a href="#request" class="hp-btn !bg-[#f3f1eb] !text-[#0d141c] hover:!bg-white">
+        Оставить заявку
+      </a>
+      <a href="#services" class="hp-arrow-link text-[#f3f1eb]">
+        Виды испытаний <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+
+    <ul class="hp-rise hp-rise-4 mt-9 grid gap-x-6 gap-y-1.5 border-t border-[#f3f1eb]/20 pt-4 text-[0.8125rem] text-[#c9c6c0] sm:mt-11 sm:grid-cols-3">
+      <li>Воздух и промышленные выбросы</li>
+      <li>Вода и стоки</li>
+      <li>Почва и отходы</li>
+      <li>Шум и физические факторы</li>
+      <li>ГОУ и биотестирование</li>
+      <li><a href="#services" class="underline decoration-[#a8c9d6]/50 underline-offset-4 hover:decoration-[#a8c9d6]">Все виды испытаний</a></li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  /* One entrance, only when motion is welcome. Content is fully visible
+     without this class, so no-JS and reduced-motion users see everything. */
+  const hero = document.querySelector('[data-hp-hero]');
+  if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('hp-motion');
+  }
+</script>
